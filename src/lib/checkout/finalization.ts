@@ -8,13 +8,17 @@ import { json, presentSale, saleSelect } from "./presentation"
 import { reconcile } from "./reconciliation"
 import { lockCash, lockSale, mutate } from "./transaction"
 import type { FinalizeInput } from "./validation"
+import { completePaidAppointment } from "@/lib/agenda/completion"
+import { retryTransient } from "@/lib/agenda/retry"
 
 export function finalizeSale(client: CheckoutClient, ctx: Context, key: string, id: string, input: FinalizeInput) {
-  return mutate(client, ctx, "sale.finalize", key, { id, ...input }, async (tx, actorId, who) => {
+  let agenda = false
+  const attempt = () => mutate(client, ctx, "sale.finalize", key, { id, ...input }, async (tx, actorId, who) => {
     const barbershopId = ctx.barbershopId
     // All operations lock cash before sale, then products in stable ID order.
     await lockCash(tx, barbershopId, input.cashSessionId)
     const sale = await lockSale(tx, barbershopId, id)
+    agenda = sale.origin === "AGENDA"
     ownOperation(ctx, who, sale.saleItem_sale.flatMap(i => i.saleServiceComponent_saleItem), sale.saleTip_sale)
     check(sale.status === "PENDING" && sale.finalizedAt === null && sale.version === input.expectedVersion, 409, "Venda já encerrada ou versão desatualizada.")
     check(sale.payment_sale.length === 0, 409, "Venda já possui pagamentos registrados.")
@@ -38,7 +42,11 @@ export function finalizeSale(client: CheckoutClient, ctx: Context, key: string, 
     check(updated.count === 1, 409, "Venda alterada por outra operação.")
     const components = sale.saleItem_sale.flatMap(item => item.saleServiceComponent_saleItem)
     if (components.length) await tx.commissionEntry.createMany({ data: components.map(component => ({ barbershopId, componentId: component.id, professionalId: component.professionalId, actorId, kind: "EARNED", baseCents: component.commissionBaseCents, basisPoints: component.commissionBasisPoints, amountCents: component.commissionCents })) })
+    if (sale.origin === "AGENDA") await completePaidAppointment(tx, ctx, actorId, id)
     const result = await tx.sale.findFirstOrThrow({ where: { barbershopId, id }, select: saleSelect })
     return { status: 200, body: json(presentSale(result)), saleId: id, entity: "Sale", entityId: id }
   })
+  // Preserve the existing WALK_IN behavior. Once an Agenda sale is identified,
+  // retry its WHOLE financial transaction, never just the completion callback.
+  return retryTransient(attempt, () => agenda && Boolean(client.$transaction))
 }

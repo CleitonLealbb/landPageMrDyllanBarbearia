@@ -6,8 +6,9 @@ import { allowDiscount, ownOperation, type Context, type Identity } from "./auth
 import type { CreateSaleInput } from "./validation"
 
 type Component = Omit<SaleServiceComponent, "id" | "barbershopId" | "saleItemId" | "createdAt">
-type Item = Omit<SaleItem, "id" | "barbershopId" | "saleId" | "createdAt" | "removedAt" | "removedById" | "removedReason" | "appointmentItemId"> & { components: Component[] }
-export async function snapshots(tx: CheckoutDatabase, ctx: Context, who: Identity, input: CreateSaleInput) {
+export type ItemSnapshot = Omit<SaleItem, "id" | "barbershopId" | "saleId" | "createdAt" | "removedAt" | "removedById" | "removedReason" | "appointmentItemId"> & { components: Component[]; appointmentItemId?: string | null }
+type Item = ItemSnapshot
+export async function snapshots(tx: CheckoutDatabase, ctx: Context, who: Identity, input: CreateSaleInput, reservedComponents: readonly { professionalId: string }[] = []) {
   allowDiscount(ctx, input.discount)
   const barbershopId = ctx.barbershopId
   if (input.customerId) check(await tx.barbershopCustomer.findFirst({ where: { id: input.customerId, barbershopId, status: "ACTIVE" }, select: { id: true } }), 400, "Cliente inválido para esta barbearia.")
@@ -51,8 +52,17 @@ export async function snapshots(tx: CheckoutDatabase, ctx: Context, who: Identit
       unitPriceCents: catalog.priceCents, originalUnitPriceCents: item.kind === "PACKAGE" ? sum(source.map(row => row.service.priceCents)) : catalog.priceCents,
       quantity: item.quantity, subtotalCents: multiply(catalog.priceCents, item.quantity), discountCents: 0, totalCents: 0, components }
   })
+  const { netCents, ...priced } = priceItems(items, input.discount)
+  const tips = input.tips.map(tip => ({ ...tip, professionalNameSnapshot: professional(tip.professionalId).name }))
+  ownOperation(ctx, who, [...reservedComponents, ...items.flatMap(item => item.components)], tips)
+  const tipCents = sum(tips.map(tip => tip.amountCents))
+  return { ...priced, tips, tipCents, totalCents: sum([netCents, tipCents]) }
+}
+// Same financial calculation for catalog snapshots and immutable Agenda
+// reservations. Never reprice a reserved item from the current catalog.
+export function priceItems(items: ItemSnapshot[], discount?: CreateSaleInput["discount"]) {
   const gross = sum(items.map(item => item.subtotalCents))
-  const discountCents = discountAmount(gross, input.discount)
+  const discountCents = discountAmount(gross, discount)
   const discounts = allocate(discountCents, items.map(item => item.subtotalCents))
   items.forEach((item, index) => {
     item.discountCents = discounts[index]; item.totalCents = item.subtotalCents - item.discountCents
@@ -63,12 +73,8 @@ export async function snapshots(tx: CheckoutDatabase, ctx: Context, who: Identit
       component.commissionCents = percentage(component.commissionBaseCents, component.commissionBasisPoints)
     })
   })
-  const tips = input.tips.map(tip => ({ ...tip, professionalNameSnapshot: professional(tip.professionalId).name }))
-  ownOperation(ctx, who, items.flatMap(item => item.components), tips)
-  const tipCents = sum(tips.map(tip => tip.amountCents))
-  return { items, tips, servicesSubtotalCents: sum(items.filter(item => item.kind !== "PRODUCT").map(item => item.subtotalCents)),
-    productsSubtotalCents: sum(items.filter(item => item.kind === "PRODUCT").map(item => item.subtotalCents)), discountCents, tipCents,
-    totalCents: sum([gross - discountCents, tipCents]),
-    discountKind: !input.discount ? "NONE" as const : input.discount.kind === "FIXED" ? "MANUAL_FIXED" as const : "MANUAL_PERCENT" as const,
-    discountBasisPoints: input.discount?.kind === "PERCENT" ? input.discount.basisPoints : null }
+  return { items, servicesSubtotalCents: sum(items.filter(item => item.kind !== "PRODUCT").map(item => item.subtotalCents)),
+    productsSubtotalCents: sum(items.filter(item => item.kind === "PRODUCT").map(item => item.subtotalCents)), discountCents, netCents: gross - discountCents,
+    discountKind: !discount ? "NONE" as const : discount.kind === "FIXED" ? "MANUAL_FIXED" as const : "MANUAL_PERCENT" as const,
+    discountBasisPoints: discount?.kind === "PERCENT" ? discount.basisPoints : null }
 }
