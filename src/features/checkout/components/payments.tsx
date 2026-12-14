@@ -4,6 +4,7 @@ import { Banknote, CheckCircle2, CreditCard, Plus, QrCode, Trash2 } from "lucide
 import { Button } from "@/components/ui/button"
 import { Choice, Field } from "./fields"
 import { methodLabel, money, paymentInput } from "../helpers"
+import { financialTotal } from "../cashback"
 import { paymentError, paymentRemaining, paymentSummary } from "../payment-draft"
 import type { CheckoutController, CheckoutState } from "../controller"
 import type { Method } from "../types"
@@ -16,11 +17,11 @@ const methods = [
 ] as const
 
 export function Payments({ state, controller }: { state: CheckoutState; controller: CheckoutController }) {
-  const locked = state.busy || state.retry
-  const total = state.sale?.totalCents ?? 0
+  const locked = state.busy || state.cashbackBusy || state.retry
+  const total = financialTotal(state)
   const summary = paymentSummary(state.payments, total)
   const mixed = new Set(state.payments.map(payment => payment.method)).size > 1
-  const complete = state.payments.length > 0 && summary.valid && summary.remainingCents === 0 && state.payments.every(payment => payment.confirmed)
+  const complete = (total === 0 || state.payments.length > 0) && summary.valid && summary.remainingCents === 0 && state.payments.every(payment => payment.confirmed)
   const addMixed = () => {
     const current = controller.getSnapshot().payments
     if (new Set(current.map(payment => payment.method)).size > 1) return
@@ -62,11 +63,11 @@ export function Payments({ state, controller }: { state: CheckoutState; controll
 }
 
 export function FinalizeAction({ state, controller }: { state: CheckoutState; controller: CheckoutController }) {
-  const locked = state.busy || state.retry || state.editing
+  const locked = state.busy || state.cashbackBusy || (!!state.cashbackError && !!state.cashback) || state.retry || state.editing
   let error: string | null = null
-  try { paymentInput(state.payments, state.sale?.totalCents ?? 0) } catch (cause) { error = cause instanceof Error ? cause.message : "Confira os pagamentos." }
+  try { paymentInput(state.payments, financialTotal(state)) } catch (cause) { error = cause instanceof Error ? cause.message : "Confira os pagamentos." }
   return <div className="space-y-2">
-    <Button type="button" className="h-auto min-h-11 w-full whitespace-normal rounded-lg py-3 text-xs font-semibold" disabled={locked || !!error || !state.data?.openSessions.some(session => session.cashRegisterId === state.registerId)} onClick={() => { void controller.finalize() }}><CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />{state.busy ? "Processando…" : `Finalizar venda — ${money(state.sale?.totalCents ?? 0)}`}</Button>
+    <Button type="button" className="h-auto min-h-11 w-full whitespace-normal rounded-lg py-3 text-xs font-semibold" disabled={locked || !!error || !state.data?.openSessions.some(session => session.cashRegisterId === state.registerId)} onClick={() => { void controller.finalize() }}><CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />{state.busy ? "Processando…" : `Finalizar venda — ${money(financialTotal(state))}`}</Button>
     {!state.data?.openSessions.some(session => session.cashRegisterId === state.registerId) && <p className="text-[11px] text-primary">Selecione um caixa aberto para finalizar.</p>}
   </div>
 }

@@ -81,3 +81,19 @@ describe("Agenda: handlers autenticados, tenant-safe e assíncronos Next 16", ()
     expect((await appointments.GET(new Request("http://localhost/api/agenda/appointments?from=bad&to=bad"))).status).toBe(400)
   })
 })
+
+
+describe("edit reason at authenticated HTTP boundary", () => {
+  const requestEdit = (body: unknown) => new Request("http://localhost/api/agenda/appointments/appointment", { method: "PATCH", headers: { "Content-Type": "application/json", "Idempotency-Key": "edit-reason" }, body: JSON.stringify(body) })
+  const route = { params: Promise.resolve({ id: "appointment" }) }
+  it("owner may omit reason; handler does not trust a role in the payload", async () => {
+    expect((await appointment.PATCH(requestEdit(edit), route)).status).toBe(200)
+    expect((await appointment.PATCH(requestEdit({ ...edit, role: "BARBERSHOP_OWNER" }), route)).status).toBe(400)
+  })
+  it("assistant needs a nonblank reason even with a mocked production service", async () => {
+    vi.mocked(getSession).mockResolvedValue({ ...owner.session, tenantRole: "ASSISTANT" })
+    for (const reason of [undefined, "", "   "]) expect((await appointment.PATCH(requestEdit({ ...edit, reason }), route)).status).toBe(400)
+    expect(mocks.editAppointment).not.toHaveBeenCalled()
+    expect((await appointment.PATCH(requestEdit({ ...edit, reason: "Correção" }), route)).status).toBe(200)
+  })
+})

@@ -1,0 +1,2 @@
+import { benefits, benefitContext, benefitError, benefitResponse } from "@/lib/benefits/http"
+export async function GET(request: Request, route: { params: Promise<{ id: string }> }) { try { const ctx = await benefitContext(), { id } = await route.params; return benefitResponse(await benefits.statement(ctx, id, Object.fromEntries(new URL(request.url).searchParams))) } catch (error) { return benefitError(error) } }

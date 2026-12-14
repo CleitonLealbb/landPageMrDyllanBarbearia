@@ -1,6 +1,7 @@
 import { Prisma } from "@prisma/client"
 
 export const saleSelect = {
+  cashbackEnabled: true, cashbackSettlement: { select: { usedCents: true, generatedCents: true, grantedCents: true, recoveredCents: true, snapshot: true } },
   id: true, status: true, customerId: true, cashSessionId: true, origin: true, servicesSubtotalCents: true, productsSubtotalCents: true,
   discountKind: true, discountBasisPoints: true, discountCents: true, tipCents: true, totalCents: true, version: true,
   createdAt: true, finalizedAt: true, canceledAt: true, cancellationReason: true,

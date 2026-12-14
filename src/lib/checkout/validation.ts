@@ -27,7 +27,7 @@ export const createSaleSchema = z.object({
   if (new Set(input.tips.map(tip => tip.professionalId)).size !== input.tips.length) ctx.addIssue({ code: "custom", message: "Gorjeta duplicada." })
 })
 export const paymentSchema = z.object({ method: z.enum(["CASH", "PIX", "CREDIT_CARD", "DEBIT_CARD"]), appliedCents: positive, cashReceivedCents: positive.optional(), confirmed: z.literal(true) }).strict()
-export const finalizeSchema = z.object({ cashSessionId: identifier, expectedVersion: z.number().int().min(0).max(MAX_CENTS), payments: z.array(paymentSchema).max(20) }).strict()
+export const finalizeSchema = z.object({ cashSessionId: identifier, expectedVersion: z.number().int().min(0).max(MAX_CENTS), payments: z.array(paymentSchema).max(20), cashback: z.object({ amountCents: cents, fingerprint: z.string().regex(/^[a-f0-9]{64}$/) }).strict().optional() }).strict()
 export const cancelSchema = z.object({ cashSessionId: identifier.optional(), reason: z.string().trim().min(1).max(500) }).strict()
 const voidReason = z.string().transform(value => value.normalize("NFKC").replace(/[\u200B-\u200D\uFEFF]/g, "").replace(/\s+/gu, " ").trim()).pipe(z.string().min(1).max(500))
 export const voidSchema = z.object({ reason: voidReason, expectedVersion: z.number().int().min(0).max(MAX_CENTS) }).strict()

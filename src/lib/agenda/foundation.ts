@@ -77,7 +77,7 @@ export function availableWindows(shop: CalendarRevision | null, professional: Ca
 // Pure minute-precision conversion. Enumerating offsets avoids assumptions about
 // the machine timezone, DST size or the browser's preferred ambiguous instant.
 // No I/O, environment lookup, singleton or database client is imported here.
-export function localInstant(date: string, time: string, timezone: string, offsetMinutes?: number) {
+export function localOccurrences(date: string, time: string, timezone: string, offsetMinutes?: number) {
   localDate(date)
   if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) throw new Error("Invalid local time")
   const formatter = new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
@@ -89,6 +89,10 @@ export function localInstant(date: string, time: string, timezone: string, offse
     const part = (name: string) => parts.find(row => row.type === name)!.value
     if (`${part("year")}-${part("month")}-${part("day")}T${part("hour")}:${part("minute")}` === target) candidates.push({ instant, offset })
   }
+  return candidates.sort((a, b) => a.instant.getTime() - b.instant.getTime())
+}
+export function localInstant(date: string, time: string, timezone: string, offsetMinutes?: number) {
+  const candidates = localOccurrences(date, time, timezone, offsetMinutes)
   if (candidates.length === 0) throw new Error("Nonexistent local time or invalid offset")
   if (candidates.length !== 1) throw new Error("Ambiguous local time requires an explicit offset")
   return candidates[0].instant

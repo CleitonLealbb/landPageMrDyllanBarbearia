@@ -41,7 +41,7 @@ export function appointmentCheckout(client: AgendaClient, ctx: Context, key: str
     const items = [...prepared, ...(extra?.items.map(item => ({ ...item, appointmentItemId: null })) ?? [])]
     const servicesSubtotalCents = sum(items.filter(item => item.kind !== "PRODUCT").map(item => item.subtotalCents))
     const productsSubtotalCents = sum(items.filter(item => item.kind === "PRODUCT").map(item => item.subtotalCents))
-    const row = await db.sale.create({ data: { barbershopId: ctx.barbershopId, operatorId: actor, customerId: parent.customerId, origin: "AGENDA", appointmentId: id, status: "PENDING", servicesSubtotalCents, productsSubtotalCents, totalCents: sum([servicesSubtotalCents, productsSubtotalCents]) } })
+    const row = await db.sale.create({ data: { cashbackEnabled: true, barbershopId: ctx.barbershopId, operatorId: actor, customerId: parent.customerId, origin: "AGENDA", appointmentId: id, status: "PENDING", servicesSubtotalCents, productsSubtotalCents, totalCents: sum([servicesSubtotalCents, productsSubtotalCents]) } })
     for (const { components, ...item } of items) {
       const created = await db.saleItem.create({ data: { ...item, barbershopId: ctx.barbershopId, saleId: row.id } })
       for (const component of components) await db.saleServiceComponent.create({ data: { ...component, barbershopId: ctx.barbershopId, saleItemId: created.id } })

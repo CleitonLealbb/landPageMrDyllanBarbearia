@@ -1,0 +1,2805 @@
+{
+  "date": "2026-12-09",
+  "scenario8Executed": false,
+  "writes": 0,
+  "bootstrap": {
+    "legacyAlgorithm": "json-insertion-order-sha256-utf8-v1",
+    "canonicalAlgorithm": "canonical-json-sha256-utf8-v2",
+    "expectedLegacyHash": "2ed857859a12944c6efda44990e2cc7cff19b6e07740a47e21105980963901c1",
+    "legacyHash": "2ed857859a12944c6efda44990e2cc7cff19b6e07740a47e21105980963901c1",
+    "canonicalHash": "522ac415defb433e5b92a16e795e98fd7a50128acf6d078b9b8729995ff4fa17",
+    "matchesHistorical": true,
+    "id": "BOOTSTRA...bef23b",
+    "currentBlockedHash": "522ac415defb433e5b92a16e795e98fd7a50128acf6d078b9b8729995ff4fa17",
+    "reproducesHistorical": true,
+    "reproducesBlocked": true,
+    "selectedFields": [
+      "id",
+      "name",
+      "phone",
+      "email",
+      "address",
+      "status",
+      "createdAt",
+      "slug",
+      "timezone",
+      "customerCodeSequence"
+    ],
+    "canonicalFieldOrder": [
+      "address",
+      "createdAt",
+      "customerCodeSequence",
+      "email",
+      "id",
+      "name",
+      "phone",
+      "slug",
+      "status",
+      "timezone"
+    ],
+    "beforeCanonicalization": [
+      {
+        "id": {
+          "runtime": "string",
+          "json": "string",
+          "representation": "[VALUE_REDACTED]"
+        },
+        "name": {
+          "runtime": "string",
+          "json": "string",
+          "representation": "[VALUE_REDACTED]"
+        },
+        "phone": {
+          "runtime": "null",
+          "json": "null"
+        },
+        "email": {
+          "runtime": "null",
+          "json": "null"
+        },
+        "address": {
+          "runtime": "null",
+          "json": "null"
+        },
+        "status": {
+          "runtime": "string",
+          "json": "string",
+          "representation": "[VALUE_REDACTED]"
+        },
+        "createdAt": {
+          "runtime": "Date",
+          "json": "string",
+          "representation": "ISO-8601 UTC milliseconds"
+        },
+        "slug": {
+          "runtime": "string",
+          "json": "string",
+          "representation": "[VALUE_REDACTED]"
+        },
+        "timezone": {
+          "runtime": "string",
+          "json": "string",
+          "representation": "[VALUE_REDACTED]"
+        },
+        "customerCodeSequence": {
+          "runtime": "number",
+          "json": "number",
+          "representation": "[VALUE_REDACTED]"
+        }
+      }
+    ],
+    "afterCanonicalization": [
+      {
+        "address": {
+          "runtime": "null",
+          "json": "null"
+        },
+        "createdAt": {
+          "runtime": "string",
+          "json": "string",
+          "representation": "[VALUE_REDACTED]"
+        },
+        "customerCodeSequence": {
+          "runtime": "number",
+          "json": "number",
+          "representation": "[VALUE_REDACTED]"
+        },
+        "email": {
+          "runtime": "null",
+          "json": "null"
+        },
+        "id": {
+          "runtime": "string",
+          "json": "string",
+          "representation": "[VALUE_REDACTED]"
+        },
+        "name": {
+          "runtime": "string",
+          "json": "string",
+          "representation": "[VALUE_REDACTED]"
+        },
+        "phone": {
+          "runtime": "null",
+          "json": "null"
+        },
+        "slug": {
+          "runtime": "string",
+          "json": "string",
+          "representation": "[VALUE_REDACTED]"
+        },
+        "status": {
+          "runtime": "string",
+          "json": "string",
+          "representation": "[VALUE_REDACTED]"
+        },
+        "timezone": {
+          "runtime": "string",
+          "json": "string",
+          "representation": "[VALUE_REDACTED]"
+        }
+      }
+    ],
+    "sameNormalizedValues": true,
+    "classification": "canonicalization_only"
+  },
+  "historicalFixtures": {
+    "total": 64,
+    "countsMatch": true,
+    "sanitizedIdsMatch": true,
+    "historicalFullRowFingerprintsAvailable": false,
+    "archivedProjectionComparisons": {
+      "sales": {
+        "records": 3,
+        "fields": [
+          "id",
+          "status",
+          "version",
+          "totalCents",
+          "customerId",
+          "cashSessionId",
+          "finalizedAt",
+          "label"
+        ]
+      },
+      "settlements": {
+        "records": 2,
+        "fields": [
+          "id",
+          "saleId",
+          "accountId",
+          "policyId",
+          "usedCents",
+          "generatedCents",
+          "grantedCents",
+          "recoveredCents"
+        ]
+      },
+      "lots": {
+        "records": 2,
+        "fields": [
+          "id",
+          "accountId",
+          "sourceSaleId",
+          "amountCents",
+          "createdAt",
+          "expiresAt",
+          "remainingCents"
+        ]
+      },
+      "entries": {
+        "records": 4,
+        "fields": [
+          "id",
+          "accountId",
+          "lotId",
+          "saleId",
+          "kind",
+          "amountCents"
+        ]
+      },
+      "accounts": {
+        "records": 1,
+        "fields": [
+          "id",
+          "customerId",
+          "postedBalanceCents"
+        ]
+      },
+      "commissions": {
+        "records": 2,
+        "fields": [
+          "id",
+          "baseCents",
+          "amountCents",
+          "kind"
+        ]
+      },
+      "payments": {
+        "records": 0,
+        "fields": []
+      },
+      "idempotencies": {
+        "records": 11,
+        "fields": [
+          "id",
+          "operation",
+          "keySuffix",
+          "saleId",
+          "responseStatus",
+          "requestHash",
+          "resultHash"
+        ]
+      },
+      "audits": {
+        "records": 11,
+        "fields": [
+          "id",
+          "actorId",
+          "action",
+          "entity",
+          "entityId",
+          "idempotencyKeySuffix"
+        ]
+      }
+    },
+    "tables": {
+      "Appointment": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "professionalId",
+          "customerId",
+          "customerNameSnapshot",
+          "customerContactSnapshot",
+          "professionalNameSnapshot",
+          "timezoneSnapshot",
+          "origin",
+          "status",
+          "version",
+          "plannedDurationMinutes",
+          "adjustedDurationMinutes",
+          "durationAdjustmentReason",
+          "durationAdjustedById",
+          "internalNotes",
+          "createdById",
+          "updatedById",
+          "startedById",
+          "createdAt",
+          "updatedAt",
+          "startedAt",
+          "completedAt",
+          "canceledAt",
+          "cancellationReason",
+          "cancellationOrigin",
+          "noShowAt",
+          "noShowReason"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "AppointmentItem": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "componentCountSnapshot",
+          "id",
+          "barbershopId",
+          "appointmentId",
+          "professionalId",
+          "serviceId",
+          "packageId",
+          "kind",
+          "nameSnapshot",
+          "professionalNameSnapshot",
+          "priceCentsSnapshot",
+          "durationMinutesSnapshot",
+          "quantity",
+          "ordinal",
+          "createdById",
+          "removedById",
+          "removedAt",
+          "removedReason",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "AppointmentServiceComponent": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "appointmentItemId",
+          "professionalId",
+          "serviceId",
+          "serviceNameSnapshot",
+          "professionalNameSnapshot",
+          "priceCentsSnapshot",
+          "durationMinutesSnapshot",
+          "ordinal",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "Barbershop": {
+        "count": 1,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "name",
+          "phone",
+          "email",
+          "address",
+          "status",
+          "createdAt",
+          "slug",
+          "timezone",
+          "customerCodeSequence"
+        ],
+        "legacyHashOnCurrentRows": "5d77d782c9566814c8c2995599de3d82968a58add4d054bcbcaab63e306d928c",
+        "canonicalHashOnCurrentRows": "078063b9e5d73759da77020094b82af96581f52a743bd9c7caf54ff60d9c0c00",
+        "archivedFullRowHash": null
+      },
+      "BarbershopCustomer": {
+        "count": 1,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "customerAccountId",
+          "status",
+          "internalNotes",
+          "createdAt",
+          "updatedAt",
+          "name",
+          "phone",
+          "phoneNormalized",
+          "email",
+          "birthDate",
+          "codeNumber",
+          "cpf",
+          "preferredProfessionalId",
+          "marketingConsent"
+        ],
+        "legacyHashOnCurrentRows": "96177be0996ae67d5e731d8b3b273adf50d61af45407f74918205e5ed98c9c25",
+        "canonicalHashOnCurrentRows": "00adeb88c6029c015fa9978196bcb8a6f3bda2d5dd969551d0d5be321962753f",
+        "archivedFullRowHash": null
+      },
+      "BarbershopUser": {
+        "count": 1,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "userId",
+          "barbershopId",
+          "role",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRows": "d7efa25a643188d05f36493ec4b5f78cf89ee79fbc0880a195fa4716e422bc67",
+        "canonicalHashOnCurrentRows": "fa5eece4ad3a057d3f0bc9b510009e750d4faa0a0a2c72035c41a5ab55e0f829",
+        "archivedFullRowHash": null
+      },
+      "CashMovement": {
+        "count": 1,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "cashSessionId",
+          "saleId",
+          "paymentId",
+          "actorId",
+          "kind",
+          "amountCents",
+          "reason",
+          "reversalOfId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRows": "27bf050fa490eb1705fe9ece2fbe3f243d4bd169b7e29dfeb6d510d96bcaa987",
+        "canonicalHashOnCurrentRows": "c8ed25ebe88a4b26391c346354a0c7cd3838f10202bbfbf0283cd0764480f298",
+        "archivedFullRowHash": null
+      },
+      "CashRegister": {
+        "count": 1,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "name",
+          "active",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRows": "734695d8ec858e9866f6ca9669f473a96d23c311a476ee7f4b7e8e1f17698147",
+        "canonicalHashOnCurrentRows": "ea2c2fca9068c0b573f4e3c418832158b9fb69c31d27ba5bcdaea0c9a9c28c8a",
+        "archivedFullRowHash": null
+      },
+      "CashSession": {
+        "count": 1,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "cashRegisterId",
+          "openedById",
+          "closedById",
+          "shift",
+          "status",
+          "openingBalanceCents",
+          "expectedBalanceCents",
+          "countedBalanceCents",
+          "differenceCents",
+          "notes",
+          "openedAt",
+          "closedAt",
+          "version"
+        ],
+        "legacyHashOnCurrentRows": "fbd8b6502126050cfe57a476e06177df05a3280cd9c2052ac57431950fe58911",
+        "canonicalHashOnCurrentRows": "79d15e3f18ee6cdc8bdcb74908907c9d8c28f81bd8f28ad676220d3c391af0d4",
+        "archivedFullRowHash": null
+      },
+      "CashbackAccount": {
+        "count": 1,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "customerId",
+          "postedBalanceCents",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRows": "4c5c3b272a075e1678883894bebcba48eb83c47feaa03c09ab9e44f8c1d258b3",
+        "canonicalHashOnCurrentRows": "d2c5e996306753509b2841444b6453527836856c4691de01f2a12d7287c9da26",
+        "archivedFullRowHash": null
+      },
+      "CashbackEntry": {
+        "count": 4,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "accountId",
+          "lotId",
+          "actorId",
+          "kind",
+          "amountCents",
+          "reason",
+          "createdAt",
+          "saleId"
+        ],
+        "legacyHashOnCurrentRows": "66ef90157e335c902492f8f4297dab549ca32909754e740b3bada4266b77c9c2",
+        "canonicalHashOnCurrentRows": "5aa31d48924d14f9d4ec60981c133f2daa2e24db13e14d2ec85ccf1af7ae6c3a",
+        "archivedFullRowHash": null
+      },
+      "CashbackLot": {
+        "count": 2,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "accountId",
+          "policyId",
+          "actorId",
+          "amountCents",
+          "reason",
+          "ruleSnapshot",
+          "createdAt",
+          "expiresAt",
+          "restoredFromEntryId",
+          "sourceSaleId"
+        ],
+        "legacyHashOnCurrentRows": "eb1941dacf9ad188b1c2f87908291f717d9cad9c46ca654d571c8151e2c5541f",
+        "canonicalHashOnCurrentRows": "3eedd080909325be5a1cb5ceb40d642303a96abb33b59bb91a618fe700631806",
+        "archivedFullRowHash": null
+      },
+      "CashbackPolicyRevision": {
+        "count": 1,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "revision",
+          "basisPoints",
+          "maximumUseBasisPoints",
+          "minimumPurchaseCents",
+          "validityDays",
+          "scope",
+          "reason",
+          "createdById",
+          "publishedById",
+          "createdAt",
+          "publishedAt",
+          "usageScope"
+        ],
+        "legacyHashOnCurrentRows": "afa7faf3480f02f922c8817ab5292bfbb766ef7a6fddbfcbeedf74494f328008",
+        "canonicalHashOnCurrentRows": "8ba272e00fcec76507221956fd96da7b03170ad5ff778285c7f59be27e4dba0b",
+        "archivedFullRowHash": null
+      },
+      "CashbackPolicyTarget": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "policyId",
+          "mode",
+          "serviceId",
+          "packageId",
+          "productId"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "CashbackRecoveryEntry": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "accountId",
+          "lotId",
+          "saleId",
+          "actorId",
+          "kind",
+          "amountCents",
+          "reversalOfId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "CashbackSale": {
+        "count": 2,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "saleId",
+          "accountId",
+          "policyId",
+          "actorId",
+          "usedCents",
+          "generatedCents",
+          "grantedCents",
+          "recoveredCents",
+          "snapshot",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRows": "4b8f104102358029c7a71321edea97c26d7808dacffe70848aa968eaf0857e9b",
+        "canonicalHashOnCurrentRows": "47dd83d72dfc637c14d72301853bdcc2495dd4f3ec1bd30cd93987f08d79a915",
+        "archivedFullRowHash": null
+      },
+      "CashbackUsageTarget": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "policyId",
+          "serviceId",
+          "packageId",
+          "productId"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "CheckoutActor": {
+        "count": 11,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "identityType",
+          "userId",
+          "professionalId",
+          "nameSnapshot",
+          "roleSnapshot",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRows": "ce4439a021f44c6c208b33488f700e7958632adf408034aece532a6882be81e4",
+        "canonicalHashOnCurrentRows": "fdcece1c720d75dcbb97507b0c76a8b81148ea65823a0f44b359ba91b07ef1a6",
+        "archivedFullRowHash": null
+      },
+      "CheckoutAuditEvent": {
+        "count": 11,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "actorId",
+          "action",
+          "entity",
+          "entityId",
+          "metadata",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRows": "fec0a614f8cf174a85b0ea3c516e9c4206fb1bc351aad2b24f7862ab3cc2cf4b",
+        "canonicalHashOnCurrentRows": "d646b90b1c830fc7c8cbc1467611ae15e4d795c562e63d89a0c1bb6de5300d96",
+        "archivedFullRowHash": null
+      },
+      "CheckoutIdempotency": {
+        "count": 11,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "actorId",
+          "operation",
+          "key",
+          "requestHash",
+          "saleId",
+          "responseStatus",
+          "result",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRows": "f567fa5b199a92054a03d7bc9a583d40650040ebc6f995dc50e1f0f223b06bdd",
+        "canonicalHashOnCurrentRows": "ae7c96363ee08647b13f272eea6ec40e48f3af719c4edf4620f6d46de5401b42",
+        "archivedFullRowHash": null
+      },
+      "CommissionEntry": {
+        "count": 2,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "componentId",
+          "professionalId",
+          "actorId",
+          "kind",
+          "status",
+          "baseCents",
+          "basisPoints",
+          "amountCents",
+          "reversalOfId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRows": "1fa80b5f0cf20bca35ef94a59cadef59a1542fac62b0656f9bfecd9f21fbde6d",
+        "canonicalHashOnCurrentRows": "6fcdd693c11c7900df9c0bde3b77a0f5a8669a4b2aa6bcd6f13faba6619ddf46",
+        "archivedFullRowHash": null
+      },
+      "CustomerAccount": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "name",
+          "email",
+          "passwordHash",
+          "phone",
+          "sessionVersion",
+          "createdAt",
+          "updatedAt"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "InventoryBalance": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "productId",
+          "quantity",
+          "version",
+          "updatedAt"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "InventoryMovement": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "productId",
+          "saleItemId",
+          "actorId",
+          "kind",
+          "quantityDelta",
+          "reason",
+          "reversalOfId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "Payment": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "saleId",
+          "actorId",
+          "method",
+          "status",
+          "appliedCents",
+          "cashReceivedCents",
+          "changeCents",
+          "refundedCents",
+          "recordedAt",
+          "refundedAt"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "Product": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "name",
+          "description",
+          "sku",
+          "barcode",
+          "categoryId",
+          "priceCents",
+          "costCents",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "ProductCategory": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "name",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "Professional": {
+        "count": 1,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "name",
+          "email",
+          "role",
+          "permissionLevel",
+          "commission",
+          "specialties",
+          "photoUrl",
+          "status",
+          "password",
+          "inviteToken",
+          "inviteExpires",
+          "resetToken",
+          "resetExpires",
+          "createdAt",
+          "sessionVersion",
+          "userId"
+        ],
+        "legacyHashOnCurrentRows": "7f4d3ac9c73941680079157cf8644d008d78aa281880cd5aa0cb418f3aff948d",
+        "canonicalHashOnCurrentRows": "b9c592f6fcbe590bd7aac3f6cf584509fca717e6c61a2d0380dcc840cbe303ee",
+        "archivedFullRowHash": null
+      },
+      "ProfessionalService": {
+        "count": 1,
+        "primaryKey": [
+          "barbershopId",
+          "professionalId",
+          "serviceId"
+        ],
+        "fields": [
+          "barbershopId",
+          "professionalId",
+          "serviceId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRows": "88dd19c7b7f75e98aadb5954c2d4002da81d22e306de4ec43619cca2e72176f6",
+        "canonicalHashOnCurrentRows": "ffe604bad3a76b6dbd0986eb511d40decfd21523f4ac1c582b042ff0ade6f903",
+        "archivedFullRowHash": null
+      },
+      "Sale": {
+        "count": 3,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "customerId",
+          "operatorId",
+          "canceledById",
+          "cashSessionId",
+          "origin",
+          "status",
+          "servicesSubtotalCents",
+          "productsSubtotalCents",
+          "discountKind",
+          "discountBasisPoints",
+          "couponCodeSnapshot",
+          "discountCents",
+          "tipCents",
+          "totalCents",
+          "version",
+          "createdAt",
+          "updatedAt",
+          "finalizedAt",
+          "canceledAt",
+          "cancellationReason",
+          "voidedAt",
+          "voidedById",
+          "voidReason",
+          "appointmentId",
+          "cashbackEnabled"
+        ],
+        "legacyHashOnCurrentRows": "e81ffde35ae43b5712928b9b024819f4fcc3a2baa12ccf095f1ea63937843970",
+        "canonicalHashOnCurrentRows": "aebeefc39ca50fa7a6be1b322a5d8167de4ab91352a0f58d4c2206372e169042",
+        "archivedFullRowHash": null
+      },
+      "SaleItem": {
+        "count": 3,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "saleId",
+          "kind",
+          "serviceId",
+          "packageId",
+          "productId",
+          "nameSnapshot",
+          "unitPriceCents",
+          "originalUnitPriceCents",
+          "quantity",
+          "subtotalCents",
+          "discountCents",
+          "totalCents",
+          "createdAt",
+          "durationMinutesSnapshot",
+          "removedAt",
+          "removedById",
+          "removedReason",
+          "appointmentItemId"
+        ],
+        "legacyHashOnCurrentRows": "589c36ba8fee9998dca28c5ec446944b22684498368e1df0d73ccf24e05d9133",
+        "canonicalHashOnCurrentRows": "65fa5182ade62798f3eab3e57dbe6b161e061a30c4e21d312758b7b432f2ec56",
+        "archivedFullRowHash": null
+      },
+      "SaleServiceComponent": {
+        "count": 3,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "saleItemId",
+          "serviceId",
+          "professionalId",
+          "serviceNameSnapshot",
+          "professionalNameSnapshot",
+          "unitOrdinal",
+          "componentOrdinal",
+          "originalPriceCents",
+          "allocationWeightCents",
+          "allocatedGrossCents",
+          "allocatedDiscountCents",
+          "commissionBaseCents",
+          "commissionBasisPoints",
+          "commissionCents",
+          "createdAt",
+          "durationMinutesSnapshot"
+        ],
+        "legacyHashOnCurrentRows": "fd890a638ea52055087241ed34874fdbb415f59fc81a7fd1fd1c4025d42f2b05",
+        "canonicalHashOnCurrentRows": "fd8302e96d1cc624e204abf0eafb1e21ef57f231b3cc4b9618f46daad3706e61",
+        "archivedFullRowHash": null
+      },
+      "SaleTip": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "saleId",
+          "professionalId",
+          "professionalNameSnapshot",
+          "amountCents",
+          "createdAt",
+          "removedAt",
+          "removedById",
+          "removedReason"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "ScheduleCalendar": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "timezoneSnapshot",
+          "id",
+          "barbershopId",
+          "professionalId",
+          "scope",
+          "version",
+          "changeReason",
+          "createdById",
+          "supersededById",
+          "effectiveFrom",
+          "effectiveUntil",
+          "publishedAt"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "ScheduleDateException": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "calendarId",
+          "date",
+          "kind",
+          "reason"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "ScheduleEntry": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "version",
+          "id",
+          "barbershopId",
+          "professionalId",
+          "appointmentId",
+          "kind",
+          "blockReason",
+          "reason",
+          "startsAt",
+          "endsAt",
+          "createdById",
+          "releasedById",
+          "releasedAt",
+          "releaseReason",
+          "createdAt",
+          "overlapAuthorization"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "ScheduleExceptionWindow": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "exceptionId",
+          "startMinute",
+          "endMinute"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "ScheduleWeeklyWindow": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "calendarId",
+          "weekday",
+          "startMinute",
+          "endMinute",
+          "validFrom",
+          "validUntil"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "Service": {
+        "count": 1,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "name",
+          "description",
+          "priceCents",
+          "durationMinutes",
+          "status",
+          "displayOrder",
+          "createdAt",
+          "updatedAt",
+          "categoryId"
+        ],
+        "legacyHashOnCurrentRows": "e0b97e3c10b511d98174c36b6e6100d88fc486e54e8c6d35c603f82b440f76ca",
+        "canonicalHashOnCurrentRows": "b4b929713a728533f9c6cbda9c2965f83991917814bf1a4720b5c9e0a34bcc4f",
+        "archivedFullRowHash": null
+      },
+      "ServiceCategory": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "name",
+          "description",
+          "displayOrder",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "ServicePackage": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "name",
+          "description",
+          "priceCents",
+          "displayOrder",
+          "status",
+          "createdAt",
+          "updatedAt",
+          "durationMinutes"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "ServicePackageItem": {
+        "count": 0,
+        "primaryKey": [
+          "barbershopId",
+          "packageId",
+          "serviceId"
+        ],
+        "fields": [
+          "barbershopId",
+          "packageId",
+          "serviceId",
+          "displayOrder"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "TvMedia": {
+        "count": 0,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "barbershopId",
+          "name",
+          "url",
+          "type",
+          "order",
+          "active",
+          "createdAt",
+          "updatedAt",
+          "duration"
+        ],
+        "legacyHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "canonicalHashOnCurrentRows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "archivedFullRowHash": null
+      },
+      "User": {
+        "count": 1,
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          "id",
+          "name",
+          "email",
+          "password",
+          "role",
+          "photoUrl",
+          "resetToken",
+          "resetExpires",
+          "createdAt",
+          "sessionVersion"
+        ],
+        "legacyHashOnCurrentRows": "80659980bb174ea82f5c9cc92f0d90d238bce6adc0aae84f58d0d6353e63d6b5",
+        "canonicalHashOnCurrentRows": "69e1e96fbdc94e197feaa23108e133b6405a6b266a88a9af87f321f3bb25793e",
+        "archivedFullRowHash": null
+      }
+    },
+    "records": [
+      {
+        "table": "Barbershop",
+        "id": "CASHBACK...tenant",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "name",
+          "phone",
+          "email",
+          "address",
+          "status",
+          "createdAt",
+          "slug",
+          "timezone",
+          "customerCodeSequence"
+        ],
+        "legacyHashOnCurrentRecord": "1e5d144e6bc77fbd862c60752b1ef4317c107f712359983e22113475b5fd99d6",
+        "canonicalHashOnCurrentRecord": "5e30b1a59ca5cb2b292eb5888d344309108d505920233256de50c23b5213a3c7",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "BarbershopCustomer",
+        "id": "49b3e279...5bf404",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "customerAccountId",
+          "status",
+          "internalNotes",
+          "createdAt",
+          "updatedAt",
+          "name",
+          "phone",
+          "phoneNormalized",
+          "email",
+          "birthDate",
+          "codeNumber",
+          "cpf",
+          "preferredProfessionalId",
+          "marketingConsent"
+        ],
+        "legacyHashOnCurrentRecord": "aa92dc5336e0e71dee679d2e23f980654528435d823bae10edf6e67339d2d643",
+        "canonicalHashOnCurrentRecord": "4b1d53c99ee392c0b8d97e669bb0af4bb2320cf910ced012580963cdb587c97e",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "BarbershopUser",
+        "id": "45e3e2c5...16d91b",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "userId",
+          "barbershopId",
+          "role",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "f8617936c492bcd6f72eca4736e4154d60fa05c10c8876147c9e18228caa4b40",
+        "canonicalHashOnCurrentRecord": "38a83f3d32d9e684ad4d092c7072a16aaa4f2b607b3ade8ccec5e4a9a2cd74cf",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CashMovement",
+        "id": "d223cf74...296483",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "kind",
+          "amountCents",
+          "saleId",
+          "paymentId",
+          "cashSessionId"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "reason",
+          "reversalOfId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "af092fda91486729f9b8d541fac9afa727add5faed76e6ddfe7110b317a47372",
+        "canonicalHashOnCurrentRecord": "4929bbb1445e9de0958952dab36f6e811b6198e8f857e9efd8001d4edfb4d701",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CashRegister",
+        "id": "ec8a5417...129e99",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "name",
+          "active",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "cd1b4b08d8a09f64dae1fd7ac373e6307fcf9d9dbf37e16a2bcb66920792e242",
+        "canonicalHashOnCurrentRecord": "5eef6a2327d8cd6b35a54273b52bb336c7569cc069126c7bbaafe4ed818e5788",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CashSession",
+        "id": "b7abf61b...f44b61",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "openingBalanceCents",
+          "status"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "cashRegisterId",
+          "openedById",
+          "closedById",
+          "shift",
+          "expectedBalanceCents",
+          "countedBalanceCents",
+          "differenceCents",
+          "notes",
+          "openedAt",
+          "closedAt",
+          "version"
+        ],
+        "legacyHashOnCurrentRecord": "49133ff85198250d4a1a259eb5180f5f07695aa54ea5522ab6286452bfbda627",
+        "canonicalHashOnCurrentRecord": "a922a52e1ebc0df6e53ed1874b56b5fc28b6dac5025ce56c45a794190c06c3bf",
+        "archivedFullRowHash": null,
+        "historicalEvidenceSource": "additionalReadOnlyEvidence.movements: joined openingBalanceCents and sessionStatus"
+      },
+      {
+        "table": "CashbackAccount",
+        "id": "6848b976...650f41",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "customerId",
+          "postedBalanceCents"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "3b29207b63e883dddb86f03504f61a0941490e2ecdc759efe78fce97da3ede92",
+        "canonicalHashOnCurrentRecord": "c4b481a74115709107ca6b287146dc11ac9d27c146d8fc677026b6122e6a464c",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CashbackEntry",
+        "id": "20791415...703819",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "accountId",
+          "lotId",
+          "saleId",
+          "kind",
+          "amountCents"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "reason",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "86aa157f0f2b97726c69c2feef299525b73725376e2d518dadb588b4e897f4b6",
+        "canonicalHashOnCurrentRecord": "812fcf52e7bf57a7c9a5209ae6c17aba02484d8912f3f343ff1022afe675b7be",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CashbackEntry",
+        "id": "7954f147...cf29df",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "accountId",
+          "lotId",
+          "saleId",
+          "kind",
+          "amountCents"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "reason",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "97512bf51ea09c4e4257133ad5f26605696f8dbb98d876c9aa50e295d31fd4ae",
+        "canonicalHashOnCurrentRecord": "22e6c748eb1b3ec2a2eefdc7da19cdcf91bf74b7d7e2ef0df04f407076afc7ed",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CashbackEntry",
+        "id": "de145cf2...d9c2e5",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "accountId",
+          "lotId",
+          "saleId",
+          "kind",
+          "amountCents"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "reason",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "cb77f4a2dd095a17488e9c2fadf7478f6c469797e85da91bc75001cbd844e7f8",
+        "canonicalHashOnCurrentRecord": "679e5f7a11df9a505f6601bd174e5ad8db6b7d999e8cca66fed0fe0ac7cc4363",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CashbackEntry",
+        "id": "e6fc7090...b68e91",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "accountId",
+          "lotId",
+          "saleId",
+          "kind",
+          "amountCents"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "reason",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "2ab28b477df103ef8dd400f4f4e3cc19d6d2e33b5fece9a1eb4698e0b8badfc9",
+        "canonicalHashOnCurrentRecord": "6e34d97d4cb8125a8a9f8be7e6eb9c7f9a3f3470d1049a420e945e63c44cae67",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CashbackLot",
+        "id": "2a62b3c3...d00629",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "accountId",
+          "sourceSaleId",
+          "amountCents",
+          "createdAt",
+          "expiresAt"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "policyId",
+          "actorId",
+          "reason",
+          "ruleSnapshot",
+          "restoredFromEntryId"
+        ],
+        "legacyHashOnCurrentRecord": "c128b3704b6268ee3e3303ddc73c658c68c7bfde03d541fa9508f0350addbfa8",
+        "canonicalHashOnCurrentRecord": "eccc59bb75323faa9b57b9bd6ab30c09967c3e2abbfc46a4870229c5b8877c58",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CashbackLot",
+        "id": "f8faeb77...4dbf8a",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "accountId",
+          "sourceSaleId",
+          "amountCents",
+          "createdAt",
+          "expiresAt"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "policyId",
+          "actorId",
+          "reason",
+          "ruleSnapshot",
+          "restoredFromEntryId"
+        ],
+        "legacyHashOnCurrentRecord": "5e52da1bd30d9347d37e9a962669e201ed2abd1ce4c714dbc6567297aeaab364",
+        "canonicalHashOnCurrentRecord": "de27eee6adff1eae09d68cbd8264a4e15b0384f7b8f7cdb7046bb1aa8ac03470",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CashbackPolicyRevision",
+        "id": "3a3a8906...cf9e0e",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "revision",
+          "basisPoints",
+          "maximumUseBasisPoints",
+          "minimumPurchaseCents",
+          "validityDays",
+          "scope",
+          "reason",
+          "createdById",
+          "publishedById",
+          "createdAt",
+          "publishedAt",
+          "usageScope"
+        ],
+        "legacyHashOnCurrentRecord": "991142fdbf68e0a7c07a03f5a3975ba6579e4c36712c2764b82315bffd1b014f",
+        "canonicalHashOnCurrentRecord": "2cad082372a9284dae5b69c49eecb4b03ea99fd7330f1e142a489ffd17d1e547",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CashbackSale",
+        "id": "cea039fa...84e66e",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "saleId",
+          "accountId",
+          "policyId",
+          "usedCents",
+          "generatedCents",
+          "grantedCents",
+          "recoveredCents"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "snapshot",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "2ad1e7f3946bb3891ea81aa3756a3d3327e22a8a38b8b762527d5cf7b5c47f0b",
+        "canonicalHashOnCurrentRecord": "7a0bffb40bf34bd02f32345d6d62cf9ed422f85fe774727b7ada07b8a8c6673c",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CashbackSale",
+        "id": "ebb17a3e...3d97c5",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "saleId",
+          "accountId",
+          "policyId",
+          "usedCents",
+          "generatedCents",
+          "grantedCents",
+          "recoveredCents"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "snapshot",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "f17b640eb329f8a30def5cec2f15045a2e8b246dfa6d4d8a8a2688fffb0d4148",
+        "canonicalHashOnCurrentRecord": "7eeaf05a561ba39a6bef39774b55f9b8bb7bbfedbe64aaf998cd2125cf5d665b",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutActor",
+        "id": "0517734d...d00b1a",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "identityType",
+          "userId",
+          "professionalId",
+          "nameSnapshot",
+          "roleSnapshot",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "9a97616d6b9fcaf30bb831dff3319aff7c57b3adbb282b08e1bf0afc34f5f482",
+        "canonicalHashOnCurrentRecord": "32a59f1697b4e280189b5d371413f6c17179e6c82b25f6be13e6f46841bdb90b",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutActor",
+        "id": "166688a1...7f887a",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "identityType",
+          "userId",
+          "professionalId",
+          "nameSnapshot",
+          "roleSnapshot",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "fd70c5bb4313bf4de5588fccddc32aff34c547ec46941132f4abe9a3d1462ccc",
+        "canonicalHashOnCurrentRecord": "d916ba06c117decd9c1b8312b32e547268e804f4ad8b7ea58c6458e64c937db9",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutActor",
+        "id": "17e5c67b...a22d8c",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "identityType",
+          "userId",
+          "professionalId",
+          "nameSnapshot",
+          "roleSnapshot",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "60290510cb01df113169287e84b29f3d7a63ef595234b06a8a162220681eda3b",
+        "canonicalHashOnCurrentRecord": "dec190912ff03fea85c5385c6cab7d5d7721cf712ce05f3216222e5c9c015eb0",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutActor",
+        "id": "531bb2c9...6ba60c",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "identityType",
+          "userId",
+          "professionalId",
+          "nameSnapshot",
+          "roleSnapshot",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "290806beb45a767d258940ecd45b5586ff95cda6c877d13492bb81751a7761c4",
+        "canonicalHashOnCurrentRecord": "8db45efa9175be79d6caa0e50cb85f9a521c3a42f3be10b13326438946bcd8eb",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutActor",
+        "id": "637b49bf...5349ba",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "identityType",
+          "userId",
+          "professionalId",
+          "nameSnapshot",
+          "roleSnapshot",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "56d9550dc0942af1c821b33af3f6268ea40319bec3a140fb185f7f772b12ebff",
+        "canonicalHashOnCurrentRecord": "ddb333ce7b6695227ad7f85dc59f29b007ecf718479814f566442bcd9e71204f",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutActor",
+        "id": "7f4105b3...444c3f",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "identityType",
+          "userId",
+          "professionalId",
+          "nameSnapshot",
+          "roleSnapshot",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "0293373c366819831f7668192b22b7fbe86a495a8fcad803f13ad2ec4233c997",
+        "canonicalHashOnCurrentRecord": "62dc03a4b4f76ed79c5b2a7abd2c1623a4e84a534413ccb8dc5444f4804a1c8b",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutActor",
+        "id": "900d2ddd...a17367",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "identityType",
+          "userId",
+          "professionalId",
+          "nameSnapshot",
+          "roleSnapshot",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "8d167389850f6aa49ae13e80fdf127a9b2fdb8fc8fc8531c31ee10b26c9ccb3a",
+        "canonicalHashOnCurrentRecord": "856a3517863dbab9177afa53d7945d73c9e5950c7fda043f0d21e6ff896a5908",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutActor",
+        "id": "d45cd784...714360",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "identityType",
+          "userId",
+          "professionalId",
+          "nameSnapshot",
+          "roleSnapshot",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "0f4b99e16077e5abf8eb1bef7d1aaa9bd806a7f818f4e61eb558628b48c46f0b",
+        "canonicalHashOnCurrentRecord": "dfd08c4f0741e71bfe4744832bb9fa70bdb2fceed2c042c8ba46daf0bd46107c",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutActor",
+        "id": "d51be01b...ea2788",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "identityType",
+          "userId",
+          "professionalId",
+          "nameSnapshot",
+          "roleSnapshot",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "50306fae939f9cea9927e788c027b062cac99757681e245b5beb2e80a4bdbbb7",
+        "canonicalHashOnCurrentRecord": "4e7a3d4a1d56ae0b5dda1f2025fdc48d5c31098379ce0a866df591c0635a9d76",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutActor",
+        "id": "e89a239b...f94a4b",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "identityType",
+          "userId",
+          "professionalId",
+          "nameSnapshot",
+          "roleSnapshot",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "13f08abf915db8b52a45776bb65b8c98e3e8fa471b92848188b75f4d228cb92a",
+        "canonicalHashOnCurrentRecord": "dd759f3c7b532395ebd3b879c6d80dd929887db8bcc9cab8c933424941f2c939",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutActor",
+        "id": "e9298274...123fb9",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "identityType",
+          "userId",
+          "professionalId",
+          "nameSnapshot",
+          "roleSnapshot",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "25be8fbdea3cf4fbe19c4a673510575ac66f57cb25e28514190366967f8d7424",
+        "canonicalHashOnCurrentRecord": "0b3424669582dfb4c578e4d6672eabcb23730bdf2bbc79cb22857f8d643ae9dd",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutAuditEvent",
+        "id": "008f83a3...e692a1",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "actorId",
+          "action",
+          "entity",
+          "entityId"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "metadata",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "3a70a504ce35bd8f200d5a8f5f4f6590c8622f61af72c875454e2cb68e8048b4",
+        "canonicalHashOnCurrentRecord": "2d0ccd0e66265fa37dc43e1ef2f357d28b095a7a5de655ea0481600ac91b88e0",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutAuditEvent",
+        "id": "1aa662fe...150181",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "actorId",
+          "action",
+          "entity",
+          "entityId"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "metadata",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "64c9123087b61e6814293c7484a08844cae79142a594a810505ace9b447e6604",
+        "canonicalHashOnCurrentRecord": "fb0632ddd95c52e5f76c166d0d5a29ac4a08dcfeed8c00b8de5305047f5da352",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutAuditEvent",
+        "id": "2b719c1c...cb3cbb",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "actorId",
+          "action",
+          "entity",
+          "entityId"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "metadata",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "d2aed2ad6a5e3c2e3c896e9ff0be791f35177c1ea8fa8a2933260cb42dec9ece",
+        "canonicalHashOnCurrentRecord": "1386242515f14c7364033fce9f46bbfad08b8fa43ed6466a519e6189b3aac51c",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutAuditEvent",
+        "id": "39279d30...a48fb3",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "actorId",
+          "action",
+          "entity",
+          "entityId"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "metadata",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "68d9dbf154699dc68c259cb2c1412f8d8c2687de9e9dcc8992d2d2775e807672",
+        "canonicalHashOnCurrentRecord": "10247adece9a654501432334245b78b60418f5a57ada96dfa8009159202627f0",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutAuditEvent",
+        "id": "402cfbb6...d7cb46",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "actorId",
+          "action",
+          "entity",
+          "entityId"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "metadata",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "a8ab6b22ebf7ad3d2d7536dcccba52205a5864bbd685247e4b67039d17d5b18b",
+        "canonicalHashOnCurrentRecord": "62b89f2b6b2dbe7d095b7a546aea7f480378ac112c61dee31efd1fcb78663938",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutAuditEvent",
+        "id": "62bbe7a4...335d4f",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "actorId",
+          "action",
+          "entity",
+          "entityId"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "metadata",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "4e5d22171c2df3af55819682e295eb2f3c9094bea653f94fe901240cd5e30690",
+        "canonicalHashOnCurrentRecord": "476100ca160a69cf3b53ae3d6e99842043e427a522b8e1ac420623b8bd413688",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutAuditEvent",
+        "id": "7425edaa...3abee4",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "actorId",
+          "action",
+          "entity",
+          "entityId"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "metadata",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "b5a8a674d54b092fc61f95667bf4ad6914834ca2862a53b096fa9112269bd415",
+        "canonicalHashOnCurrentRecord": "ab2c0533d41d77e0a724b8ce9b400320de7e99dbebf1b6536dc7ef8efc2902c3",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutAuditEvent",
+        "id": "8e46ee0c...405105",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "actorId",
+          "action",
+          "entity",
+          "entityId"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "metadata",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "e7c5fd3b426894ab9ed8d6e3936be60b7499636dfbd22300c5eb9cbc9ba67097",
+        "canonicalHashOnCurrentRecord": "866c372cfda2fe8922fdac27c2a02e59fbe89cfc08c9b129e5376d2c9809c491",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutAuditEvent",
+        "id": "c66664a2...1509ac",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "actorId",
+          "action",
+          "entity",
+          "entityId"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "metadata",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "e332c67bf53a2b5d779bc1b9b000303e4d06098050073bcaf9e872b674320c63",
+        "canonicalHashOnCurrentRecord": "ae117fc52c60acad9497ae815d162ac401dfce5edc003aff53a999b6d2209679",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutAuditEvent",
+        "id": "cf7bc593...b27728",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "actorId",
+          "action",
+          "entity",
+          "entityId"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "metadata",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "4547e0879de7dac379971a2f9a605737c80cedaa57c86710708227c22e4fae8c",
+        "canonicalHashOnCurrentRecord": "adec1c2bb038639116e5b7c7275acd67e6108f0bb036f2571e3630a3061a25f6",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutAuditEvent",
+        "id": "dd4561d6...d37917",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "actorId",
+          "action",
+          "entity",
+          "entityId"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "metadata",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "2477327c254699904dab1d3e1c65d091225ada3aed489e688126730a137531ee",
+        "canonicalHashOnCurrentRecord": "ffb626fbdba69d0ee6749ad446e106285d579c4b5f968b729cb8b6b82eac0701",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutIdempotency",
+        "id": "05608ab7...274293",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "operation",
+          "key",
+          "saleId",
+          "responseStatus",
+          "requestHash",
+          "result"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "5152db4809663c38251bfc1d22f07a011bc06b980698ea28215255c563a956ab",
+        "canonicalHashOnCurrentRecord": "6f3e0b1d32994a236091ae4f424efef9f5ed246e9227955d55e1023ff50f9a64",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutIdempotency",
+        "id": "2353d811...2521d2",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "operation",
+          "key",
+          "saleId",
+          "responseStatus",
+          "requestHash",
+          "result"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "6a05bb5745ed3458e8fc3c154c113001bd800f95afcb6c0060bd4c80415739be",
+        "canonicalHashOnCurrentRecord": "0520f88d161498d2f2b94d90e33989cdc9abeef5cc24c8fcc1e78396a846edf3",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutIdempotency",
+        "id": "2496d992...29f877",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "operation",
+          "key",
+          "saleId",
+          "responseStatus",
+          "requestHash",
+          "result"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "ef4615be60fbc8dec9855261f71c6e821fb9960836caf350c2698a8863dee3c1",
+        "canonicalHashOnCurrentRecord": "30ee960bb0e2edea7afe14e05a4733bca3aa64261b0a045704d3ba72efae44ee",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutIdempotency",
+        "id": "2fe879a9...0d98e6",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "operation",
+          "key",
+          "saleId",
+          "responseStatus",
+          "requestHash",
+          "result"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "e24521bdc43856652eb8b0127131e2e9e5e4aaed105543b133daca3e3245cb02",
+        "canonicalHashOnCurrentRecord": "c39f380dfa2e05ca711ae3f543273e88943303c743d09f493e47651b3e900bc8",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutIdempotency",
+        "id": "4d82c751...f4ad0d",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "operation",
+          "key",
+          "saleId",
+          "responseStatus",
+          "requestHash",
+          "result"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "96b21a81c983e698eb34a46df89e72db41eee161e5995e62eb154bcbc25e610f",
+        "canonicalHashOnCurrentRecord": "599e4a3c66f7fc22358fdffa3f5156415b8736f9d5792a0426ca8ddfe707e336",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutIdempotency",
+        "id": "b4a0b870...e61e9a",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "operation",
+          "key",
+          "saleId",
+          "responseStatus",
+          "requestHash",
+          "result"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "15b23c66908b42886634ac7283651874d5b9dfe35b95c459cca44b00e9468e3a",
+        "canonicalHashOnCurrentRecord": "fcc7f2d519099819e29567656f276915eb296afe3000d4e730284d1efb8613f6",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutIdempotency",
+        "id": "c6ab388b...3094c1",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "operation",
+          "key",
+          "saleId",
+          "responseStatus",
+          "requestHash",
+          "result"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "430916e7097279e43b8be099b7e9f399d82c602e3f2eea391cb8768469e787f0",
+        "canonicalHashOnCurrentRecord": "4205ac7c24c5a3feb4ccacac051467b7c2c78e7bee8b044f6cf8cabb9d27c2df",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutIdempotency",
+        "id": "ce77f355...e47d39",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "operation",
+          "key",
+          "saleId",
+          "responseStatus",
+          "requestHash",
+          "result"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "4d29bbc7b9302f8b75726e8e4286da9a7d07e1b71cd3ca083cbeb8aa00600dcb",
+        "canonicalHashOnCurrentRecord": "aac053f326a805b0d7c947e6917eb689eff81b3ee78321eaa95edc5e8b85b11f",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutIdempotency",
+        "id": "d778921b...df8d27",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "operation",
+          "key",
+          "saleId",
+          "responseStatus",
+          "requestHash",
+          "result"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "a807514a3849cc1c2e8496d9aa252eef7b3fccd996434427de65858589cc89c2",
+        "canonicalHashOnCurrentRecord": "e93fe1300527a25c744f096a13139219e2e0df348bf04e31a82d1f106b4ef5eb",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutIdempotency",
+        "id": "de0f5ee6...018dd1",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "operation",
+          "key",
+          "saleId",
+          "responseStatus",
+          "requestHash",
+          "result"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "8109268f6ad6df8b239612a26b6e99abe433c87f54273b1a177089b8460dbf0a",
+        "canonicalHashOnCurrentRecord": "474383b8703fdc69f29018988a9cc692360e3c4357b89016f529bd7a70ed9448",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CheckoutIdempotency",
+        "id": "e33d5f4e...a04c40",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "operation",
+          "key",
+          "saleId",
+          "responseStatus",
+          "requestHash",
+          "result"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "actorId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "a4a2a698f755372f54f2ff6f6ffbefa0886148dfe3c1b0f2c793b8fbd9c59f1c",
+        "canonicalHashOnCurrentRecord": "1dcb47c05a27f855ff6ff5325986e42c5efed8351ed3d8694355bece7e568a5e",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CommissionEntry",
+        "id": "97d6462b...e2e30c",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "baseCents",
+          "amountCents",
+          "kind"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "componentId",
+          "professionalId",
+          "actorId",
+          "status",
+          "basisPoints",
+          "reversalOfId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "d0494bff0784654f91c374ca9d6cb7fd8df9d33cd0b8340614492b15f9825077",
+        "canonicalHashOnCurrentRecord": "13e004c07fba97fe8e42c4641f4da7c14849b6b402a81346335e0dfab294ad00",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "CommissionEntry",
+        "id": "c2ef62a5...3c6a0a",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "baseCents",
+          "amountCents",
+          "kind"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "componentId",
+          "professionalId",
+          "actorId",
+          "status",
+          "basisPoints",
+          "reversalOfId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "06a961ddbeb3217535bfc9096ce29559e8267521b98a60ad71c3ffbcae97d783",
+        "canonicalHashOnCurrentRecord": "60b53a3a5325685c6cc5bf1ec5ecf614a12c7a7e7a1ef51a673ff4edb42c1a4c",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "Professional",
+        "id": "7a410463...6785a7",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "name",
+          "email",
+          "role",
+          "permissionLevel",
+          "commission",
+          "specialties",
+          "photoUrl",
+          "status",
+          "password",
+          "inviteToken",
+          "inviteExpires",
+          "resetToken",
+          "resetExpires",
+          "createdAt",
+          "sessionVersion",
+          "userId"
+        ],
+        "legacyHashOnCurrentRecord": "98b9644bc9ecf4b78ebd17e567986d70ff5c9b347437c949266cd27eba75c9e1",
+        "canonicalHashOnCurrentRecord": "09ab223a75bcb440a586d106206fb38e63ae27da253814f5208a2ecc03dae188",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "ProfessionalService",
+        "barbershopId": "CASHBACK...tenant",
+        "professionalId": "7a410463...6785a7",
+        "serviceId": "59ef9555...26b96b",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "professionalId",
+          "serviceId",
+          "createdAt"
+        ],
+        "legacyHashOnCurrentRecord": "ca81779c04f139a04cac9b3514587a13896101612b9dbed65f44f9cfcbca4a86",
+        "canonicalHashOnCurrentRecord": "878548e0576f1000441b0087799b0dcbdf07c35fbb20f4d192e975a37a058096",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "Sale",
+        "id": "05624b47...d257eb",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "status",
+          "version",
+          "totalCents",
+          "customerId",
+          "cashSessionId",
+          "finalizedAt"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "operatorId",
+          "canceledById",
+          "origin",
+          "servicesSubtotalCents",
+          "productsSubtotalCents",
+          "discountKind",
+          "discountBasisPoints",
+          "couponCodeSnapshot",
+          "discountCents",
+          "tipCents",
+          "createdAt",
+          "updatedAt",
+          "canceledAt",
+          "cancellationReason",
+          "voidedAt",
+          "voidedById",
+          "voidReason",
+          "appointmentId",
+          "cashbackEnabled"
+        ],
+        "legacyHashOnCurrentRecord": "627fb896124469334ea886fe6398849c482ab87c4c29613e0e49778d001ca9df",
+        "canonicalHashOnCurrentRecord": "fbefe0eb09123652e1462ad62c2473e97c1648b05a43100cc9715256fd36cf0c",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "Sale",
+        "id": "54e00385...04cf40",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "status",
+          "version",
+          "totalCents",
+          "customerId",
+          "cashSessionId",
+          "finalizedAt"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "operatorId",
+          "canceledById",
+          "origin",
+          "servicesSubtotalCents",
+          "productsSubtotalCents",
+          "discountKind",
+          "discountBasisPoints",
+          "couponCodeSnapshot",
+          "discountCents",
+          "tipCents",
+          "createdAt",
+          "updatedAt",
+          "canceledAt",
+          "cancellationReason",
+          "voidedAt",
+          "voidedById",
+          "voidReason",
+          "appointmentId",
+          "cashbackEnabled"
+        ],
+        "legacyHashOnCurrentRecord": "6e74885d2f95ed03ef4f493276eb78505d54eb413d21974cd9daf601791e3e2e",
+        "canonicalHashOnCurrentRecord": "238bad1ba899670334d5dfda34c49d9f94fc64ed379f75d9ef844328e53a803f",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "Sale",
+        "id": "b6c91ad2...d28a9c",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": true,
+        "verifiedFields": [
+          "id",
+          "status",
+          "version",
+          "totalCents",
+          "customerId",
+          "cashSessionId",
+          "finalizedAt"
+        ],
+        "fieldsWithoutHistoricalValues": [
+          "barbershopId",
+          "operatorId",
+          "canceledById",
+          "origin",
+          "servicesSubtotalCents",
+          "productsSubtotalCents",
+          "discountKind",
+          "discountBasisPoints",
+          "couponCodeSnapshot",
+          "discountCents",
+          "tipCents",
+          "createdAt",
+          "updatedAt",
+          "canceledAt",
+          "cancellationReason",
+          "voidedAt",
+          "voidedById",
+          "voidReason",
+          "appointmentId",
+          "cashbackEnabled"
+        ],
+        "legacyHashOnCurrentRecord": "6485df3a2259a1e295bd48a46410e2060d0bd9de51c9cb78dfff653d792bef74",
+        "canonicalHashOnCurrentRecord": "cab4025a91c394bd0ae8b44d856e27bb5f964999a1f572684122cecbd2bbf930",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "SaleItem",
+        "id": "23927eea...33b742",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "saleId",
+          "kind",
+          "serviceId",
+          "packageId",
+          "productId",
+          "nameSnapshot",
+          "unitPriceCents",
+          "originalUnitPriceCents",
+          "quantity",
+          "subtotalCents",
+          "discountCents",
+          "totalCents",
+          "createdAt",
+          "durationMinutesSnapshot",
+          "removedAt",
+          "removedById",
+          "removedReason",
+          "appointmentItemId"
+        ],
+        "legacyHashOnCurrentRecord": "217d7e2bd76afdc735ad985d796e3e94df68f286e7a5ffca76da9331507c4727",
+        "canonicalHashOnCurrentRecord": "3f3428500344860b34292d746d9ba6127361d86143f51d0a56b29d9cbd8f4de1",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "SaleItem",
+        "id": "6097f8bc...5d8fe5",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "saleId",
+          "kind",
+          "serviceId",
+          "packageId",
+          "productId",
+          "nameSnapshot",
+          "unitPriceCents",
+          "originalUnitPriceCents",
+          "quantity",
+          "subtotalCents",
+          "discountCents",
+          "totalCents",
+          "createdAt",
+          "durationMinutesSnapshot",
+          "removedAt",
+          "removedById",
+          "removedReason",
+          "appointmentItemId"
+        ],
+        "legacyHashOnCurrentRecord": "82a86ff429fc4168d881be449227b39c96257c13c11d0cb60cff61194f288658",
+        "canonicalHashOnCurrentRecord": "f70a8ffe14fa029f27077f153eb942004d1a2ae3a49505fc4dad7bf3c2199281",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "SaleItem",
+        "id": "6bd2bd46...beef9a",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "saleId",
+          "kind",
+          "serviceId",
+          "packageId",
+          "productId",
+          "nameSnapshot",
+          "unitPriceCents",
+          "originalUnitPriceCents",
+          "quantity",
+          "subtotalCents",
+          "discountCents",
+          "totalCents",
+          "createdAt",
+          "durationMinutesSnapshot",
+          "removedAt",
+          "removedById",
+          "removedReason",
+          "appointmentItemId"
+        ],
+        "legacyHashOnCurrentRecord": "10b5464f085c960a2163a08cc8195cc453c1326f706a4ba5f480adec1026921c",
+        "canonicalHashOnCurrentRecord": "7bda9ca1e8ec1d2f4a8ee6ae61ddfc62a32b912dd144652fb992c34005740dbf",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "SaleServiceComponent",
+        "id": "60473d8c...68ed7e",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "saleItemId",
+          "serviceId",
+          "professionalId",
+          "serviceNameSnapshot",
+          "professionalNameSnapshot",
+          "unitOrdinal",
+          "componentOrdinal",
+          "originalPriceCents",
+          "allocationWeightCents",
+          "allocatedGrossCents",
+          "allocatedDiscountCents",
+          "commissionBaseCents",
+          "commissionBasisPoints",
+          "commissionCents",
+          "createdAt",
+          "durationMinutesSnapshot"
+        ],
+        "legacyHashOnCurrentRecord": "6f158895a1354c95c64108b5f21fd88a4c0afc1aeb1735847a74e99f512a5b63",
+        "canonicalHashOnCurrentRecord": "5f601a0e69c2f6311b42deb63957eea79285ba80162885d6678b4af2ff37b540",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "SaleServiceComponent",
+        "id": "60e25d8b...656d22",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "saleItemId",
+          "serviceId",
+          "professionalId",
+          "serviceNameSnapshot",
+          "professionalNameSnapshot",
+          "unitOrdinal",
+          "componentOrdinal",
+          "originalPriceCents",
+          "allocationWeightCents",
+          "allocatedGrossCents",
+          "allocatedDiscountCents",
+          "commissionBaseCents",
+          "commissionBasisPoints",
+          "commissionCents",
+          "createdAt",
+          "durationMinutesSnapshot"
+        ],
+        "legacyHashOnCurrentRecord": "8050653c2bddecdbdc621d2876e7e8042fe935a04d3ee846d71eebea63e5167b",
+        "canonicalHashOnCurrentRecord": "c6e313936a274eab30e26d4b003569476a6e906cc3a1bbe73fd7fd6701fd9148",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "SaleServiceComponent",
+        "id": "e56d1841...28adec",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "saleItemId",
+          "serviceId",
+          "professionalId",
+          "serviceNameSnapshot",
+          "professionalNameSnapshot",
+          "unitOrdinal",
+          "componentOrdinal",
+          "originalPriceCents",
+          "allocationWeightCents",
+          "allocatedGrossCents",
+          "allocatedDiscountCents",
+          "commissionBaseCents",
+          "commissionBasisPoints",
+          "commissionCents",
+          "createdAt",
+          "durationMinutesSnapshot"
+        ],
+        "legacyHashOnCurrentRecord": "0238deeb31f59cbfdd7bdaf869ef0285c490b97916435ee29b23c8cba71efad5",
+        "canonicalHashOnCurrentRecord": "c4fdcd85b931005e81fa9b2c808d932a0f4d3120f60345c0a8489392bdfc9df8",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "Service",
+        "id": "59ef9555...26b96b",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "barbershopId",
+          "name",
+          "description",
+          "priceCents",
+          "durationMinutes",
+          "status",
+          "displayOrder",
+          "createdAt",
+          "updatedAt",
+          "categoryId"
+        ],
+        "legacyHashOnCurrentRecord": "9366e5533e1d0380c6648a2329dda099336d8af3cf1835a82fd754394cd9a755",
+        "canonicalHashOnCurrentRecord": "2a446028ad4eae2e55ad80dd9d1b00069e49559d9b5931ec8f7b4ef45532254e",
+        "archivedFullRowHash": null
+      },
+      {
+        "table": "User",
+        "id": "CASHBACK...:owner",
+        "classification": "inconclusive",
+        "archivedProjectionMatches": false,
+        "verifiedFields": [],
+        "fieldsWithoutHistoricalValues": [
+          "id",
+          "name",
+          "email",
+          "password",
+          "role",
+          "photoUrl",
+          "resetToken",
+          "resetExpires",
+          "createdAt",
+          "sessionVersion"
+        ],
+        "legacyHashOnCurrentRecord": "c29ecf33cd41a8cd970fb52357682d57dff43302c9611d4a830818cfec683f82",
+        "canonicalHashOnCurrentRecord": "f4bb6e614b03d82c45f48e62b339c7059d470a5d65bb6acd6e72ffb31af853ad",
+        "archivedFullRowHash": null
+      }
+    ],
+    "historicalPayloadHashesVerified": 11,
+    "realDifferences": [],
+    "projectedRecordsVerified": 38,
+    "classifications": {
+      "equivalent": 0,
+      "canonicalization_only": 0,
+      "real_difference": 0,
+      "inconclusive": 64
+    },
+    "directProjectionRecordsVerified": 37
+  },
+  "sources": {
+    "historical": {
+      "location": "local Codex execution log, ordinal 23202",
+      "commandInputSha256": "e799d8063aade525be3695d8d07718b22aa6d1c04c39fc08df6d6961fcd99d7e",
+      "hash": "SHA256(JSON.stringify(value, (_, x) => typeof x === 'bigint' ? String(x) : x)), UTF-8, hex",
+      "bootstrapSelection": "all persisted Barbershop columns; bootstrap ID prefix; ORDER BY id"
+    },
+    "current": {
+      "location": "local Codex execution log, ordinal 23792; removed temporary corrected preflight",
+      "commandInputSha256": "458bea04baf5ca901b39b6d846fc03d22439ddf73d2f050890961cec6279bb7b",
+      "hash": "SHA256(JSON.stringify(sortKeys(JSON.parse(JSON.stringify(value, bigintToString))))), UTF-8, hex",
+      "bootstrapSelection": "all persisted Barbershop columns; in-memory bootstrap ID prefix filter; one record"
+    }
+  },
+  "target": {
+    "hostConfirmed": true,
+    "databaseConfirmed": true,
+    "transactionReadOnly": true
+  },
+  "migrationHistory": {
+    "legacyAlgorithm": "json-insertion-order-sha256-utf8-v1",
+    "canonicalAlgorithm": "canonical-json-sha256-utf8-v2",
+    "expectedLegacyHash": "09f9750ee021724833fd3e5ebe78108f1678334455b192e6ba38c2439fb5c7d8",
+    "legacyHash": "09f9750ee021724833fd3e5ebe78108f1678334455b192e6ba38c2439fb5c7d8",
+    "canonicalHash": "2b45034d2408e7d85789c3847e8d3410ac2ecad965ece6f19963e91cb9b0b5ec",
+    "matchesHistorical": true
+  },
+  "result": "CANONICALIZATION_CONFIRMED_WITH_PARTIAL_HISTORICAL_COVERAGE",
+  "readAttemptNotes": [
+    {
+      "stage": "historical_fixture_reads",
+      "prismaCode": "P2010",
+      "sqlstate": "42703",
+      "message": "column professionalId does not exist",
+      "cause": "Audit query assumed a composite primary key for an empty table",
+      "resolution": "Read actual primary-key metadata; use only catalog-confirmed columns",
+      "databaseWrites": 0,
+      "financialTestsExecuted": false
+    }
+  ],
+  "recommendation": {
+    "canonicalAlgorithm": "canonical-json-sha256-utf8-v2",
+    "compatibility": "Compare archived v1 bootstrap/history digests using json-insertion-order-sha256-utf8-v1 on the identical query result; keep v1 and v2 digests side by side with algorithm tags.",
+    "historicalBaselineReplaced": false,
+    "fixtureCoverage": "No complete historical row hashes exist for the 64 fixtures. New complete fingerprints are observations dated now; they cannot retroactively certify every historical field."
+  }
+}

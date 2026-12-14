@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest"
 
 const a = readFileSync("prisma/migrations/20261029120000_agenda_foundation/migration.sql", "utf8")
 const b = readFileSync("prisma/migrations/20261029120100_agenda_checkout_links/migration.sql", "utf8")
+const overlapSql = readFileSync("prisma/migrations/20261112120000_agenda_authorized_overlap/migration.sql", "utf8")
 const sql = `${a}\n${b}`, schema = readFileSync("prisma/schema.prisma", "utf8")
 const names = ["Appointment", "AppointmentItem", "AppointmentServiceComponent", "ScheduleEntry", "ScheduleCalendar", "ScheduleWeeklyWindow", "ScheduleDateException", "ScheduleExceptionWindow"]
 const models = Prisma.dmmf.datamodel.models
@@ -66,11 +67,12 @@ describe("Agenda A: schema e SQL equivalentes, sem banco", () => {
     expect(enums.find(row => row[1] === "AppointmentOrigin")![2]).not.toMatch(/IMPORTED/)
   })
   it.each(names)("%s: todas as colunas, tipos, nulabilidade e PK correspondem", name => {
-    const table = a.match(new RegExp(`CREATE TABLE "${name}" \\(([\\s\\S]*?)\\n\\);`))![1]
+    const added = [...overlapSql.matchAll(new RegExp(`ALTER TABLE "${name}" ADD COLUMN "(\\w+)" ([^;]+);`, "g"))].map(row => `    "${row[1]}" ${row[2]}`).join("\n")
+    const table = a.match(new RegExp(`CREATE TABLE "${name}" \\(([\\s\\S]*?)\\n\\);`))![1] + "\n" + added
     const columns = [...table.matchAll(/^\s+"(\w+)" ([^\n]+)/gm)]
     const scalars = model(name).fields.filter(row => row.kind !== "object")
     expect(columns.map(row => row[1]).sort()).toEqual(scalars.map(row => row.name).sort())
-    const types: Record<string, string> = { String: "TEXT", Int: "INTEGER", DateTime: "TIMESTAMPTZ(3)" }
+    const types: Record<string, string> = { String: "TEXT", Int: "INTEGER", DateTime: "TIMESTAMPTZ(3)", Json: "JSONB" }
     for (const scalar of scalars) {
       const column = columns.find(row => row[1] === scalar.name)![2]
       const line = block(name).split("\n").find(line => new RegExp(`^\\s*${scalar.name}\\s`).test(line))!

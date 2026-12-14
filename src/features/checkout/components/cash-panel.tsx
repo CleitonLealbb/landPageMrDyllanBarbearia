@@ -90,7 +90,7 @@ export function CashPanel({
         <p className="text-[10px] text-muted-foreground">
           {session.operatorName ? `Aberto por ${displayName(session.operatorName, "Operador")}` : "Caixa aberto"}
           {session.openedAt
-            ? ` • Abertura: ${new Date(session.openedAt).toLocaleString("pt-BR")}`
+            ? ` • Abertura: ${new Intl.DateTimeFormat("pt-BR", { timeZone: state.data!.timezone, dateStyle: "short", timeStyle: "short" }).format(new Date(session.openedAt))}`
             : ""}
         </p>
       )}

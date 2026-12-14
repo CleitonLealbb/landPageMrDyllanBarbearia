@@ -16,8 +16,9 @@ const customer = z.discriminatedUnion("kind", [
 ])
 const items = z.array(z.object({ kind: z.enum(["SERVICE", "PACKAGE"]), catalogId: identifier, quantity: z.number().int().min(1).max(100) }).strict()).min(1).max(50)
 const adjustment = z.object({ minutes: z.number().int().min(1).max(1440), reason }).strict().nullable().optional()
-export const createSchema = z.object({ ...when, professionalId: identifier, customer, items, origin: z.enum(["ADMIN", "WALK_IN"]).default("ADMIN"), expectedVersion: z.literal(0), adjustment, notes: z.string().trim().max(1000).optional() }).strict()
-export const editSchema = createSchema.omit({ origin: true, expectedVersion: true }).extend({ expectedVersion: version, reason }).strict()
+const overlapFields = { allowOverlap: z.literal(true).optional(), overlapToken: z.string().regex(/^[a-f0-9]{64}$/).optional(), overlapReason: reason.optional() }
+export const createSchema = z.object({ ...when, ...overlapFields, professionalId: identifier, customer, items, origin: z.enum(["ADMIN", "WALK_IN"]).default("ADMIN"), expectedVersion: z.literal(0), adjustment, notes: z.string().trim().max(1000).optional() }).strict()
+export const editSchema = createSchema.omit({ origin: true, expectedVersion: true }).extend({ expectedVersion: version, reason: z.string().trim().max(500).optional() }).strict()
 export const transitionSchema = z.object({ expectedVersion: version }).strict()
 export const closeSchema = transitionSchema.extend({ reason }).strict()
 export const blockSchema = z.object({ professionalId: identifier, ...when, endDate: date, endTime: time, endOffsetMinutes: z.number().int().min(-1440).max(1440).optional(), blockReason: z.enum(["LUNCH", "ABSENCE", "PERSONAL", "MAINTENANCE", "MANUAL", "OTHER"]), reason: reason.optional(), expectedVersion: z.literal(0) }).strict()
@@ -26,3 +27,9 @@ export type CreateInput = z.infer<typeof createSchema>
 export type EditInput = z.infer<typeof editSchema>
 export type BlockInput = z.infer<typeof blockSchema>
 export type ListInput = z.infer<typeof querySchema>
+const previewSelection = createSchema.pick({ professionalId: true, date: true, time: true, offsetMinutes: true, customer: true, items: true, allowOverlap: true, overlapToken: true, overlapReason: true })
+export const previewSchema = z.discriminatedUnion("mode", [
+  previewSelection.extend({ mode: z.literal("CREATE") }).strict(),
+  previewSelection.extend({ mode: z.literal("EDIT"), appointmentId: identifier, expectedVersion: version }).strict(),
+])
+export type PreviewInput = z.infer<typeof previewSchema>

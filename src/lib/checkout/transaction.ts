@@ -4,7 +4,8 @@ import type { CheckoutDatabase } from "./client"
 import { createHash } from "node:crypto"
 import { Prisma } from "@prisma/client"
 import { canAccess } from "@/lib/permissions"
-import { check, isConflict } from "./errors"
+import { check, CheckoutError, isConflict } from "./errors"
+import { sqlstate } from "@/lib/agenda/errors"
 import { identity, ownOperation, type Context, type Identity } from "./authorization"
 import { json, saleSelect } from "./presentation"
 
@@ -15,7 +16,11 @@ function canonical(value: unknown): string {
   return JSON.stringify(value) ?? "null"
 }
 const replaySelect = { requestHash: true, result: true, responseStatus: true, saleId: true } satisfies Prisma.CheckoutIdempotencySelect
-export async function mutate(client: CheckoutClient, ctx: Context, operation: string, key: string, payload: unknown, work: (tx: CheckoutDatabase, actorId: string, who: Identity) => Promise<MutationResult>) {
+type MutationOptions = {
+  beforeMutation?: (tx: CheckoutDatabase) => Promise<void>
+  transientReplay?: boolean
+}
+export async function mutate(client: CheckoutClient, ctx: Context, operation: string, key: string, payload: unknown, work: (tx: CheckoutDatabase, actorId: string, who: Identity) => Promise<MutationResult>, options: MutationOptions = {}) {
   check(canAccess(ctx.session.tenantRole, operation.startsWith("cash_register.") ? "checkout:registers" : operation.startsWith("cash.") ? "checkout:cash" : operation === "sale.cancel" ? "checkout:cancel" : "checkout:sales"), 403, "Acesso negado.")
   const session = ctx.session
   const principal = session.type === "USER" ? `USER:${session.userId}` : `PROFESSIONAL:${session.professionalId}`
@@ -36,6 +41,9 @@ export async function mutate(client: CheckoutClient, ctx: Context, operation: st
       const who = await identity(tx, ctx)
       const existing = await tx.checkoutIdempotency.findUnique({ where, select: replaySelect })
       if (existing) return replay(tx, existing, who)
+      // Opt-in only: authenticate before locking, but acquire the tenant lock
+      // before Actor INSERT can acquire its FK KEY SHARE on Barbershop.
+      await options.beforeMutation?.(tx)
       const snapshot = { identityType: who.identityType, userId: who.userId, professionalId: who.professionalId, nameSnapshot: who.nameSnapshot, roleSnapshot: who.roleSnapshot }
       const actor = await tx.checkoutActor.create({ data: { ...snapshot, barbershopId: ctx.barbershopId }, select: { id: true } })
       const result = await work(tx, actor.id, who)
@@ -44,15 +52,27 @@ export async function mutate(client: CheckoutClient, ctx: Context, operation: st
       return { status: result.status, body: result.body }
     })
   } catch (error) {
-    if (isConflict(error) && client.$transaction) {
-      // A competing attempt has rolled back in full. Replay a completed winner;
-      // otherwise return a controlled conflict, without retrying financial work.
-      const result = await inTransaction(client, async tx => {
-        const who = await identity(tx, ctx)
-        const existing = await tx.checkoutIdempotency.findUnique({ where, select: replaySelect })
-        return existing ? replay(tx, existing, who) : null
-      }, 5000)
-      if (result) return result
+    const transient = ["40001", "40P01"].includes(sqlstate(error) ?? "")
+    if ((isConflict(error) || (options.transientReplay && transient)) && client.$transaction) {
+      // Read only committed responses in fresh snapshots. The financial retry
+      // coordinator owns new attempts; never retry an isolated posting here.
+      const reads = options.transientReplay && transient ? 3 : 1
+      for (let read = 0; read < reads; read++) {
+        if (read) await new Promise(resolve => setTimeout(resolve, read * 50))
+        try {
+          const result = await inTransaction(client, async tx => {
+            const who = await identity(tx, ctx)
+            const existing = await tx.checkoutIdempotency.findUnique({ where, select: replaySelect })
+            return existing ? replay(tx, existing, who) : null
+          }, 5000)
+          if (result) return result
+        } catch (replayError) {
+          // A genuine authorization/intention conflict must remain specific.
+          // Infrastructure failure during recovery must not mask the first error.
+          if (replayError instanceof CheckoutError) throw replayError
+          break
+        }
+      }
     }
     throw error
   }

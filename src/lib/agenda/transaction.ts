@@ -18,7 +18,8 @@ export async function audit(db: AgendaDatabase, ctx: Context, actorId: string, e
   await db.checkoutAuditEvent.create({ data: { barbershopId: ctx.barbershopId, actorId, entity, entityId: after.id, action: "agenda.mutate", metadata: json({ before, after, version, reason }) } })
 }
 export async function mutate(client: AgendaClient, ctx: Context, operation: string, key: string, payload: unknown,
-  work: (tx: AgendaDatabase, actorId: string, who: Principal) => Promise<{ status: number; body: unknown }>) {
+  work: (tx: AgendaDatabase, actorId: string, who: Principal) => Promise<{ status: number; body: unknown }>,
+  beforeWrite?: (tx: AgendaDatabase, who: Principal) => Promise<void>) {
   idempotencyKey.parse(key)
   const principalKey = ctx.session.type === "USER" ? `USER:${ctx.session.userId}` : `PROFESSIONAL:${ctx.session.professionalId}`
   const hash = requestHash({ operation, payload, principalKey, role: ctx.session.tenantRole })
@@ -37,6 +38,7 @@ export async function mutate(client: AgendaClient, ctx: Context, operation: stri
       const who = await principal(tx, ctx)
       const previous = await tx.checkoutIdempotency.findUnique({ where })
       if (previous) return replay(previous, who)
+      await beforeWrite?.(tx, who)
       const { timezone: _timezone, ownProfessionalId: _own, ...snapshot } = who
       void _timezone; void _own
       const actor = await tx.checkoutActor.create({ data: { ...snapshot, barbershopId: ctx.barbershopId }, select: { id: true } })

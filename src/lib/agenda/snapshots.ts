@@ -1,3 +1,4 @@
+import { customerName, customerPhone, customerContactSelect } from "@/lib/customers/profile"
 import type { AgendaDatabase } from "./client"
 import type { Context, Principal } from "./authorization"
 import { check } from "./errors"
@@ -9,7 +10,7 @@ export async function snapshots(db: AgendaDatabase, ctx: Context, who: Principal
   const professional = await db.professional.findFirst({ where: { barbershopId, id: input.professionalId, status: "ACTIVE" }, select: { id: true, name: true, services: { select: { serviceId: true } } } })
   check(professional, 409, "Profissional indisponível.")
   if (input.adjustment) check(who.roleSnapshot === "BARBERSHOP_OWNER", 403, "Ajuste de duração exige proprietário e motivo.")
-  const customer = input.customer.kind === "REGISTERED" ? await db.barbershopCustomer.findFirst({ where: { barbershopId, id: input.customer.id, status: "ACTIVE" }, select: { id: true, customerAccount: { select: { name: true, phone: true } } } }) : null
+  const customer = input.customer.kind === "REGISTERED" ? await db.barbershopCustomer.findFirst({ where: { barbershopId, id: input.customer.id, status: "ACTIVE" }, select: customerContactSelect }) : null
   if (input.customer.kind === "REGISTERED") check(customer, 400, "Cliente inválido para esta barbearia.")
   const ids = input.items.map(i => i.catalogId)
   const [services, packages] = await Promise.all([
@@ -30,7 +31,7 @@ export async function snapshots(db: AgendaDatabase, ctx: Context, who: Principal
   check(plannedDurationMinutes <= 1440 && items.reduce((sum, item) => sum + item.quantity * item.components.length, 0) <= 1000, 400, "Agendamento excede o limite operacional.")
   const walkIn = input.customer.kind === "WALK_IN" ? input.customer : null
   const contact = walkIn ? [walkIn.phone, walkIn.email].filter(Boolean).join(" · ") || null : null
-  const customerContactSnapshot = (customer?.customerAccount.phone ?? contact)?.trim() || null
+  const customerContactSnapshot = (customer ? customerPhone(customer) : contact)?.trim() || null
   check(customerContactSnapshot === null || customerContactSnapshot.length <= 100, 409, "Contato cadastrado excede o limite do snapshot.")
-  return { professionalNameSnapshot: professional.name, customerId: customer?.id ?? null, customerNameSnapshot: customer?.customerAccount.name ?? walkIn!.name, customerContactSnapshot, plannedDurationMinutes, items }
+  return { professionalNameSnapshot: professional.name, customerId: customer?.id ?? null, customerNameSnapshot: customer ? customerName(customer) : walkIn!.name, customerContactSnapshot, plannedDurationMinutes, items }
 }

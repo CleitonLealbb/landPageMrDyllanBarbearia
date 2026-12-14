@@ -25,7 +25,7 @@ describe("Agenda: calendário publicado, exceções e limites", () => {
     await expect(assertAvailable(tx(), "shop", "pro", start, end, "UTC")).rejects.toMatchObject({ status: 409 })
   })
   it("histórico aninhado é limitado e sinaliza continuação", () => {
-    const row = { ...app(), items: [], entries: Array.from({ length: 101 }, () => entry()), sales: Array.from({ length: 11 }, () => ({ id: "sale", status: "VOIDED" as const })) } satisfies Prisma.AppointmentGetPayload<{ select: typeof detailSelect }>
+    const row = { ...app(), createdBy: { nameSnapshot: "Autor", roleSnapshot: "BARBERSHOP_OWNER" as const }, items: [], entries: Array.from({ length: 101 }, () => entry()), sales: Array.from({ length: 11 }, () => ({ id: "sale", status: "VOIDED" as const })) } satisfies Prisma.AppointmentGetPayload<{ select: typeof detailSelect }>
     const result = present(row, false)
     expect(result.entries).toHaveLength(100); expect(result.entriesHasMore).toBe(true)
     expect(result.sales).toHaveLength(10); expect(result.salesHasMore).toBe(true)
@@ -65,7 +65,7 @@ describe("Agenda: calendário publicado, exceções e limites", () => {
     db.scheduleEntry.findMany.mockResolvedValue([])
     db.barbershopCustomer.findMany.mockResolvedValue([{ id: "customer", customerAccount: { name: "Cliente" } }])
     const result = await createAgendaServices(client).bootstrap(role("BARBER"), "2026-11-02", "  Cliente  ")
-    expect(result.body.customers).toEqual([{ id: "customer", name: "Cliente" }])
+    expect(result.body.customers).toEqual([{ id: "customer", name: "Cliente", phoneMasked: null }])
     expect(result.body.permissions).toMatchObject({ scope: "OWN", edit: false, cancel: false, adjustDuration: false })
     expect(db.barbershopCustomer.findMany).toHaveBeenCalledWith(expect.objectContaining({ take: 20, where: expect.objectContaining({ barbershopId: "shop", status: "ACTIVE" }) }))
     expect(db.professional.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: { barbershopId: "shop", status: "ACTIVE", id: "pro" } }))

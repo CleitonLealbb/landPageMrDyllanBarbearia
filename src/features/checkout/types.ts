@@ -32,6 +32,8 @@ export type OpenSession = {
   openingBalanceCents?: number;
 };
 export type Bootstrap = {
+  timezone: string;
+  city: string | null;
   operator: {
     id: string;
     name: string;
@@ -74,6 +76,8 @@ export type PaymentDraft = {
   receivedMode?: "AUTO" | "MANUAL";
 };
 export type Sale = {
+  cashbackEnabled?: boolean;
+  cashbackSettlement?: { usedCents: number; generatedCents: number; grantedCents: number; recoveredCents: number; snapshot: { expiresAt?: string } } | null;
   discountKind?: "NONE" | "MANUAL_FIXED" | "MANUAL_PERCENT" | "COUPON";
   discountBasisPoints?: number | null;
   id: string;

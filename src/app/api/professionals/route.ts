@@ -1,190 +1,40 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
-import crypto from "crypto"
 import { Resend } from "resend"
-import { getCurrentBarbershop, getSession } from "@/lib/auth/session"
 import { adminProfessionalSelect, presentAdminProfessional } from "@/lib/professionals/admin-presentation"
-
-function internalServerErrorResponse() {
-  return NextResponse.json(
-    { message: "Erro interno do servidor." },
-    { status: 500 }
-  )
-}
-
-const PROFESSIONAL_PERMISSION_LEVELS = ["BARBER", "ASSISTANT"] as const
-
-type ProfessionalPermissionLevel =
-  (typeof PROFESSIONAL_PERMISSION_LEVELS)[number]
-
-function isProfessionalPermissionLevel(
-  value: unknown
-): value is ProfessionalPermissionLevel {
-  return PROFESSIONAL_PERMISSION_LEVELS.some(
-    (permissionLevel) => permissionLevel === value
-  )
-}
+import { createProfessional, ProfessionalError, teamSummary, validateProfessionalInput } from "@/lib/professionals/management"
+import { professionalOwner, professionalErrorResponse } from "@/lib/professionals/http"
+import { professionalDiagnostic, professionalContentType } from "@/lib/professionals/diagnostic"
+import { readProfessionalBody } from "@/lib/professionals/request"
 
 export async function POST(req: Request) {
+  const step = professionalDiagnostic(professionalContentType(req))
+  const reply = (body: unknown, status = 200) => step("serialize_response", () => NextResponse.json(body, { status }))
   try {
-    const session = await getSession()
-
-  if (!session) {
-    return NextResponse.json(
-      { message: "Nao autenticado." },
-      { status: 401 }
-    )
-  }
-
-  if (
-    session.type !== "USER" ||
-    session.globalRole !== null ||
-    session.tenantRole !== "BARBERSHOP_OWNER" ||
-    session.barbershopId === null
-  ) {
-    return NextResponse.json(
-      { message: "Acesso negado." },
-      { status: 403 }
-    )
-  }
-
-  const barbershop = await getCurrentBarbershop()
-
-  if (
-    !barbershop ||
-    barbershop.id !== session.barbershopId
-  ) {
-    return NextResponse.json(
-      { message: "Barbearia nao vinculada ao usuario." },
-      { status: 404 }
-    )
-  }
-
-  const ownerMembership = await prisma.barbershopUser.findFirst({
-    where: {
-      userId: session.userId,
-      barbershopId: session.barbershopId,
-      role: "BARBERSHOP_OWNER",
-    },
-    select: {
-      id: true,
-    },
-  })
-
-  if (!ownerMembership) {
-    return NextResponse.json(
-      { message: "Acesso negado." },
-      { status: 403 }
-    )
-  }
-
-  const body = await req.json()
-
-  if (Object.prototype.hasOwnProperty.call(body, "userId")) {
-    return NextResponse.json(
-      { message: "Campo de vinculo nao permitido neste fluxo." },
-      { status: 400 }
-    )
-  }
-
-  if (!body.name || !body.email || !body.role) {
-    return NextResponse.json(
-      { message: "Nome, e-mail e cargo sao obrigatorios." },
-      { status: 400 }
-    )
-  }
-
-  if (!body.specialties || body.specialties.length === 0) {
-    return NextResponse.json(
-      { message: "Adicione pelo menos uma especialidade." },
-      { status: 400 }
-    )
-  }
-
-  const permissionLevel: unknown = body.permissionLevel
-
-  if (!isProfessionalPermissionLevel(permissionLevel)) {
-    return NextResponse.json(
-      { message: "Nível de permissão inválido." },
-      { status: 400 }
-    )
-  }
-
-  const exists = await prisma.professional.findFirst({
-    where: {
-      barbershopId: barbershop.id,
-      OR: [
-        { name: { equals: body.name.trim(), mode: "insensitive" } },
-        { email: { equals: body.email.trim(), mode: "insensitive" } },
-      ],
-    },
-  })
-
-  if (exists) {
-    return NextResponse.json(
-      { message: "Ja existe um profissional com esse nome ou e-mail." },
-      { status: 409 }
-    )
-  }
-
-  const userWithEmail = await prisma.user.findUnique({
-    where: { email: body.email.trim().toLowerCase() },
-    select: { id: true },
-  })
-  if (userWithEmail) {
-    return NextResponse.json(
-      { message: "Nao foi possivel criar o profissional com esse e-mail." },
-      { status: 409 }
-    )
-  }
-
-  const inviteToken = crypto.randomBytes(32).toString("hex")
-
-  const inviteExpires = new Date(
-    Date.now() + 1000 * 60 * 60 * 24
-  )
-
-  const inviteLink = `${process.env.NEXT_PUBLIC_APP_URL}/primeiro-acesso?token=${inviteToken}`
-
-  const professional = await prisma.professional.create({
-    data: {
-      name: body.name.trim(),
-      barbershopId: barbershop.id,
-      email: body.email.trim(),
-      role: body.role,
-      permissionLevel,
-      commission: Number(body.commission),
-      specialties: body.specialties,
-      photoUrl: body.photoUrl,
-      status: "PENDING",
-      inviteToken,
-      inviteExpires,
-    },
-    select: adminProfessionalSelect,
-  })
-
-  if (!process.env.RESEND_API_KEY) {
-    return NextResponse.json(
-      { message: "Profissional criado, mas RESEND_API_KEY nao configurada." },
-      { status: 201 }
-    )
-  }
-
+    const { session, shop } = await step("authorize", () => professionalOwner())
+    const body = await readProfessionalBody(req, step)
+    const input = await step("validate", () => validateProfessionalInput(body))
+    const { professional, invitation } = await step("service", () => createProfessional(prisma, session, input, step))
+    const dto = await step("serialize_response", () => presentAdminProfessional(professional))
+    if (!invitation) return await reply(dto, 201)
+    if (!process.env.RESEND_API_KEY) return await reply({ ...dto, message: "Profissional criado, mas RESEND_API_KEY nao configurada." }, 201)
+    const inviteLink = `${process.env.NEXT_PUBLIC_APP_URL}/primeiro-acesso?token=${invitation.token}`
+    try {
   const resend = new Resend(process.env.RESEND_API_KEY)
 
   await resend.emails.send({
     from: process.env.MAIL_FROM!,
-    to: body.email.trim(),
+    to: professional.email!,
     subject: "Crie sua senha de acesso ao Agendo Barber",
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <h2>Bem-vindo ao Agendo Barber</h2>
 
-        <p>Ola, ${body.name}.</p>
+        <p>Ola, ${professional.name}.</p>
 
         <p>
           Voce foi convidado para acessar o sistema
-          ${barbershop.name ? `da barbearia <strong>${barbershop.name}</strong>` : "da sua barbearia"}.
+          ${shop.name ? `da barbearia <strong>${shop.name}</strong>` : "da sua barbearia"}.
         </p>
 
         <p>Clique no botao abaixo para criar sua senha de acesso:</p>
@@ -213,84 +63,37 @@ export async function POST(req: Request) {
         <hr />
 
         <small>
-          ${barbershop.name ?? "Agendo Barber"}
+          ${shop.name ?? "Agendo Barber"}
         </small>
       </div>
     `,
   })
 
-    return NextResponse.json(presentAdminProfessional(professional))
-  } catch {
-    return internalServerErrorResponse()
-  }
-
+    } catch {
+      return await reply({ ...dto, message: "Profissional criado. Nao foi possivel enviar o convite." }, 201)
+    }
+    return await reply(dto)
+  } catch (error) { return professionalErrorResponse(error) }
 }
 
-export async function GET() {
+export function GET(): Promise<NextResponse>
+export function GET(request: Request): Promise<NextResponse>
+export async function GET(request?: Request) {
   try {
-    const session = await getSession()
-
-  if (!session) {
-    return NextResponse.json(
-      { message: "Nao autenticado." },
-      { status: 401 }
-    )
-  }
-
-  if (
-    session.type !== "USER" ||
-    session.globalRole !== null ||
-    session.tenantRole !== "BARBERSHOP_OWNER" ||
-    session.barbershopId === null
-  ) {
-    return NextResponse.json(
-      { message: "Acesso negado." },
-      { status: 403 }
-    )
-  }
-
-  const barbershop = await getCurrentBarbershop()
-
-  if (
-    !barbershop ||
-    barbershop.id !== session.barbershopId
-  ) {
-    return NextResponse.json(
-      { message: "Barbearia nao vinculada ao usuario." },
-      { status: 404 }
-    )
-  }
-
-  const ownerMembership = await prisma.barbershopUser.findFirst({
-    where: {
-      userId: session.userId,
-      barbershopId: session.barbershopId,
-      role: "BARBERSHOP_OWNER",
-    },
-    select: {
-      id: true,
-    },
-  })
-
-  if (!ownerMembership) {
-    return NextResponse.json(
-      { message: "Acesso negado." },
-      { status: 403 }
-    )
-  }
-
-  const professionals = await prisma.professional.findMany({
-    where: {
-      barbershopId: barbershop.id,
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
-    select: adminProfessionalSelect,
-  })
-
-    return NextResponse.json(professionals.map(presentAdminProfessional))
-  } catch {
-    return internalServerErrorResponse()
-  }
+    const { session } = await professionalOwner()
+    const query = request ? new URL(request.url).searchParams : new URLSearchParams()
+    const search = (query.get("search") ?? "").normalize("NFKC").trim().replace(/\s+/g, " ")
+    if (search.length > 100) throw new ProfessionalError(400, "Busca muito longa.")
+    const professionals = await prisma.professional.findMany({
+      where: { barbershopId: session.barbershopId, ...(search ? { OR: [
+        { name: { contains: search, mode: "insensitive" as const } },
+        { email: { contains: search, mode: "insensitive" as const } },
+        { role: { contains: search, mode: "insensitive" as const } },
+        { membership: { user: { email: { contains: search, mode: "insensitive" as const } } } },
+      ] } : {}) },
+      orderBy: { createdAt: "desc" }, select: adminProfessionalSelect,
+    })
+    const items = professionals.map(presentAdminProfessional)
+    return NextResponse.json(query.get("summary") === "true" ? { items, summary: teamSummary(professionals) } : items, { headers: { "Cache-Control": "private, no-store" } })
+  } catch (error) { return professionalErrorResponse(error) }
 }

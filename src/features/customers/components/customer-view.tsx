@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import type { ReactNode } from "react"
 import {
   CalendarClock,
@@ -33,28 +33,21 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 
+import { CustomerFormDialog } from "./customer-form-dialog"
+import { emptyCustomerForm, customerFormPayload, validateCustomerForm, submitCustomerOnce, type CustomerForm, type CustomerFormErrors } from "../form"
+import { localToday } from "@/lib/customers/details"
+import { CustomerRelationship } from "./customer-relationship"
+import { CustomerBenefits } from "@/features/benefits/components/customer-benefits"
+import { customerRequest } from "../api"
+import { normalizedPhone } from "@/lib/customers/profile"
+import { statusNames } from "@/features/agenda/helpers"
+import type { CustomerProfile, CustomerDetail, CustomerPage } from "../types"
+
 // Types
-type CustomerStatus = "ACTIVE" | "INACTIVE"
+type CustomerStatus = "ACTIVE" | "BLOCKED"
 
 type CustomerAppointment = {
   id: string
@@ -62,104 +55,41 @@ type CustomerAppointment = {
   service: string
   professional: string
   amount: number
-  status: "COMPLETED" | "SCHEDULED" | "CANCELED"
+  status: keyof typeof statusNames
 }
 
 type Customer = {
   id: string
+  code: string
+  cpfMasked: string | null
+  preferredProfessionalId: string | null
+  preferredProfessional: { id: string; name: string } | null
+  marketingConsent: boolean
   name: string
   phone: string
   email?: string
   birthDate?: string
   notes?: string
   status: CustomerStatus
-  totalRevenue: number
-  revenueShare: number
-  averageTicket: number
-  appointmentCount: number
+  createdAt: string
+  updatedAt: string
+  totalRevenue: number | null
+  revenueShare: number | null
+  averageTicket: number | null
+  appointmentCount: number | null
   nextAppointment?: CustomerAppointment
   recentAppointments: CustomerAppointment[]
 }
 
-type CustomerForm = Pick<
-  Customer,
-  "name" | "phone" | "email" | "birthDate" | "notes" | "status"
->
+type FormErrors = CustomerFormErrors
+const emptyForm = emptyCustomerForm
 
-type FormErrors = Partial<Record<"name" | "phone", string>>
-
-// Mock data
-const emptyForm: CustomerForm = {
-  name: "",
-  phone: "",
-  email: "",
-  birthDate: "",
-  notes: "",
-  status: "ACTIVE",
+function profileCustomer(row: CustomerProfile): Customer {
+  return { ...row, email: row.email ?? undefined, birthDate: row.birthDate ?? undefined, notes: row.notes ?? undefined, totalRevenue: null, revenueShare: null, averageTicket: null, appointmentCount: null, recentAppointments: [] }
 }
-
-const initialCustomers: Customer[] = [
-  {
-    id: "customer-1",
-    name: "João Henrique",
-    phone: "(66) 99912-3456",
-    email: "joao.henrique@example.com",
-    birthDate: "1990-04-18",
-    notes: "Prefere atendimento no período da manhã.",
-    status: "ACTIVE",
-    totalRevenue: 1280,
-    revenueShare: 8.4,
-    averageTicket: 80,
-    appointmentCount: 16,
-    nextAppointment: {
-      id: "appointment-1-next",
-      date: "2026-07-24T09:30:00",
-      service: "Corte e barba",
-      professional: "Cleiton Leal",
-      amount: 95,
-      status: "SCHEDULED",
-    },
-    recentAppointments: [
-      { id: "appointment-1", date: "2026-07-12T09:00:00", service: "Corte degradê", professional: "Cleiton Leal", amount: 70, status: "COMPLETED" },
-      { id: "appointment-2", date: "2026-06-28T10:30:00", service: "Corte e barba", professional: "Cleiton Leal", amount: 95, status: "COMPLETED" },
-      { id: "appointment-3", date: "2026-06-14T08:30:00", service: "Barba", professional: "Fabrício B.", amount: 50, status: "COMPLETED" },
-    ],
-  },
-  {
-    id: "customer-2",
-    name: "Marcos Vinícius",
-    phone: "(66) 98456-7890",
-    email: "marcos.vinicius@example.com",
-    status: "ACTIVE",
-    totalRevenue: 720,
-    revenueShare: 4.7,
-    averageTicket: 72,
-    appointmentCount: 10,
-    recentAppointments: [
-      { id: "appointment-4", date: "2026-07-08T15:00:00", service: "Corte social", professional: "Fabrício B.", amount: 65, status: "COMPLETED" },
-      { id: "appointment-5", date: "2026-06-20T14:30:00", service: "Corte e barba", professional: "Fabrício B.", amount: 95, status: "COMPLETED" },
-    ],
-  },
-  {
-    id: "customer-3",
-    name: "Rafael Oliveira",
-    phone: "(66) 99234-5678",
-    birthDate: "1985-11-03",
-    notes: "Cliente temporariamente inativo.",
-    status: "INACTIVE",
-    totalRevenue: 460,
-    revenueShare: 3,
-    averageTicket: 76.67,
-    appointmentCount: 6,
-    recentAppointments: [
-      { id: "appointment-6", date: "2026-04-22T11:00:00", service: "Corte tradicional", professional: "Cleiton Leal", amount: 65, status: "COMPLETED" },
-      { id: "appointment-7", date: "2026-04-05T10:00:00", service: "Barba", professional: "Cleiton Leal", amount: 50, status: "CANCELED" },
-    ],
-  },
-]
-
-function normalizePhone(value: string) {
-  return value.replace(/\D/g, "")
+function detailCustomer(row: CustomerDetail): Customer {
+  return { ...profileCustomer(row), totalRevenue: row.totalRevenue, revenueShare: row.revenueShare, averageTicket: row.averageTicket, appointmentCount: row.appointmentCount,
+    recentAppointments: row.recentAppointments.map(a => ({ ...a, date: a.date! })), nextAppointment: row.nextAppointment?.date ? { ...row.nextAppointment, date: row.nextAppointment.date } : undefined }
 }
 
 function formatBirthDate(value?: string) {
@@ -176,13 +106,14 @@ function formatCurrency(value: number) {
   }).format(value)
 }
 
-function formatAppointmentDate(value: string) {
+function formatAppointmentDate(value: string, timezone: string) {
   return new Intl.DateTimeFormat("pt-BR", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
+    timeZone: timezone,
   }).format(new Date(value))
 }
 
@@ -202,9 +133,9 @@ function getInitials(name: string) {
 
 export function CustomerView() {
   // Component state
-  const [customers, setCustomers] = useState<Customer[]>(initialCustomers)
+  const [customers, setCustomers] = useState<Customer[]>([])
   const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(
-    initialCustomers[0]?.id ?? null
+    null
   )
   const [search, setSearch] = useState("")
   const [isDialogOpen, setIsDialogOpen] = useState(false)
@@ -212,47 +143,58 @@ export function CustomerView() {
   const [customerToDelete, setCustomerToDelete] = useState<Customer | null>(null)
   const [form, setForm] = useState<CustomerForm>(emptyForm)
   const [formErrors, setFormErrors] = useState<FormErrors>({})
+  const [formError, setFormError] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
+  const [timezone, setTimezone] = useState<string | null>(null)
+  const [professionals, setProfessionals] = useState<CustomerPage["professionals"]>([])
+  const [today, setToday] = useState<string | undefined>(undefined)
+  const [counts, setCounts] = useState({ total: 0, active: 0, inactive: 0 })
+  const [loading, setLoading] = useState(true), [error, setError] = useState<string | null>(null)
+  const [detail, setDetail] = useState<Customer | null>(null), [detailLoading, setDetailLoading] = useState(false)
+  const [page, setPage] = useState(1), [hasMore, setHasMore] = useState(false), [revision, setRevision] = useState(0)
+  const write = useRef<{ signature: string; key: string } | null>(null), submitting = useRef(false)
+  useEffect(() => {
+    let active = true
+    const timer = setTimeout(() => {
+      setLoading(true); setError(null)
+      void customerRequest<CustomerPage>("/search", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ page, query: search.trim() }) }).then(data => {
+        if (!active) return
+        setTimezone(data.timezone); setProfessionals(data.professionals); setToday(localToday(data.timezone, Date.now())); setCounts(data.counts); setHasMore(data.hasMore)
+        setCustomers(previous => page === 1 ? data.items.map(profileCustomer) : [...new Map([...previous, ...data.items.map(profileCustomer)].map(row => [row.id, row])).values()])
+      }).catch(error => { if (active) setError(error instanceof Error ? error.message : "Erro ao carregar clientes.") }).finally(() => { if (active) setLoading(false) })
+    }, 250)
+    return () => { active = false; clearTimeout(timer) }
+  }, [page, search, revision])
 
-  // Derived data and filters
-  const filteredCustomers = useMemo(() => {
-    const normalizedSearch = search.trim().toLocaleLowerCase("pt-BR")
-    const phoneSearch = normalizePhone(search)
 
-    if (!normalizedSearch) return customers
-
-    return customers.filter((customer) => {
-      const matchesName = customer.name
-        .toLocaleLowerCase("pt-BR")
-        .includes(normalizedSearch)
-      const matchesPhone = phoneSearch
-        ? normalizePhone(customer.phone).includes(phoneSearch)
-        : false
-
-      return matchesName || matchesPhone
-    })
-  }, [customers, search])
+  // Search and pagination are authoritative on the tenant-scoped server.
+  const filteredCustomers = customers
 
   // Form helpers
   function resetForm() {
     setEditingCustomer(null)
     setForm(emptyForm)
-    setFormErrors({})
+    setFormErrors({}); setFormError(null)
     setIsSaving(false)
   }
 
   function handleDialogOpenChange(open: boolean) {
+    if (submitting.current) return
     setIsDialogOpen(open)
 
     if (!open) resetForm()
   }
 
   function openNewCustomerDialog() {
+    if (submitting.current) return
+    write.current = null
     resetForm()
     setIsDialogOpen(true)
   }
 
   function openEditCustomerDialog(customer: Customer) {
+    if (submitting.current) return
+    write.current = null
     setEditingCustomer(customer)
     setForm({
       name: customer.name,
@@ -261,35 +203,39 @@ export function CustomerView() {
       birthDate: customer.birthDate ?? "",
       notes: customer.notes ?? "",
       status: customer.status,
+      cpf: undefined,
+      cpfAction: "KEEP",
+      preferredProfessionalId: customer.preferredProfessionalId ?? "",
+      marketingConsent: customer.marketingConsent,
     })
-    setFormErrors({})
+    setFormErrors({}); setFormError(null)
     setIsDialogOpen(true)
   }
 
-  function updateForm<Field extends keyof CustomerForm>(
-    field: Field,
-    value: CustomerForm[Field]
-  ) {
-    setForm((current) => ({ ...current, [field]: value }))
-
-    if (field === "name" || field === "phone") {
-      setFormErrors((current) => ({ ...current, [field]: undefined }))
-    }
+  function updateForm(change: Partial<CustomerForm>) {
+    setForm(current => ({ ...current, ...change }))
+    setFormErrors(current => {
+      const next = { ...current }
+      for (const key of Object.keys(change) as (keyof CustomerForm)[]) delete next[key]
+      return next
+    })
+    setFormError(null)
   }
 
   function validateForm() {
-    const errors: FormErrors = {}
+    const errors: FormErrors = validateCustomerForm(form, today)
 
     if (!form.name.trim()) errors.name = "Informe o nome do cliente."
     if (!form.phone.trim()) errors.phone = "Informe o telefone do cliente."
 
     // Compare only phone digits to prevent formatted duplicates.
-    const normalizedPhone = normalizePhone(form.phone)
+    const phoneKey = normalizedPhone(form.phone)
+    if (form.phone.trim() && !phoneKey) errors.phone = "Informe um telefone brasileiro com DDD."
     const phoneAlreadyExists = customers.some(
       (customer) =>
         // Keep the currently edited customer out of the duplicate check.
         customer.id !== editingCustomer?.id &&
-        normalizePhone(customer.phone) === normalizedPhone
+        normalizedPhone(customer.phone) === phoneKey
     )
 
     if (form.phone.trim() && phoneAlreadyExists) {
@@ -298,86 +244,47 @@ export function CustomerView() {
 
     setFormErrors(errors)
 
-    if (errors.name) toast.warning(errors.name)
-    else if (errors.phone) toast.warning(errors.phone)
-
     return Object.keys(errors).length === 0
   }
 
   // Customer creation and editing
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-
-    if (!validateForm()) return
-
-    setIsSaving(true)
-
+    if (submitting.current || !validateForm()) return
+    await submitCustomerOnce(submitting, async () => {
+    setIsSaving(true); setFormError(null)
     try {
-      await Promise.resolve()
-
-      const customerData: CustomerForm = {
-        name: form.name.trim(),
-        phone: form.phone.trim(),
-        email: form.email?.trim() || undefined,
-        birthDate: form.birthDate || undefined,
-        notes: form.notes?.trim() || undefined,
-        status: form.status,
-      }
-
-      if (editingCustomer) {
-        setCustomers((current) =>
-          current.map((customer) =>
-            customer.id === editingCustomer.id
-              ? { ...customer, ...customerData }
-              : customer
-          )
-        )
-        setSelectedCustomerId(editingCustomer.id)
-        toast.success("Cliente atualizado com sucesso.")
-      } else {
-        const newCustomer: Customer = {
-          ...customerData,
-          id: crypto.randomUUID(),
-          totalRevenue: 0,
-          revenueShare: 0,
-          averageTicket: 0,
-          appointmentCount: 0,
-          recentAppointments: [],
-        }
-
-        setCustomers((current) => [
-          newCustomer,
-          ...current,
-        ])
-        setSearch("")
-        setSelectedCustomerId(newCustomer.id)
-        toast.success("Cliente cadastrado com sucesso.")
-      }
-
-      setIsDialogOpen(false)
-      resetForm()
-    } finally {
-      setIsSaving(false)
+      const payload = customerFormPayload(form, editingCustomer?.updatedAt)
+      const path = editingCustomer ? `/${encodeURIComponent(editingCustomer.id)}` : "", method = editingCustomer ? "PATCH" : "POST"
+      const signature = `${method}:${path}:${JSON.stringify(payload)}`
+      if (write.current?.signature !== signature) write.current = { signature, key: crypto.randomUUID() }
+      const saved = await customerRequest<CustomerProfile>(path, { method, headers: { "Content-Type": "application/json", "Idempotency-Key": write.current.key }, body: JSON.stringify(payload) })
+      write.current = null
+      setCustomers(rows => [profileCustomer(saved), ...rows.filter(row => row.id !== saved.id)])
+      setSelectedCustomerId(saved.id); setSearch(""); setPage(1); setRevision(n => n + 1)
+      toast.success(editingCustomer ? "Cliente atualizado com sucesso." : "Cliente cadastrado com sucesso.")
+      setIsDialogOpen(false); resetForm()
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Erro ao salvar cliente."
+      if (/telefone/i.test(message)) setFormErrors(current => ({ ...current, phone: message }))
+      else if (/nascimento/i.test(message)) setFormErrors(current => ({ ...current, birthDate: message }))
+      else if (/barbeiro preferido/i.test(message)) setFormErrors(current => ({ ...current, preferredProfessionalId: message }))
+      else setFormError(message)
     }
+    finally { setIsSaving(false) }
+    })
   }
-
-  // Customer deletion
-  function handleDeleteCustomer() {
-    if (!customerToDelete) return
-
-    const remainingCustomers = customers.filter(
-      (customer) => customer.id !== customerToDelete.id
-    )
-
-    setCustomers(remainingCustomers)
-
-    if (selectedCustomerId === customerToDelete.id) {
-      // Select another available customer after deletion.
-      setSelectedCustomerId(remainingCustomers[0]?.id ?? null)
-    }
-
-    toast.success("Cliente excluído com sucesso.")
-    setCustomerToDelete(null)
+  async function handleDeleteCustomer() {
+    if (!customerToDelete || submitting.current) return
+    submitting.current = true; setIsSaving(true)
+    try {
+      const payload = { status: "BLOCKED", expectedUpdatedAt: customerToDelete.updatedAt }
+      const signature = `inactivate:${customerToDelete.id}:${JSON.stringify(payload)}`
+      if (write.current?.signature !== signature) write.current = { signature, key: crypto.randomUUID() }
+      const saved = await customerRequest<CustomerProfile>(`/${encodeURIComponent(customerToDelete.id)}`, { method: "PATCH", headers: { "Content-Type": "application/json", "Idempotency-Key": write.current.key }, body: JSON.stringify(payload) })
+      write.current = null; setCustomers(rows => rows.map(row => row.id === saved.id ? profileCustomer(saved) : row)); setRevision(n => n + 1); setCustomerToDelete(null); toast.success("Cliente inativado. O histórico foi preservado.")
+    } catch (error) { const message = error instanceof Error ? error.message : "Erro ao inativar."; setError(message); toast.error(message) }
+    finally { submitting.current = false; setIsSaving(false) }
   }
 
   const hasCustomers = customers.length > 0
@@ -386,10 +293,18 @@ export function CustomerView() {
     filteredCustomers.find((customer) => customer.id === selectedCustomerId) ??
     filteredCustomers[0] ??
     null
-  const activeCustomers = customers.filter(
-    (customer) => customer.status === "ACTIVE"
-  ).length
-  const inactiveCustomers = customers.length - activeCustomers
+  const detailId = selectedCustomer?.id
+  useEffect(() => {
+    let active = true
+    if (!detailId) return
+    const timer = setTimeout(() => {
+    setDetailLoading(true); setDetail(null)
+    void customerRequest<CustomerDetail>(`/${encodeURIComponent(detailId)}`).then(data => { if (active) { setDetail(detailCustomer(data)); setTimezone(data.timezone) } }).catch(error => { if (active) setError(error instanceof Error ? error.message : "Erro ao carregar cliente.") }).finally(() => { if (active) setDetailLoading(false) })
+    }, 0)
+    return () => { active = false; clearTimeout(timer) }
+  }, [detailId, revision])
+  const activeCustomers = counts.active, inactiveCustomers = counts.inactive
+
 
   return (
     <div >
@@ -408,6 +323,7 @@ export function CustomerView() {
 
         <Button
           type="button"
+          data-customer-new-trigger
           onClick={openNewCustomerDialog}
           variant="ghost"
           className="w-full gap-2 bg-primary text-base font-medium text-primary-foreground hover:bg-primary/90 sm:w-auto"
@@ -417,10 +333,11 @@ export function CustomerView() {
         </Button>
       </header>
 
+      {error && <p role="alert" className="rounded-lg border border-destructive/40 p-3 text-sm">{error} <Button variant="outline" size="sm" onClick={() => setRevision(n => n + 1)}>Atualizar</Button></p>}
       {/* Summary cards */}
       <section className="flex min-w-0 flex-col gap-4 xl:flex-row">
         <div className="w-full xl:w-[clamp(360px,28vw,430px)] xl:shrink-0">
-          <SummaryCard label="Clientes cadastrados" value={customers.length} icon={Users} />
+          <SummaryCard label="Clientes cadastrados" value={counts.total} icon={Users} />
         </div>
         <div className="grid min-w-0 flex-1 grid-cols-1 gap-4 md:grid-cols-2">
           <SummaryCard label="Clientes ativos" value={activeCustomers} icon={UserRound} tone="active" />
@@ -429,7 +346,7 @@ export function CustomerView() {
       </section>
 
       {/* Customers master-detail area */}
-      {!hasCustomers ? (
+      {error && !hasCustomers ? <Card><CardContent className="p-6 text-sm text-muted-foreground">Clientes indisponíveis. Confira a mensagem acima e tente atualizar.</CardContent></Card> : loading && !hasCustomers ? <p role="status">Carregando clientes...</p> : !hasCustomers ? (
         <Card>
           <CardContent className="flex min-h-72 flex-col items-center justify-center gap-4 p-8 text-center">
             <div className="rounded-full bg-muted p-4">
@@ -456,8 +373,8 @@ export function CustomerView() {
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   value={search}
-                  onChange={(event) => setSearch(event.currentTarget.value)}
-                  placeholder="Buscar por nome ou telefone..."
+                  onChange={(event) => { setSearch(event.currentTarget.value); setPage(1) }}
+                  placeholder="Nome, telefone, e-mail, CPF completo ou código"
                   className="h-11 rounded-xl border-border bg-background pl-11 shadow-none focus-visible:border-primary/60"
                 />
               </div>
@@ -503,13 +420,16 @@ export function CustomerView() {
                           <p className="mt-0.5 truncate text-sm text-muted-foreground">
                             {customer.phone}
                           </p>
+                          {customer.cpfMasked && <p className="text-xs text-muted-foreground">{customer.cpfMasked}</p>}
+                          {timezone && <CustomerRelationship createdAt={customer.createdAt} timezone={timezone} compact />}
                         </div>
-                        <StatusBadge status={customer.status} />
+                        <div className="flex flex-col items-end gap-1"><Badge variant="outline">{customer.code}</Badge><StatusBadge status={customer.status} /></div>
                       </button>
                     )
                   })}
                 </div>
               )}
+              {hasMore && <Button variant="outline" disabled={loading} className="m-4" onClick={() => setPage(n => n + 1)}>Carregar mais clientes</Button>}
             </CardContent>
           </Card>
 
@@ -517,7 +437,9 @@ export function CustomerView() {
           <div className="min-w-0 flex-1">
             {selectedCustomer ? (
               <CustomerDetails
-                customer={selectedCustomer}
+                customer={detail?.id === selectedCustomer.id ? detail : selectedCustomer}
+                loading={detailLoading || detail?.id !== selectedCustomer.id}
+                timezone={timezone!}
                 onEdit={openEditCustomerDialog}
                 onDelete={setCustomerToDelete}
               />
@@ -532,123 +454,7 @@ export function CustomerView() {
         </section>
       )}
 
-      {/* Customer form dialog */}
-      <Dialog open={isDialogOpen} onOpenChange={handleDialogOpenChange}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
-          <DialogHeader>
-            <DialogTitle>
-              {editingCustomer ? "Editar cliente" : "Novo cliente"}
-            </DialogTitle>
-            <DialogDescription>
-              {editingCustomer
-                ? "Atualize os dados do cliente selecionado."
-                : "Preencha os dados para cadastrar um cliente."}
-            </DialogDescription>
-          </DialogHeader>
-
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="customer-name">Nome *</Label>
-                <Input
-                  id="customer-name"
-                  value={form.name}
-                  onChange={(event) => updateForm("name", event.currentTarget.value)}
-                  aria-invalid={Boolean(formErrors.name)}
-                  placeholder="Nome completo"
-                />
-                {formErrors.name ? (
-                  <p className="text-sm text-destructive">{formErrors.name}</p>
-                ) : null}
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="customer-phone">Telefone *</Label>
-                <Input
-                  id="customer-phone"
-                  value={form.phone}
-                  onChange={(event) => updateForm("phone", event.currentTarget.value)}
-                  aria-invalid={Boolean(formErrors.phone)}
-                  placeholder="(66) 99999-9999"
-                />
-                {formErrors.phone ? (
-                  <p className="text-sm text-destructive">{formErrors.phone}</p>
-                ) : null}
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="customer-email">E-mail</Label>
-                <Input
-                  id="customer-email"
-                  type="email"
-                  value={form.email}
-                  onChange={(event) => updateForm("email", event.currentTarget.value)}
-                  placeholder="cliente@email.com"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="customer-birth-date">Data de nascimento</Label>
-                <Input
-                  id="customer-birth-date"
-                  type="date"
-                  value={form.birthDate}
-                  onChange={(event) => updateForm("birthDate", event.currentTarget.value)}
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label>Status</Label>
-                <Select
-                  value={form.status}
-                  onValueChange={(value: CustomerStatus) => updateForm("status", value)}
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="ACTIVE">Ativo</SelectItem>
-                    <SelectItem value="INACTIVE">Inativo</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="customer-notes">Observações</Label>
-                <Textarea
-                  id="customer-notes"
-                  value={form.notes}
-                  onChange={(event) => updateForm("notes", event.currentTarget.value)}
-                  placeholder="Preferências, informações importantes ou observações..."
-                  rows={4}
-                />
-              </div>
-            </div>
-
-            <DialogFooter>
-              <Button
-                type="button"
-                variant="outline"
-                disabled={isSaving}
-                onClick={() => handleDialogOpenChange(false)}
-              >
-                Cancelar
-              </Button>
-              <Button
-                type="submit"
-                disabled={isSaving}
-                className="bg-primary text-primary-foreground hover:bg-primary/90"
-              >
-                {isSaving
-                  ? "Salvando..."
-                  : editingCustomer
-                    ? "Salvar alterações"
-                    : "Cadastrar cliente"}
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
+      <CustomerFormDialog open={isDialogOpen} onOpenChange={handleDialogOpenChange} form={form} onChange={updateForm} onSubmit={handleSubmit} saving={isSaving} errors={formErrors} error={formError} editing={editingCustomer} today={today} professionals={professionals} />
 
       {/* Delete confirmation dialog */}
       <AlertDialog
@@ -659,10 +465,9 @@ export function CustomerView() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Excluir cliente?</AlertDialogTitle>
+            <AlertDialogTitle>Inativar cliente?</AlertDialogTitle>
             <AlertDialogDescription>
-              Esta ação removerá {customerToDelete?.name ?? "este cliente"} da lista local.
-              Não será possível desfazer esta ação.
+              O cadastro de {customerToDelete?.name ?? "este cliente"} ficará inativo. A data original e o histórico serão preservados; a reativação pode ser feita em Editar.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -672,7 +477,7 @@ export function CustomerView() {
               onClick={handleDeleteCustomer}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Excluir cliente
+              Inativar cliente
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -720,17 +525,23 @@ function SummaryCard({
 
 // Selected customer details
 function CustomerDetails({
+  timezone,
+  loading,
   customer,
   onEdit,
   onDelete,
 }: {
   customer: Customer
+  timezone: string
+  loading: boolean
   onEdit: (customer: Customer) => void
   onDelete: (customer: Customer) => void
 }) {
+  if (loading) return <Card><CardContent className="space-y-3 p-6"><h3 className="font-semibold">{customer.name}</h3><CustomerRelationship createdAt={customer.createdAt} timezone={timezone} /><p role="status" className="text-sm text-muted-foreground">Carregando histórico do cliente...</p></CardContent></Card>
   return (
     <Card className="h-full w-full min-w-0 overflow-x-hidden border-border bg-card shadow-none">
-      <CardContent className="p-0">
+      <CardContent className="p-0" aria-busy={loading}>
+        {loading && <p role="status" className="p-4 text-sm text-muted-foreground">Carregando histórico do cliente...</p>}
         <div className="border-b border-border/50 p-5 sm:p-6 md:p-8">
           <div className="grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
             <div className="flex min-w-0 items-center gap-5">
@@ -741,6 +552,8 @@ function CustomerDetails({
                 <h3 className="truncate text-2xl font-bold tracking-tight md:text-3xl">
                   {customer.name}
                 </h3>
+                <p className="text-sm font-medium text-primary">{customer.code}</p>
+                <CustomerRelationship createdAt={customer.createdAt} timezone={timezone} />
                 <div className="mt-2 flex flex-wrap items-center gap-2.5">
                   <StatusBadge status={customer.status} />
                   <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -765,30 +578,32 @@ function CustomerDetails({
                 type="button"
                 variant="outline"
                 className="h-10 flex-1 gap-2 border-transparent bg-destructive text-destructive-foreground shadow-none hover:bg-destructive/90 sm:flex-none"
+                disabled={customer.status === "BLOCKED"}
                 onClick={() => onDelete(customer)}
               >
                 <Trash2 className="h-4 w-4" />
-                Excluir
+                Inativar
               </Button>
             </div>
           </div>
         </div>
 
         <div className="space-y-8 p-5 sm:p-6 md:p-8">
+          <CustomerBenefits customerId={customer.id} />
           <section>
             <h4 className="mb-4 text-sm font-semibold text-foreground">Visão geral</h4>
             <div className="grid min-w-0 grid-cols-1 gap-3 lg:grid-cols-3">
               <OperationalCard icon={CircleDollarSign} label="Receita gerada">
-                <p className="text-xl font-bold">{formatCurrency(customer.totalRevenue)}</p>
+                <p className="text-xl font-bold">{customer.totalRevenue === null ? "A carregar" : formatCurrency(customer.totalRevenue)}</p>
                 <p className="text-xs text-muted-foreground">
-                  {customer.revenueShare.toLocaleString("pt-BR")}% da receita total
+                  {customer.revenueShare?.toLocaleString("pt-BR") ?? "—"}% da receita total
                 </p>
               </OperationalCard>
 
               <OperationalCard icon={History} label="Histórico">
-                <p className="text-xl font-bold">{customer.appointmentCount} atendimentos</p>
+                <p className="text-xl font-bold">{customer.appointmentCount ?? "—"} atendimentos</p>
                 <p className="text-xs text-muted-foreground">
-                  Ticket médio de {formatCurrency(customer.averageTicket)}
+                  Ticket médio de {customer.averageTicket === null ? "—" : formatCurrency(customer.averageTicket)}
                 </p>
               </OperationalCard>
 
@@ -796,7 +611,7 @@ function CustomerDetails({
                 {customer.nextAppointment ? (
                   <>
                     <p className="text-sm font-semibold">
-                      {formatAppointmentDate(customer.nextAppointment.date)}
+                      {formatAppointmentDate(customer.nextAppointment.date, timezone)}
                     </p>
                     <p className="text-xs text-muted-foreground">
                       {customer.nextAppointment.service}
@@ -821,7 +636,7 @@ function CustomerDetails({
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold">{appointment.service}</p>
                       <p className="mt-1 text-xs text-muted-foreground">
-                        {formatAppointmentDate(appointment.date)}
+                        {formatAppointmentDate(appointment.date, timezone)}
                       </p>
                     </div>
                     <div className="min-w-0">
@@ -848,6 +663,10 @@ function CustomerDetails({
               <DetailItem icon={Mail} label="E-mail" value={customer.email ?? "Não informado"} />
               <DetailItem icon={CalendarDays} label="Nascimento" value={formatBirthDate(customer.birthDate)} />
               <DetailItem icon={UserRound} label="Status" value={statusLabel(customer.status)} />
+              <DetailItem icon={FileText} label="CPF" value={customer.cpfMasked ?? "Não informado"} />
+              <DetailItem icon={UserRound} label="Barbeiro preferido" value={customer.preferredProfessional?.name ?? "Sem preferência"} />
+              <DetailItem icon={Mail} label="Comunicações e promoções" value={customer.marketingConsent ? "Consentimento autorizado" : "Não autorizado"} />
+              <DetailItem icon={CalendarClock} label="Última atualização" value={formatAppointmentDate(customer.updatedAt, timezone)} />
             </div>
           </section>
 
@@ -889,11 +708,7 @@ function AppointmentStatusBadge({
 }: {
   status: CustomerAppointment["status"]
 }) {
-  const labels = {
-    COMPLETED: "Concluído",
-    SCHEDULED: "Agendado",
-    CANCELED: "Cancelado",
-  } satisfies Record<CustomerAppointment["status"], string>
+  const labels = statusNames
 
   return (
     <span className="mt-1 block text-xs text-muted-foreground">

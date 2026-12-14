@@ -10,8 +10,9 @@ export async function principal(db: AgendaDatabase, ctx: Context) {
   return { ...await identity(db, ctx), timezone: shop.timezone }
 }
 export type Principal = Awaited<ReturnType<typeof principal>>
-export type Operation = "read" | "create" | "edit" | "confirm" | "start" | "cancel" | "no-show" | "checkout" | "block" | "release"
+export type Operation = "read" | "create" | "edit" | "confirm" | "start" | "cancel" | "no-show" | "checkout" | "block" | "release" | "calendar"
 export function allow(ctx: Context, who: Principal, operation: Operation, professionalId?: string) {
+  if (operation === "calendar") check(ctx.session.tenantRole === "BARBERSHOP_OWNER", 403, "Somente o proprietário administra horários.")
   if (ctx.session.tenantRole !== "BARBER") return
   check(who.ownProfessionalId && (!professionalId || professionalId === who.ownProfessionalId), 403, "Profissional acessa somente a própria agenda.")
   check(!["edit", "cancel", "no-show"].includes(operation), 403, "Operação exige proprietário ou assistente.")
@@ -19,5 +20,13 @@ export function allow(ctx: Context, who: Principal, operation: Operation, profes
 }
 export function permissions(ctx: Context, who: Principal) {
   const barber = ctx.session.tenantRole === "BARBER"
-  return { scope: barber ? "OWN" : "TENANT", create: !barber || who.identityType === "USER", edit: !barber, confirm: true, start: true, cancel: !barber, noShow: !barber, block: true, checkout: true, adjustDuration: ctx.session.tenantRole === "BARBERSHOP_OWNER" }
+  return { scope: barber ? "OWN" : "TENANT", create: !barber || who.identityType === "USER", edit: !barber, createCustomer: ctx.session.type === "USER" && ["BARBERSHOP_OWNER", "ASSISTANT"].includes(ctx.session.tenantRole), editReasonRequired: ctx.session.tenantRole !== "BARBERSHOP_OWNER", confirm: true, start: true, cancel: !barber, noShow: !barber, block: true, checkout: true, adjustDuration: ctx.session.tenantRole === "BARBERSHOP_OWNER", ...(ctx.session.tenantRole === "BARBERSHOP_OWNER" ? { authorizeOverlap: true as const } : {}) }
+}
+
+// The role comes from the authenticated session and is revalidated by principal.
+export function appointmentEditReason(role: string, supplied?: string) {
+  if (role === "BARBERSHOP_OWNER") return "Alteração realizada pelo proprietário"
+  const normalized = supplied?.trim() ?? ""
+  check(normalized.length > 0, 400, "Informe o motivo da alteração para salvar as alterações.")
+  return normalized
 }

@@ -1,7 +1,7 @@
 import { localInstant } from "./foundation"
 import { check, AgendaError } from "./errors"
 export function instant(date: string, time: string, timezone: string, offsetMinutes?: number) {
-  try { return localInstant(date, time, timezone, offsetMinutes) } catch { throw new AgendaError(400, "Data, horário ou offset inválido/ambíguo para o fuso da barbearia.") }
+  try { return localInstant(date, time, timezone, offsetMinutes) } catch { throw new AgendaError(400, "Horário inexistente ou repetido no fuso da barbearia. Confira a data e, quando solicitado, escolha a ocorrência.") }
 }
 export function localParts(at: Date, timezone: string) {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(at)

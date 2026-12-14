@@ -1,6 +1,8 @@
 export type SettingsCard = { id: string; title: string; description: string; keywords: readonly string[]; href: string | null; available: boolean }
 
 export const settingsCards: readonly SettingsCard[] = [
+  { id: "beneficios", title: "Benefícios do Cliente", description: "Configure cashback promocional, políticas e concessões auditadas.", keywords: ["cashback", "benefícios", "clientes"], href: "/dashboard/configuracoes/beneficios", available: true },
+  { id: "horarios-agenda", title: "Horários da Agenda", description: "Configure jornadas, exceções por data e publicação de revisões.", keywords: ["agenda", "horários", "jornada", "calendário", "folgas"], href: "/dashboard/configuracoes/horarios-agenda", available: true },
   { id: "caixa-pdv", title: "Caixa e PDV", description: "Cadastre, renomeie e gerencie os caixas físicos da barbearia.", keywords: ["caixa", "pdv", "checkout", "recepção"], href: "/dashboard/configuracoes/caixa-pdv", available: true },
   { id: "empresa", title: "Detalhes da Empresa", description: "Dados, identidade e informações da empresa.", keywords: ["empresa", "perfil", "dados"], href: null, available: false },
   { id: "servicos", title: "Configurações de Serviços", description: "Gerencie o catálogo, preços, durações e profissionais.", keywords: ["serviços", "catálogo", "preços"], href: "/dashboard/configuracoes/servicos", available: true },

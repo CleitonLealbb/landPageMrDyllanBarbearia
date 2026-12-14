@@ -1,3 +1,4 @@
+import { lockBenefits, reverseCashback } from "@/lib/benefits/checkout"
 import type { CheckoutClient } from "./client"
 import { canAccess } from "@/lib/permissions"
 import type { Context } from "./authorization"
@@ -12,6 +13,7 @@ export function cancelSale(client: CheckoutClient, ctx: Context, key: string, id
   check(canAccess(ctx.session.tenantRole, "checkout:cancel"), 403, "Cancelamento exige proprietário.")
   return mutate(client, ctx, "sale.cancel", key, { id, ...input }, async (tx, actorId) => {
     const barbershopId = ctx.barbershopId
+    await lockBenefits(tx, barbershopId)
     if (input.cashSessionId) await lockCash(tx, barbershopId, input.cashSessionId)
     const sale = await lockSale(tx, barbershopId, id)
     check(sale.status === "PAID" && sale.finalizedAt !== null, 409, "Somente vendas finalizadas podem ser canceladas.")
@@ -42,7 +44,8 @@ export function cancelSale(client: CheckoutClient, ctx: Context, key: string, id
     }
     for (const payment of sale.payment_sale) await tx.payment.update({ where: { barbershopId_id: { barbershopId, id: payment.id } }, data: { status: "REFUNDED", refundedCents: payment.appliedCents, refundedAt: new Date() } })
     for (const movement of cash) await tx.cashMovement.create({ data: { barbershopId, cashSessionId: input.cashSessionId!, saleId: id, paymentId: movement.paymentId, actorId, kind: "REVERSAL", amountCents: movement.amountCents, reversalOfId: movement.id, reason: input.reason } })
+    const cashback = sale.cashbackEnabled ? await reverseCashback(tx, barbershopId, actorId, id) : null
     const result = await tx.sale.findFirstOrThrow({ where: { barbershopId, id }, select: saleSelect })
-    return { status: 200, body: json(presentSale(result)), saleId: id, entity: "Sale", entityId: id }
+    return { status: 200, body: json(presentSale(result)), saleId: id, entity: "Sale", entityId: id, ...(cashback ? { audit: json({ cashback }) } : {}) }
   })
 }

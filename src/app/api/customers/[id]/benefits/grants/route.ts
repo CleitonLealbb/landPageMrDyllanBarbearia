@@ -1,0 +1,2 @@
+import { benefits, benefitBody, benefitContext, benefitError, benefitResponse } from "@/lib/benefits/http"
+export async function POST(request: Request, route: { params: Promise<{ id: string }> }) { try { const ctx = await benefitContext(true), { id } = await route.params, { raw, key } = await benefitBody(request); const result = await benefits.grant(ctx, key, id, raw); return benefitResponse(result.body, result.status) } catch (error) { return benefitError(error) } }

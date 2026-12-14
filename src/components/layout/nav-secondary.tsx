@@ -42,8 +42,9 @@ export function NavSecondary({
                 <SidebarMenuButton
                   tooltip={item.title}
                   isActive={isActive}
+                  aria-current={isActive ? "page" : undefined}
                   onClick={() => onViewChange(item.view)}
-                  className="h-12"
+                  className="h-12 data-[active=false]:hover:bg-muted data-[active=false]:hover:text-foreground data-[active=false]:active:bg-muted data-[active=false]:active:text-foreground"
                 >
                   {Icon ? <Icon className="h-6 w-6 shrink-0" /> : null}
                   <span className="truncate">{item.title}</span>

@@ -10,7 +10,8 @@ const durationSql = readFileSync(`prisma/migrations/${durationMigrationName}/mig
 const voidGuardsSql = readFileSync("prisma/migrations/20261024160100_checkout_sale_voided_guards/migration.sql", "utf8")
 const pendingSql = readFileSync("prisma/migrations/20261024170000_checkout_pending_snapshots/migration.sql", "utf8")
 const agendaLinksSql = readFileSync("prisma/migrations/20261029120100_agenda_checkout_links/migration.sql", "utf8")
-const additionsSql = `${durationSql}\n${voidGuardsSql}\n${pendingSql}\n${agendaLinksSql}`
+const cashbackSql = readFileSync("prisma/migrations/20261128120000_cashback_checkout/migration.sql", "utf8").split("\n").filter(line => line.startsWith('ALTER TABLE "Sale" ADD COLUMN')).join("\n")
+const additionsSql = `${durationSql}\n${voidGuardsSql}\n${pendingSql}\n${agendaLinksSql}\n${cashbackSql}`
 const completeSql = `${sql}\n${additionsSql}`
 const schema = readFileSync("prisma/schema.prisma", "utf8")
 const models = Prisma.dmmf.datamodel.models
@@ -435,13 +436,13 @@ describe("Checkout: migration exclusivamente aditiva", () => {
   "BarbershopCustomer": {
     "id": "String",
     "barbershopId": "String",
-    "customerAccountId": "String",
+    "customerAccountId": "String?",
     "status": "CustomerStatus",
     "internalNotes": "String?",
     "createdAt": "DateTime",
     "updatedAt": "DateTime",
     "barbershop": "Barbershop",
-    "customerAccount": "CustomerAccount"
+    "customerAccount": "CustomerAccount?"
   },
   "Service": {
     "id": "String",

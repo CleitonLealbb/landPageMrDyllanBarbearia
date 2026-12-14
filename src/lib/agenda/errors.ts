@@ -1,5 +1,7 @@
 import { Prisma } from "@prisma/client"
 import { unknownPostgresState, errorResponse } from "@/lib/checkout/errors"
+import { NextResponse } from "next/server"
+import { OverlapConflictError } from "./overlap"
 export { check, CheckoutError as AgendaError } from "@/lib/checkout/errors"
 export function sqlstate(error: unknown) {
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
@@ -10,4 +12,6 @@ export function sqlstate(error: unknown) {
   }
   return unknownPostgresState(error)
 }
-export const agendaErrorResponse = errorResponse
+export const agendaErrorResponse = (error: unknown) => error instanceof OverlapConflictError
+  ? NextResponse.json({ message: error.message, code: "AGENDA_OVERLAP", overlap: error.overlap }, { status: 409, headers: { "Cache-Control": "private, no-store" } })
+  : errorResponse(error)

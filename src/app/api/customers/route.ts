@@ -1,0 +1,3 @@
+import { customers, customerBody, customerContext, customerError, customerResponse } from "@/lib/customers/http"
+export async function GET(request: Request) { try { const ctx = await customerContext(); return customerResponse(await customers.list(ctx, Object.fromEntries(new URL(request.url).searchParams))) } catch (error) { return customerError(error) } }
+export async function POST(request: Request) { try { const ctx = await customerContext(), { raw, key } = await customerBody(request); const result = await customers.create(ctx, key, raw); return customerResponse(result.body, result.status) } catch (error) { return customerError(error) } }

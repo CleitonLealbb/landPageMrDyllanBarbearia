@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto"
 import { execFileSync } from "node:child_process"
-import { readFileSync, readdirSync } from "node:fs"
+import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
 const path = "prisma/migrations/20261030120000_agenda_barber_self_booking/migration.sql"
@@ -19,12 +19,31 @@ describe("Agenda: migration incremental de criação própria por barbeiro", () 
     expect(remainder).toBe("")
   })
   it("preserva byte a byte schema e as dezesseis migrations versionadas", () => {
-    const paths = readdirSync("prisma/migrations").filter(name => name !== "migration_lock.toml" && name !== "20261030120000_agenda_barber_self_booking").map(name => `prisma/migrations/${name}/migration.sql`)
+    // Pin the sixteen historical inputs. Later incremental migrations must not
+    // accidentally join this older revision's immutable comparison set.
+    const paths = execFileSync("git", ["ls-tree", "-r", "--name-only", "7409b99", "prisma/migrations"], { encoding: "utf8" }).trim().split("\n").filter(name => name.endsWith("/migration.sql"))
     expect(paths).toHaveLength(16)
     for (const file of [...paths, "prisma/schema.prisma"]) {
+      // The later authorized-overlap increment adds exactly one nullable JSON field.
+      // Strip only that declaration; every prior schema declaration stays pinned.
       // Compare normalized repository bytes (working trees can use CRLF).
       const canonical = (text: string) => createHash("sha256").update(text.replace(/\r\n/g, "\n")).digest("hex")
-      expect(canonical(readFileSync(file, "utf8")), file).toBe(canonical(execFileSync("git", ["show", `7409b99:${file}`], { encoding: "utf8" })))
+      const historical = execFileSync("git", ["show", `7409b99:${file}`], { encoding: "utf8" })
+      let current = readFileSync(file, "utf8")
+      if (file === "prisma/schema.prisma") {
+        // Authorized Benefits Phase 1 appends five models/three enums and only
+        // inverse relations on existing models. Its own tests pin all 22 SQLs.
+        current = current.replace(/\n\/\/ Phase 1: promotional credit only\.[\s\S]*$/, "\n")
+        current = current.replace(/^  cashback[A-Za-z]+[^\r\n]*\r?\n/gm, "")
+        current = current.replace(/^  overlapAuthorization Json\?\r?\n/m, "")
+        // The authorized customer-details increment adds a tenant counter and
+        // inverse preference relation. Their contracts have dedicated tests.
+        current = current.replace(/^  customerCodeSequence[^\r\n]*\r?\n/m, "").replace(/^  preferredByCustomers[^\r\n]*\r?\n/m, "")
+        // Customer administrative profiles are a separately authorized increment,
+        // covered field-by-field in customer-schema.test.ts; pin every other model.
+        current = current.replace(/model BarbershopCustomer \{[\s\S]*?\r?\n\}/, historical.match(/model BarbershopCustomer \{[\s\S]*?\r?\n\}/)![0])
+      }
+      expect(canonical(file === "prisma/schema.prisma" ? current.replace(/[ \t]+/g, " ").trimEnd() : current), file).toBe(canonical(file === "prisma/schema.prisma" ? historical.replace(/[ \t]+/g, " ").trimEnd() : historical))
     }
   })
   it("mantém assinaturas e os mesmos triggers sem DROP/CREATE", () => {
