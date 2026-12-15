@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-08",
+  "result": "INCONCLUSIVO",
+  "preflightResult": "FAIL",
+  "executionStarted": false,
+  "scenario8Executed": false,
+  "newTenant": null,
+  "newFixtures": 0,
+  "projectTestRuntimeProcessesAfter": 0,
+  "expectedNewFixturesIfExecuted": [81, 84],
+  "historicalTenant": "CASHBACK_CHECKOUT_RACE_91cf19e7-5ec8-4bcc-bcf4-82576f64f2b6:tenant",
+  "historicalInventoryFile": "cashback-fase2-cenario8-inventario.json",
+  "readOnlyChecksCompleted": {
+    "hostConfirmed": true,
+    "databaseConfirmed": true,
+    "database": "cashback_fase2_validation",
+    "activeCompletedMigrations": 27,
+    "pendingMigrations": 0,
+    "incompleteMigrations": 0,
+    "activeChecksumsMatchingLocal": "27/27",
+    "globalCountsMatchSavedInventory": true,
+    "globalApplicationRecords": 65,
+    "bootstrapRecords": 1,
+    "previousLocalTestProcesses": 0,
+    "guardImport": "PASS",
+    "guardImportScheme": "file:"
+  },
+  "firstFailure": {
+    "stage": "read_only_preflight",
+    "operation": "compare_bootstrap_fingerprint",
+    "kind": "AssertionError",
+    "expected": "2ed857859a12944c6efda44990e2cc7cff19b6e07740a47e21105980963901c1",
+    "actual": "522ac415defb433e5b92a16e795e98fd7a50128acf6d078b9b8729995ff4fa17",
+    "operator": "strictEqual",
+    "prismaCode": null,
+    "sqlstate": null
+  },
+  "fingerprintMethod": "SHA-256 of canonical JSON for the bootstrap row array returned by SELECT *, with sorted object keys and JSON serialization of Date/BigInt values",
+  "notCompleted": [
+    "Comparison of full migration-history fingerprint with historical artifact",
+    "Per-table fingerprints of all 64 historical fixtures",
+    "Scenario 8 and its three financial races",
+    "Post-execution inventory (no execution started)"
+  ],
+  "limits": [
+    "Fingerprint mismatch does not by itself prove that the bootstrap record changed: equivalence of the historical hashing method has not been established.",
+    "Global counts match the saved 65 records, but full historical record identity and immutability checks were interrupted at the first mismatch.",
+    "All database transactions in this attempt were explicitly READ ONLY; no financial transaction, fixture creation, cleanup or repair was executed.",
+    "A sandbox connection failure preceded the successful read-only connection outside the sandbox. The earlier tool response loss occurred during preflight only, not scenario execution."
+  ]
+}

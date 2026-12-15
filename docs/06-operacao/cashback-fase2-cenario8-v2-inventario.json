@@ -1,0 +1,3565 @@
+{
+  "date": "2026-12-09T11:30:08.791Z",
+  "result": "PASS",
+  "executionStarted": true,
+  "testExitCode": 0,
+  "testReport": {
+    "success": true,
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "pending": 0,
+    "failures": []
+  },
+  "tenant": "CASHBACK_CHECKOUT_RACE_9e310f8f-f4c8-42b1-b9f3-dad63176f619:tenant",
+  "historicalTenant": "CASHBACK_CHECKOUT_RACE_91cf19e7-5ec8-4bcc-bcf4-82576f64f2b6:tenant",
+  "before": {
+    "hostConfirmed": true,
+    "databaseConfirmed": true,
+    "migrations": 27,
+    "checksums": "27/27",
+    "counts": {
+      "Appointment": 0,
+      "AppointmentItem": 0,
+      "AppointmentServiceComponent": 0,
+      "Barbershop": 2,
+      "BarbershopCustomer": 1,
+      "BarbershopUser": 1,
+      "CashMovement": 1,
+      "CashRegister": 1,
+      "CashSession": 1,
+      "CashbackAccount": 1,
+      "CashbackEntry": 4,
+      "CashbackLot": 2,
+      "CashbackPolicyRevision": 1,
+      "CashbackPolicyTarget": 0,
+      "CashbackRecoveryEntry": 0,
+      "CashbackSale": 2,
+      "CashbackUsageTarget": 0,
+      "CheckoutActor": 11,
+      "CheckoutAuditEvent": 11,
+      "CheckoutIdempotency": 11,
+      "CommissionEntry": 2,
+      "CustomerAccount": 0,
+      "InventoryBalance": 0,
+      "InventoryMovement": 0,
+      "Payment": 0,
+      "Product": 0,
+      "ProductCategory": 0,
+      "Professional": 1,
+      "ProfessionalService": 1,
+      "Sale": 3,
+      "SaleItem": 3,
+      "SaleServiceComponent": 3,
+      "SaleTip": 0,
+      "ScheduleCalendar": 0,
+      "ScheduleDateException": 0,
+      "ScheduleEntry": 0,
+      "ScheduleExceptionWindow": 0,
+      "ScheduleWeeklyWindow": 0,
+      "Service": 1,
+      "ServiceCategory": 0,
+      "ServicePackage": 0,
+      "ServicePackageItem": 0,
+      "TvMedia": 0,
+      "User": 1
+    },
+    "historyHash": "2b45034d2408e7d85789c3847e8d3410ac2ecad965ece6f19963e91cb9b0b5ec",
+    "bootstrapHash": "522ac415defb433e5b92a16e795e98fd7a50128acf6d078b9b8729995ff4fa17",
+    "legacyHistoryHash": "09f9750ee021724833fd3e5ebe78108f1678334455b192e6ba38c2439fb5c7d8",
+    "legacyBootstrapHash": "2ed857859a12944c6efda44990e2cc7cff19b6e07740a47e21105980963901c1",
+    "bootstrapFields": [
+      "id",
+      "name",
+      "phone",
+      "email",
+      "address",
+      "status",
+      "createdAt",
+      "slug",
+      "timezone",
+      "customerCodeSequence"
+    ],
+    "activeChecksums": {
+      "20261204120000_cashback_guard_alias_disambiguation": "b75c4dc4534821690630ea1001a2d2c3e6304dfcf84e3765e168545d9f2b2583",
+      "20261127120000_cashback_usage_scope": "febdae0e738528105d6ea9ce5a5655755339c49e76bfcf67b3c63eb78d84f5a9",
+      "20261204130000_cashback_sale_close_current_state": "bebc747184aa2e0bc1ba235a9175bce5b22c670b5fc5a51a2d941f2e54c6336a",
+      "20260725021546_canonical_roles_and_session_version": "1395acf91560f1f0287899b90b47590a977f42481d8b13868698583487b16eb0",
+      "20261126120000_customer_cashback_foundation": "0680a41ca2c183aa44f98c4553877a5034fd1f020c125f7c18a22cdd1a94e06d",
+      "20261128120000_cashback_checkout": "651b129667bf6094cfffc0383f4995b00d4da80338e4eec1e47ed12d044267ac",
+      "20261104120000_agenda_professional_calendar_inheritance": "da0fc5d6c457c4d97aa086945f2208363728512eae361073e877513cf9dcc312",
+      "20261112120000_agenda_authorized_overlap": "a19306dfdc1b8d5d45eec79fbedab97e6eb640189914d018910808a754b1da37",
+      "20261029120000_agenda_foundation": "e628922588460cb5a988e72d545990ee4169814200b1378e877ea3f1c44c366e",
+      "20261024160100_checkout_sale_voided_guards": "bf89772de2b1108a6edacdcf984416152dbc5dc681447fec06b1953274817d61",
+      "20261124120000_customer_admin_profile": "78d3852842fa2aa80cbf23ee63970e8be16b2ac6de3cf3bd3d4360ab1633882b",
+      "0_init": "2f7eb28a5c9f560ecb21189bda3f413cc3addc5edb3edd6a0556c34ff3783b91",
+      "20261125120000_customer_administrative_details": "e1bce315ceb5d8347a3e4d9d05fbae1d6583c23b44a874454de9916edc16bf7f",
+      "20260813010000_service_categories": "95d7a3b1568b816d04a1737252e7c0894833fea172d9ee9882d736b12077f67f",
+      "20261022120000_checkout_pdv_foundation": "b40706bafc64c50961fbc3145aa4cb871638e1c5dd0039ed3db7c415aad8a38f",
+      "20260929_add_tv_media_duration": "f4fb18a98535dafb2398325b54572addfa85d44add1554fc79eadd675ef037e8",
+      "20261024170000_checkout_pending_snapshots": "3d7d0d2c1656bf226e12ea812eee90afc5991a5d1b29b34b7a9b747a9996a008",
+      "20261029120100_agenda_checkout_links": "e5cbb42f39e025b23e92e1fc2d4b109a5cf205835cb6ba6a2529b3d13d30d24c",
+      "20260814020000_service_package_duration": "5fb44a2483170956feca9f7162e92a0af4972db23a1a985585df5696df029313",
+      "20260813020000_link_owner_professional_profile": "126bbfe13046df1ab7f83d5c09d27a1941a264a70f2977caee3d83898e4f26f0",
+      "20261022130000_checkout_duration_snapshots": "b2fa0455fcab9d52be76beed0b5d49c862045fdeecf5a041db585dcaa9f1352b",
+      "20261103120000_agenda_calendar_publication": "622a180afabcfd007093d9dd4e74f08e848f58155705e92f91a47e64e89bb782",
+      "20261030120000_agenda_barber_self_booking": "6fbfda14a087189d7eae5145a1c6a80f0090cbad3a017764de225ae9a64a4937",
+      "20260806222509_mobile_customer_catalog_foundation": "a8d008b1caa22af0c866b285b3ff4faed69e8a1e432c4c460f120f86b08aa4a3",
+      "20260924_add_tv_media": "aa9266ce43b61d7492db5ae6f4388668f5022b7a2ef443e20e5e4fa3bc76da9f",
+      "20261024160000_checkout_sale_voided_enum": "4ba7dce976ebaa6425db45360b0da7997be2c5d6e95d0f1c40b27891f362710e",
+      "20260814010000_service_packages": "7792e6209e3419b96e4ae396f6329ea37157991323397dcf429b3c4eb3fe5239"
+    }
+  },
+  "after": {
+    "hostConfirmed": true,
+    "databaseConfirmed": true,
+    "migrations": 27,
+    "checksums": "27/27",
+    "counts": {
+      "Appointment": 0,
+      "AppointmentItem": 0,
+      "AppointmentServiceComponent": 0,
+      "Barbershop": 3,
+      "BarbershopCustomer": 2,
+      "BarbershopUser": 2,
+      "CashMovement": 2,
+      "CashRegister": 2,
+      "CashSession": 2,
+      "CashbackAccount": 2,
+      "CashbackEntry": 10,
+      "CashbackLot": 5,
+      "CashbackPolicyRevision": 2,
+      "CashbackPolicyTarget": 0,
+      "CashbackRecoveryEntry": 0,
+      "CashbackSale": 5,
+      "CashbackUsageTarget": 0,
+      "CheckoutActor": 25,
+      "CheckoutAuditEvent": 25,
+      "CheckoutIdempotency": 25,
+      "CommissionEntry": 5,
+      "CustomerAccount": 0,
+      "InventoryBalance": 0,
+      "InventoryMovement": 0,
+      "Payment": 0,
+      "Product": 0,
+      "ProductCategory": 0,
+      "Professional": 2,
+      "ProfessionalService": 2,
+      "Sale": 7,
+      "SaleItem": 7,
+      "SaleServiceComponent": 7,
+      "SaleTip": 0,
+      "ScheduleCalendar": 0,
+      "ScheduleDateException": 0,
+      "ScheduleEntry": 0,
+      "ScheduleExceptionWindow": 0,
+      "ScheduleWeeklyWindow": 0,
+      "Service": 2,
+      "ServiceCategory": 0,
+      "ServicePackage": 0,
+      "ServicePackageItem": 0,
+      "TvMedia": 0,
+      "User": 2
+    },
+    "historyHash": "2b45034d2408e7d85789c3847e8d3410ac2ecad965ece6f19963e91cb9b0b5ec",
+    "bootstrapHash": "522ac415defb433e5b92a16e795e98fd7a50128acf6d078b9b8729995ff4fa17",
+    "legacyHistoryHash": "09f9750ee021724833fd3e5ebe78108f1678334455b192e6ba38c2439fb5c7d8",
+    "legacyBootstrapHash": "2ed857859a12944c6efda44990e2cc7cff19b6e07740a47e21105980963901c1",
+    "bootstrapFields": [
+      "id",
+      "name",
+      "phone",
+      "email",
+      "address",
+      "status",
+      "createdAt",
+      "slug",
+      "timezone",
+      "customerCodeSequence"
+    ],
+    "activeChecksums": {
+      "20261204120000_cashback_guard_alias_disambiguation": "b75c4dc4534821690630ea1001a2d2c3e6304dfcf84e3765e168545d9f2b2583",
+      "20261127120000_cashback_usage_scope": "febdae0e738528105d6ea9ce5a5655755339c49e76bfcf67b3c63eb78d84f5a9",
+      "20261204130000_cashback_sale_close_current_state": "bebc747184aa2e0bc1ba235a9175bce5b22c670b5fc5a51a2d941f2e54c6336a",
+      "20260725021546_canonical_roles_and_session_version": "1395acf91560f1f0287899b90b47590a977f42481d8b13868698583487b16eb0",
+      "20261126120000_customer_cashback_foundation": "0680a41ca2c183aa44f98c4553877a5034fd1f020c125f7c18a22cdd1a94e06d",
+      "20261128120000_cashback_checkout": "651b129667bf6094cfffc0383f4995b00d4da80338e4eec1e47ed12d044267ac",
+      "20261104120000_agenda_professional_calendar_inheritance": "da0fc5d6c457c4d97aa086945f2208363728512eae361073e877513cf9dcc312",
+      "20261112120000_agenda_authorized_overlap": "a19306dfdc1b8d5d45eec79fbedab97e6eb640189914d018910808a754b1da37",
+      "20261029120000_agenda_foundation": "e628922588460cb5a988e72d545990ee4169814200b1378e877ea3f1c44c366e",
+      "20261024160100_checkout_sale_voided_guards": "bf89772de2b1108a6edacdcf984416152dbc5dc681447fec06b1953274817d61",
+      "20261124120000_customer_admin_profile": "78d3852842fa2aa80cbf23ee63970e8be16b2ac6de3cf3bd3d4360ab1633882b",
+      "0_init": "2f7eb28a5c9f560ecb21189bda3f413cc3addc5edb3edd6a0556c34ff3783b91",
+      "20261125120000_customer_administrative_details": "e1bce315ceb5d8347a3e4d9d05fbae1d6583c23b44a874454de9916edc16bf7f",
+      "20260813010000_service_categories": "95d7a3b1568b816d04a1737252e7c0894833fea172d9ee9882d736b12077f67f",
+      "20261022120000_checkout_pdv_foundation": "b40706bafc64c50961fbc3145aa4cb871638e1c5dd0039ed3db7c415aad8a38f",
+      "20260929_add_tv_media_duration": "f4fb18a98535dafb2398325b54572addfa85d44add1554fc79eadd675ef037e8",
+      "20261024170000_checkout_pending_snapshots": "3d7d0d2c1656bf226e12ea812eee90afc5991a5d1b29b34b7a9b747a9996a008",
+      "20261029120100_agenda_checkout_links": "e5cbb42f39e025b23e92e1fc2d4b109a5cf205835cb6ba6a2529b3d13d30d24c",
+      "20260814020000_service_package_duration": "5fb44a2483170956feca9f7162e92a0af4972db23a1a985585df5696df029313",
+      "20260813020000_link_owner_professional_profile": "126bbfe13046df1ab7f83d5c09d27a1941a264a70f2977caee3d83898e4f26f0",
+      "20261022130000_checkout_duration_snapshots": "b2fa0455fcab9d52be76beed0b5d49c862045fdeecf5a041db585dcaa9f1352b",
+      "20261103120000_agenda_calendar_publication": "622a180afabcfd007093d9dd4e74f08e848f58155705e92f91a47e64e89bb782",
+      "20261030120000_agenda_barber_self_booking": "6fbfda14a087189d7eae5145a1c6a80f0090cbad3a017764de225ae9a64a4937",
+      "20260806222509_mobile_customer_catalog_foundation": "a8d008b1caa22af0c866b285b3ff4faed69e8a1e432c4c460f120f86b08aa4a3",
+      "20260924_add_tv_media": "aa9266ce43b61d7492db5ae6f4388668f5022b7a2ef443e20e5e4fa3bc76da9f",
+      "20261024160000_checkout_sale_voided_enum": "4ba7dce976ebaa6425db45360b0da7997be2c5d6e95d0f1c40b27891f362710e",
+      "20260814010000_service_packages": "7792e6209e3419b96e4ae396f6329ea37157991323397dcf429b3c4eb3fe5239"
+    }
+  },
+  "historicalBefore": {
+    "Appointment": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "AppointmentItem": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "AppointmentServiceComponent": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "Barbershop": "078063b9e5d73759da77020094b82af96581f52a743bd9c7caf54ff60d9c0c00",
+    "BarbershopCustomer": "00adeb88c6029c015fa9978196bcb8a6f3bda2d5dd969551d0d5be321962753f",
+    "BarbershopUser": "fa5eece4ad3a057d3f0bc9b510009e750d4faa0a0a2c72035c41a5ab55e0f829",
+    "CashMovement": "c8ed25ebe88a4b26391c346354a0c7cd3838f10202bbfbf0283cd0764480f298",
+    "CashRegister": "ea2c2fca9068c0b573f4e3c418832158b9fb69c31d27ba5bcdaea0c9a9c28c8a",
+    "CashSession": "79d15e3f18ee6cdc8bdcb74908907c9d8c28f81bd8f28ad676220d3c391af0d4",
+    "CashbackAccount": "d2c5e996306753509b2841444b6453527836856c4691de01f2a12d7287c9da26",
+    "CashbackEntry": "5aa31d48924d14f9d4ec60981c133f2daa2e24db13e14d2ec85ccf1af7ae6c3a",
+    "CashbackLot": "3eedd080909325be5a1cb5ceb40d642303a96abb33b59bb91a618fe700631806",
+    "CashbackPolicyRevision": "8ba272e00fcec76507221956fd96da7b03170ad5ff778285c7f59be27e4dba0b",
+    "CashbackPolicyTarget": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "CashbackRecoveryEntry": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "CashbackSale": "47dd83d72dfc637c14d72301853bdcc2495dd4f3ec1bd30cd93987f08d79a915",
+    "CashbackUsageTarget": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "CheckoutActor": "fdcece1c720d75dcbb97507b0c76a8b81148ea65823a0f44b359ba91b07ef1a6",
+    "CheckoutAuditEvent": "d646b90b1c830fc7c8cbc1467611ae15e4d795c562e63d89a0c1bb6de5300d96",
+    "CheckoutIdempotency": "ae7c96363ee08647b13f272eea6ec40e48f3af719c4edf4620f6d46de5401b42",
+    "CommissionEntry": "6fcdd693c11c7900df9c0bde3b77a0f5a8669a4b2aa6bcd6f13faba6619ddf46",
+    "CustomerAccount": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "InventoryBalance": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "InventoryMovement": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "Payment": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "Product": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ProductCategory": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "Professional": "b9c592f6fcbe590bd7aac3f6cf584509fca717e6c61a2d0380dcc840cbe303ee",
+    "ProfessionalService": "ffe604bad3a76b6dbd0986eb511d40decfd21523f4ac1c582b042ff0ade6f903",
+    "Sale": "aebeefc39ca50fa7a6be1b322a5d8167de4ab91352a0f58d4c2206372e169042",
+    "SaleItem": "65fa5182ade62798f3eab3e57dbe6b161e061a30c4e21d312758b7b432f2ec56",
+    "SaleServiceComponent": "fd8302e96d1cc624e204abf0eafb1e21ef57f231b3cc4b9618f46daad3706e61",
+    "SaleTip": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ScheduleCalendar": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ScheduleDateException": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ScheduleEntry": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ScheduleExceptionWindow": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ScheduleWeeklyWindow": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "Service": "b4b929713a728533f9c6cbda9c2965f83991917814bf1a4720b5c9e0a34bcc4f",
+    "ServiceCategory": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ServicePackage": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ServicePackageItem": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "TvMedia": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "User": "69e1e96fbdc94e197feaa23108e133b6405a6b266a88a9af87f321f3bb25793e"
+  },
+  "historicalAfter": {
+    "Appointment": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "AppointmentItem": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "AppointmentServiceComponent": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "Barbershop": "078063b9e5d73759da77020094b82af96581f52a743bd9c7caf54ff60d9c0c00",
+    "BarbershopCustomer": "00adeb88c6029c015fa9978196bcb8a6f3bda2d5dd969551d0d5be321962753f",
+    "BarbershopUser": "fa5eece4ad3a057d3f0bc9b510009e750d4faa0a0a2c72035c41a5ab55e0f829",
+    "CashMovement": "c8ed25ebe88a4b26391c346354a0c7cd3838f10202bbfbf0283cd0764480f298",
+    "CashRegister": "ea2c2fca9068c0b573f4e3c418832158b9fb69c31d27ba5bcdaea0c9a9c28c8a",
+    "CashSession": "79d15e3f18ee6cdc8bdcb74908907c9d8c28f81bd8f28ad676220d3c391af0d4",
+    "CashbackAccount": "d2c5e996306753509b2841444b6453527836856c4691de01f2a12d7287c9da26",
+    "CashbackEntry": "5aa31d48924d14f9d4ec60981c133f2daa2e24db13e14d2ec85ccf1af7ae6c3a",
+    "CashbackLot": "3eedd080909325be5a1cb5ceb40d642303a96abb33b59bb91a618fe700631806",
+    "CashbackPolicyRevision": "8ba272e00fcec76507221956fd96da7b03170ad5ff778285c7f59be27e4dba0b",
+    "CashbackPolicyTarget": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "CashbackRecoveryEntry": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "CashbackSale": "47dd83d72dfc637c14d72301853bdcc2495dd4f3ec1bd30cd93987f08d79a915",
+    "CashbackUsageTarget": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "CheckoutActor": "fdcece1c720d75dcbb97507b0c76a8b81148ea65823a0f44b359ba91b07ef1a6",
+    "CheckoutAuditEvent": "d646b90b1c830fc7c8cbc1467611ae15e4d795c562e63d89a0c1bb6de5300d96",
+    "CheckoutIdempotency": "ae7c96363ee08647b13f272eea6ec40e48f3af719c4edf4620f6d46de5401b42",
+    "CommissionEntry": "6fcdd693c11c7900df9c0bde3b77a0f5a8669a4b2aa6bcd6f13faba6619ddf46",
+    "CustomerAccount": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "InventoryBalance": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "InventoryMovement": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "Payment": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "Product": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ProductCategory": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "Professional": "b9c592f6fcbe590bd7aac3f6cf584509fca717e6c61a2d0380dcc840cbe303ee",
+    "ProfessionalService": "ffe604bad3a76b6dbd0986eb511d40decfd21523f4ac1c582b042ff0ade6f903",
+    "Sale": "aebeefc39ca50fa7a6be1b322a5d8167de4ab91352a0f58d4c2206372e169042",
+    "SaleItem": "65fa5182ade62798f3eab3e57dbe6b161e061a30c4e21d312758b7b432f2ec56",
+    "SaleServiceComponent": "fd8302e96d1cc624e204abf0eafb1e21ef57f231b3cc4b9618f46daad3706e61",
+    "SaleTip": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ScheduleCalendar": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ScheduleDateException": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ScheduleEntry": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ScheduleExceptionWindow": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ScheduleWeeklyWindow": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "Service": "b4b929713a728533f9c6cbda9c2965f83991917814bf1a4720b5c9e0a34bcc4f",
+    "ServiceCategory": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ServicePackage": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ServicePackageItem": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "TvMedia": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "User": "69e1e96fbdc94e197feaa23108e133b6405a6b266a88a9af87f321f3bb25793e"
+  },
+  "historicalRecordsBefore": [
+    {
+      "table": "Barbershop",
+      "id": "CASHBACK...tenant",
+      "hash": "5e30b1a59ca5cb2b292eb5888d344309108d505920233256de50c23b5213a3c7"
+    },
+    {
+      "table": "BarbershopCustomer",
+      "id": "49b3e279...5bf404",
+      "hash": "4b1d53c99ee392c0b8d97e669bb0af4bb2320cf910ced012580963cdb587c97e"
+    },
+    {
+      "table": "BarbershopUser",
+      "id": "45e3e2c5...16d91b",
+      "hash": "38a83f3d32d9e684ad4d092c7072a16aaa4f2b607b3ade8ccec5e4a9a2cd74cf"
+    },
+    {
+      "table": "CashMovement",
+      "id": "d223cf74...296483",
+      "hash": "4929bbb1445e9de0958952dab36f6e811b6198e8f857e9efd8001d4edfb4d701"
+    },
+    {
+      "table": "CashRegister",
+      "id": "ec8a5417...129e99",
+      "hash": "5eef6a2327d8cd6b35a54273b52bb336c7569cc069126c7bbaafe4ed818e5788"
+    },
+    {
+      "table": "CashSession",
+      "id": "b7abf61b...f44b61",
+      "hash": "a922a52e1ebc0df6e53ed1874b56b5fc28b6dac5025ce56c45a794190c06c3bf"
+    },
+    {
+      "table": "CashbackAccount",
+      "id": "6848b976...650f41",
+      "hash": "c4b481a74115709107ca6b287146dc11ac9d27c146d8fc677026b6122e6a464c"
+    },
+    {
+      "table": "CashbackEntry",
+      "id": "20791415...703819",
+      "hash": "812fcf52e7bf57a7c9a5209ae6c17aba02484d8912f3f343ff1022afe675b7be"
+    },
+    {
+      "table": "CashbackEntry",
+      "id": "7954f147...cf29df",
+      "hash": "22e6c748eb1b3ec2a2eefdc7da19cdcf91bf74b7d7e2ef0df04f407076afc7ed"
+    },
+    {
+      "table": "CashbackEntry",
+      "id": "de145cf2...d9c2e5",
+      "hash": "679e5f7a11df9a505f6601bd174e5ad8db6b7d999e8cca66fed0fe0ac7cc4363"
+    },
+    {
+      "table": "CashbackEntry",
+      "id": "e6fc7090...b68e91",
+      "hash": "6e34d97d4cb8125a8a9f8be7e6eb9c7f9a3f3470d1049a420e945e63c44cae67"
+    },
+    {
+      "table": "CashbackLot",
+      "id": "2a62b3c3...d00629",
+      "hash": "eccc59bb75323faa9b57b9bd6ab30c09967c3e2abbfc46a4870229c5b8877c58"
+    },
+    {
+      "table": "CashbackLot",
+      "id": "f8faeb77...4dbf8a",
+      "hash": "de27eee6adff1eae09d68cbd8264a4e15b0384f7b8f7cdb7046bb1aa8ac03470"
+    },
+    {
+      "table": "CashbackPolicyRevision",
+      "id": "3a3a8906...cf9e0e",
+      "hash": "2cad082372a9284dae5b69c49eecb4b03ea99fd7330f1e142a489ffd17d1e547"
+    },
+    {
+      "table": "CashbackSale",
+      "id": "cea039fa...84e66e",
+      "hash": "7a0bffb40bf34bd02f32345d6d62cf9ed422f85fe774727b7ada07b8a8c6673c"
+    },
+    {
+      "table": "CashbackSale",
+      "id": "ebb17a3e...3d97c5",
+      "hash": "7eeaf05a561ba39a6bef39774b55f9b8bb7bbfedbe64aaf998cd2125cf5d665b"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "0517734d...d00b1a",
+      "hash": "32a59f1697b4e280189b5d371413f6c17179e6c82b25f6be13e6f46841bdb90b"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "166688a1...7f887a",
+      "hash": "d916ba06c117decd9c1b8312b32e547268e804f4ad8b7ea58c6458e64c937db9"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "17e5c67b...a22d8c",
+      "hash": "dec190912ff03fea85c5385c6cab7d5d7721cf712ce05f3216222e5c9c015eb0"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "531bb2c9...6ba60c",
+      "hash": "8db45efa9175be79d6caa0e50cb85f9a521c3a42f3be10b13326438946bcd8eb"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "637b49bf...5349ba",
+      "hash": "ddb333ce7b6695227ad7f85dc59f29b007ecf718479814f566442bcd9e71204f"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "7f4105b3...444c3f",
+      "hash": "62dc03a4b4f76ed79c5b2a7abd2c1623a4e84a534413ccb8dc5444f4804a1c8b"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "900d2ddd...a17367",
+      "hash": "856a3517863dbab9177afa53d7945d73c9e5950c7fda043f0d21e6ff896a5908"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "d45cd784...714360",
+      "hash": "dfd08c4f0741e71bfe4744832bb9fa70bdb2fceed2c042c8ba46daf0bd46107c"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "d51be01b...ea2788",
+      "hash": "4e7a3d4a1d56ae0b5dda1f2025fdc48d5c31098379ce0a866df591c0635a9d76"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "e89a239b...f94a4b",
+      "hash": "dd759f3c7b532395ebd3b879c6d80dd929887db8bcc9cab8c933424941f2c939"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "e9298274...123fb9",
+      "hash": "0b3424669582dfb4c578e4d6672eabcb23730bdf2bbc79cb22857f8d643ae9dd"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "008f83a3...e692a1",
+      "hash": "2d0ccd0e66265fa37dc43e1ef2f357d28b095a7a5de655ea0481600ac91b88e0"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "1aa662fe...150181",
+      "hash": "fb0632ddd95c52e5f76c166d0d5a29ac4a08dcfeed8c00b8de5305047f5da352"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "2b719c1c...cb3cbb",
+      "hash": "1386242515f14c7364033fce9f46bbfad08b8fa43ed6466a519e6189b3aac51c"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "39279d30...a48fb3",
+      "hash": "10247adece9a654501432334245b78b60418f5a57ada96dfa8009159202627f0"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "402cfbb6...d7cb46",
+      "hash": "62b89f2b6b2dbe7d095b7a546aea7f480378ac112c61dee31efd1fcb78663938"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "62bbe7a4...335d4f",
+      "hash": "476100ca160a69cf3b53ae3d6e99842043e427a522b8e1ac420623b8bd413688"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "7425edaa...3abee4",
+      "hash": "ab2c0533d41d77e0a724b8ce9b400320de7e99dbebf1b6536dc7ef8efc2902c3"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "8e46ee0c...405105",
+      "hash": "866c372cfda2fe8922fdac27c2a02e59fbe89cfc08c9b129e5376d2c9809c491"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "c66664a2...1509ac",
+      "hash": "ae117fc52c60acad9497ae815d162ac401dfce5edc003aff53a999b6d2209679"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "cf7bc593...b27728",
+      "hash": "adec1c2bb038639116e5b7c7275acd67e6108f0bb036f2571e3630a3061a25f6"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "dd4561d6...d37917",
+      "hash": "ffb626fbdba69d0ee6749ad446e106285d579c4b5f968b729cb8b6b82eac0701"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "05608ab7...274293",
+      "hash": "6f3e0b1d32994a236091ae4f424efef9f5ed246e9227955d55e1023ff50f9a64"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "2353d811...2521d2",
+      "hash": "0520f88d161498d2f2b94d90e33989cdc9abeef5cc24c8fcc1e78396a846edf3"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "2496d992...29f877",
+      "hash": "30ee960bb0e2edea7afe14e05a4733bca3aa64261b0a045704d3ba72efae44ee"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "2fe879a9...0d98e6",
+      "hash": "c39f380dfa2e05ca711ae3f543273e88943303c743d09f493e47651b3e900bc8"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "4d82c751...f4ad0d",
+      "hash": "599e4a3c66f7fc22358fdffa3f5156415b8736f9d5792a0426ca8ddfe707e336"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "b4a0b870...e61e9a",
+      "hash": "fcc7f2d519099819e29567656f276915eb296afe3000d4e730284d1efb8613f6"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "c6ab388b...3094c1",
+      "hash": "4205ac7c24c5a3feb4ccacac051467b7c2c78e7bee8b044f6cf8cabb9d27c2df"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "ce77f355...e47d39",
+      "hash": "aac053f326a805b0d7c947e6917eb689eff81b3ee78321eaa95edc5e8b85b11f"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "d778921b...df8d27",
+      "hash": "e93fe1300527a25c744f096a13139219e2e0df348bf04e31a82d1f106b4ef5eb"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "de0f5ee6...018dd1",
+      "hash": "474383b8703fdc69f29018988a9cc692360e3c4357b89016f529bd7a70ed9448"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "e33d5f4e...a04c40",
+      "hash": "1dcb47c05a27f855ff6ff5325986e42c5efed8351ed3d8694355bece7e568a5e"
+    },
+    {
+      "table": "CommissionEntry",
+      "id": "97d6462b...e2e30c",
+      "hash": "13e004c07fba97fe8e42c4641f4da7c14849b6b402a81346335e0dfab294ad00"
+    },
+    {
+      "table": "CommissionEntry",
+      "id": "c2ef62a5...3c6a0a",
+      "hash": "60b53a3a5325685c6cc5bf1ec5ecf614a12c7a7e7a1ef51a673ff4edb42c1a4c"
+    },
+    {
+      "table": "Professional",
+      "id": "7a410463...6785a7",
+      "hash": "09ab223a75bcb440a586d106206fb38e63ae27da253814f5208a2ecc03dae188"
+    },
+    {
+      "table": "ProfessionalService",
+      "barbershopId": "CASHBACK...tenant",
+      "professionalId": "7a410463...6785a7",
+      "serviceId": "59ef9555...26b96b",
+      "hash": "878548e0576f1000441b0087799b0dcbdf07c35fbb20f4d192e975a37a058096"
+    },
+    {
+      "table": "Sale",
+      "id": "05624b47...d257eb",
+      "hash": "fbefe0eb09123652e1462ad62c2473e97c1648b05a43100cc9715256fd36cf0c"
+    },
+    {
+      "table": "Sale",
+      "id": "54e00385...04cf40",
+      "hash": "238bad1ba899670334d5dfda34c49d9f94fc64ed379f75d9ef844328e53a803f"
+    },
+    {
+      "table": "Sale",
+      "id": "b6c91ad2...d28a9c",
+      "hash": "cab4025a91c394bd0ae8b44d856e27bb5f964999a1f572684122cecbd2bbf930"
+    },
+    {
+      "table": "SaleItem",
+      "id": "23927eea...33b742",
+      "hash": "3f3428500344860b34292d746d9ba6127361d86143f51d0a56b29d9cbd8f4de1"
+    },
+    {
+      "table": "SaleItem",
+      "id": "6097f8bc...5d8fe5",
+      "hash": "f70a8ffe14fa029f27077f153eb942004d1a2ae3a49505fc4dad7bf3c2199281"
+    },
+    {
+      "table": "SaleItem",
+      "id": "6bd2bd46...beef9a",
+      "hash": "7bda9ca1e8ec1d2f4a8ee6ae61ddfc62a32b912dd144652fb992c34005740dbf"
+    },
+    {
+      "table": "SaleServiceComponent",
+      "id": "60473d8c...68ed7e",
+      "hash": "5f601a0e69c2f6311b42deb63957eea79285ba80162885d6678b4af2ff37b540"
+    },
+    {
+      "table": "SaleServiceComponent",
+      "id": "60e25d8b...656d22",
+      "hash": "c6e313936a274eab30e26d4b003569476a6e906cc3a1bbe73fd7fd6701fd9148"
+    },
+    {
+      "table": "SaleServiceComponent",
+      "id": "e56d1841...28adec",
+      "hash": "c4fdcd85b931005e81fa9b2c808d932a0f4d3120f60345c0a8489392bdfc9df8"
+    },
+    {
+      "table": "Service",
+      "id": "59ef9555...26b96b",
+      "hash": "2a446028ad4eae2e55ad80dd9d1b00069e49559d9b5931ec8f7b4ef45532254e"
+    },
+    {
+      "table": "User",
+      "id": "CASHBACK...:owner",
+      "hash": "f4bb6e614b03d82c45f48e62b339c7059d470a5d65bb6acd6e72ffb31af853ad"
+    }
+  ],
+  "historicalRecordsAfter": [
+    {
+      "table": "Barbershop",
+      "id": "CASHBACK...tenant",
+      "hash": "5e30b1a59ca5cb2b292eb5888d344309108d505920233256de50c23b5213a3c7"
+    },
+    {
+      "table": "BarbershopCustomer",
+      "id": "49b3e279...5bf404",
+      "hash": "4b1d53c99ee392c0b8d97e669bb0af4bb2320cf910ced012580963cdb587c97e"
+    },
+    {
+      "table": "BarbershopUser",
+      "id": "45e3e2c5...16d91b",
+      "hash": "38a83f3d32d9e684ad4d092c7072a16aaa4f2b607b3ade8ccec5e4a9a2cd74cf"
+    },
+    {
+      "table": "CashMovement",
+      "id": "d223cf74...296483",
+      "hash": "4929bbb1445e9de0958952dab36f6e811b6198e8f857e9efd8001d4edfb4d701"
+    },
+    {
+      "table": "CashRegister",
+      "id": "ec8a5417...129e99",
+      "hash": "5eef6a2327d8cd6b35a54273b52bb336c7569cc069126c7bbaafe4ed818e5788"
+    },
+    {
+      "table": "CashSession",
+      "id": "b7abf61b...f44b61",
+      "hash": "a922a52e1ebc0df6e53ed1874b56b5fc28b6dac5025ce56c45a794190c06c3bf"
+    },
+    {
+      "table": "CashbackAccount",
+      "id": "6848b976...650f41",
+      "hash": "c4b481a74115709107ca6b287146dc11ac9d27c146d8fc677026b6122e6a464c"
+    },
+    {
+      "table": "CashbackEntry",
+      "id": "20791415...703819",
+      "hash": "812fcf52e7bf57a7c9a5209ae6c17aba02484d8912f3f343ff1022afe675b7be"
+    },
+    {
+      "table": "CashbackEntry",
+      "id": "7954f147...cf29df",
+      "hash": "22e6c748eb1b3ec2a2eefdc7da19cdcf91bf74b7d7e2ef0df04f407076afc7ed"
+    },
+    {
+      "table": "CashbackEntry",
+      "id": "de145cf2...d9c2e5",
+      "hash": "679e5f7a11df9a505f6601bd174e5ad8db6b7d999e8cca66fed0fe0ac7cc4363"
+    },
+    {
+      "table": "CashbackEntry",
+      "id": "e6fc7090...b68e91",
+      "hash": "6e34d97d4cb8125a8a9f8be7e6eb9c7f9a3f3470d1049a420e945e63c44cae67"
+    },
+    {
+      "table": "CashbackLot",
+      "id": "2a62b3c3...d00629",
+      "hash": "eccc59bb75323faa9b57b9bd6ab30c09967c3e2abbfc46a4870229c5b8877c58"
+    },
+    {
+      "table": "CashbackLot",
+      "id": "f8faeb77...4dbf8a",
+      "hash": "de27eee6adff1eae09d68cbd8264a4e15b0384f7b8f7cdb7046bb1aa8ac03470"
+    },
+    {
+      "table": "CashbackPolicyRevision",
+      "id": "3a3a8906...cf9e0e",
+      "hash": "2cad082372a9284dae5b69c49eecb4b03ea99fd7330f1e142a489ffd17d1e547"
+    },
+    {
+      "table": "CashbackSale",
+      "id": "cea039fa...84e66e",
+      "hash": "7a0bffb40bf34bd02f32345d6d62cf9ed422f85fe774727b7ada07b8a8c6673c"
+    },
+    {
+      "table": "CashbackSale",
+      "id": "ebb17a3e...3d97c5",
+      "hash": "7eeaf05a561ba39a6bef39774b55f9b8bb7bbfedbe64aaf998cd2125cf5d665b"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "0517734d...d00b1a",
+      "hash": "32a59f1697b4e280189b5d371413f6c17179e6c82b25f6be13e6f46841bdb90b"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "166688a1...7f887a",
+      "hash": "d916ba06c117decd9c1b8312b32e547268e804f4ad8b7ea58c6458e64c937db9"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "17e5c67b...a22d8c",
+      "hash": "dec190912ff03fea85c5385c6cab7d5d7721cf712ce05f3216222e5c9c015eb0"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "531bb2c9...6ba60c",
+      "hash": "8db45efa9175be79d6caa0e50cb85f9a521c3a42f3be10b13326438946bcd8eb"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "637b49bf...5349ba",
+      "hash": "ddb333ce7b6695227ad7f85dc59f29b007ecf718479814f566442bcd9e71204f"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "7f4105b3...444c3f",
+      "hash": "62dc03a4b4f76ed79c5b2a7abd2c1623a4e84a534413ccb8dc5444f4804a1c8b"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "900d2ddd...a17367",
+      "hash": "856a3517863dbab9177afa53d7945d73c9e5950c7fda043f0d21e6ff896a5908"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "d45cd784...714360",
+      "hash": "dfd08c4f0741e71bfe4744832bb9fa70bdb2fceed2c042c8ba46daf0bd46107c"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "d51be01b...ea2788",
+      "hash": "4e7a3d4a1d56ae0b5dda1f2025fdc48d5c31098379ce0a866df591c0635a9d76"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "e89a239b...f94a4b",
+      "hash": "dd759f3c7b532395ebd3b879c6d80dd929887db8bcc9cab8c933424941f2c939"
+    },
+    {
+      "table": "CheckoutActor",
+      "id": "e9298274...123fb9",
+      "hash": "0b3424669582dfb4c578e4d6672eabcb23730bdf2bbc79cb22857f8d643ae9dd"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "008f83a3...e692a1",
+      "hash": "2d0ccd0e66265fa37dc43e1ef2f357d28b095a7a5de655ea0481600ac91b88e0"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "1aa662fe...150181",
+      "hash": "fb0632ddd95c52e5f76c166d0d5a29ac4a08dcfeed8c00b8de5305047f5da352"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "2b719c1c...cb3cbb",
+      "hash": "1386242515f14c7364033fce9f46bbfad08b8fa43ed6466a519e6189b3aac51c"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "39279d30...a48fb3",
+      "hash": "10247adece9a654501432334245b78b60418f5a57ada96dfa8009159202627f0"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "402cfbb6...d7cb46",
+      "hash": "62b89f2b6b2dbe7d095b7a546aea7f480378ac112c61dee31efd1fcb78663938"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "62bbe7a4...335d4f",
+      "hash": "476100ca160a69cf3b53ae3d6e99842043e427a522b8e1ac420623b8bd413688"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "7425edaa...3abee4",
+      "hash": "ab2c0533d41d77e0a724b8ce9b400320de7e99dbebf1b6536dc7ef8efc2902c3"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "8e46ee0c...405105",
+      "hash": "866c372cfda2fe8922fdac27c2a02e59fbe89cfc08c9b129e5376d2c9809c491"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "c66664a2...1509ac",
+      "hash": "ae117fc52c60acad9497ae815d162ac401dfce5edc003aff53a999b6d2209679"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "cf7bc593...b27728",
+      "hash": "adec1c2bb038639116e5b7c7275acd67e6108f0bb036f2571e3630a3061a25f6"
+    },
+    {
+      "table": "CheckoutAuditEvent",
+      "id": "dd4561d6...d37917",
+      "hash": "ffb626fbdba69d0ee6749ad446e106285d579c4b5f968b729cb8b6b82eac0701"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "05608ab7...274293",
+      "hash": "6f3e0b1d32994a236091ae4f424efef9f5ed246e9227955d55e1023ff50f9a64"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "2353d811...2521d2",
+      "hash": "0520f88d161498d2f2b94d90e33989cdc9abeef5cc24c8fcc1e78396a846edf3"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "2496d992...29f877",
+      "hash": "30ee960bb0e2edea7afe14e05a4733bca3aa64261b0a045704d3ba72efae44ee"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "2fe879a9...0d98e6",
+      "hash": "c39f380dfa2e05ca711ae3f543273e88943303c743d09f493e47651b3e900bc8"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "4d82c751...f4ad0d",
+      "hash": "599e4a3c66f7fc22358fdffa3f5156415b8736f9d5792a0426ca8ddfe707e336"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "b4a0b870...e61e9a",
+      "hash": "fcc7f2d519099819e29567656f276915eb296afe3000d4e730284d1efb8613f6"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "c6ab388b...3094c1",
+      "hash": "4205ac7c24c5a3feb4ccacac051467b7c2c78e7bee8b044f6cf8cabb9d27c2df"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "ce77f355...e47d39",
+      "hash": "aac053f326a805b0d7c947e6917eb689eff81b3ee78321eaa95edc5e8b85b11f"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "d778921b...df8d27",
+      "hash": "e93fe1300527a25c744f096a13139219e2e0df348bf04e31a82d1f106b4ef5eb"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "de0f5ee6...018dd1",
+      "hash": "474383b8703fdc69f29018988a9cc692360e3c4357b89016f529bd7a70ed9448"
+    },
+    {
+      "table": "CheckoutIdempotency",
+      "id": "e33d5f4e...a04c40",
+      "hash": "1dcb47c05a27f855ff6ff5325986e42c5efed8351ed3d8694355bece7e568a5e"
+    },
+    {
+      "table": "CommissionEntry",
+      "id": "97d6462b...e2e30c",
+      "hash": "13e004c07fba97fe8e42c4641f4da7c14849b6b402a81346335e0dfab294ad00"
+    },
+    {
+      "table": "CommissionEntry",
+      "id": "c2ef62a5...3c6a0a",
+      "hash": "60b53a3a5325685c6cc5bf1ec5ecf614a12c7a7e7a1ef51a673ff4edb42c1a4c"
+    },
+    {
+      "table": "Professional",
+      "id": "7a410463...6785a7",
+      "hash": "09ab223a75bcb440a586d106206fb38e63ae27da253814f5208a2ecc03dae188"
+    },
+    {
+      "table": "ProfessionalService",
+      "barbershopId": "CASHBACK...tenant",
+      "professionalId": "7a410463...6785a7",
+      "serviceId": "59ef9555...26b96b",
+      "hash": "878548e0576f1000441b0087799b0dcbdf07c35fbb20f4d192e975a37a058096"
+    },
+    {
+      "table": "Sale",
+      "id": "05624b47...d257eb",
+      "hash": "fbefe0eb09123652e1462ad62c2473e97c1648b05a43100cc9715256fd36cf0c"
+    },
+    {
+      "table": "Sale",
+      "id": "54e00385...04cf40",
+      "hash": "238bad1ba899670334d5dfda34c49d9f94fc64ed379f75d9ef844328e53a803f"
+    },
+    {
+      "table": "Sale",
+      "id": "b6c91ad2...d28a9c",
+      "hash": "cab4025a91c394bd0ae8b44d856e27bb5f964999a1f572684122cecbd2bbf930"
+    },
+    {
+      "table": "SaleItem",
+      "id": "23927eea...33b742",
+      "hash": "3f3428500344860b34292d746d9ba6127361d86143f51d0a56b29d9cbd8f4de1"
+    },
+    {
+      "table": "SaleItem",
+      "id": "6097f8bc...5d8fe5",
+      "hash": "f70a8ffe14fa029f27077f153eb942004d1a2ae3a49505fc4dad7bf3c2199281"
+    },
+    {
+      "table": "SaleItem",
+      "id": "6bd2bd46...beef9a",
+      "hash": "7bda9ca1e8ec1d2f4a8ee6ae61ddfc62a32b912dd144652fb992c34005740dbf"
+    },
+    {
+      "table": "SaleServiceComponent",
+      "id": "60473d8c...68ed7e",
+      "hash": "5f601a0e69c2f6311b42deb63957eea79285ba80162885d6678b4af2ff37b540"
+    },
+    {
+      "table": "SaleServiceComponent",
+      "id": "60e25d8b...656d22",
+      "hash": "c6e313936a274eab30e26d4b003569476a6e906cc3a1bbe73fd7fd6701fd9148"
+    },
+    {
+      "table": "SaleServiceComponent",
+      "id": "e56d1841...28adec",
+      "hash": "c4fdcd85b931005e81fa9b2c808d932a0f4d3120f60345c0a8489392bdfc9df8"
+    },
+    {
+      "table": "Service",
+      "id": "59ef9555...26b96b",
+      "hash": "2a446028ad4eae2e55ad80dd9d1b00069e49559d9b5931ec8f7b4ef45532254e"
+    },
+    {
+      "table": "User",
+      "id": "CASHBACK...:owner",
+      "hash": "f4bb6e614b03d82c45f48e62b339c7059d470a5d65bb6acd6e72ffb31af853ad"
+    }
+  ],
+  "historicalDifferences": [],
+  "prospectiveAcceptance": "explicit owner authorization 2026-12-09; no retroactive full historical certification",
+  "historicalUnchanged": true,
+  "preexistingUnchanged": true,
+  "historyUnchanged": true,
+  "bootstrapUnchanged": true,
+  "newFixtures": {
+    "total": 81,
+    "expected": [
+      81,
+      84
+    ],
+    "tables": {
+      "Appointment": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "AppointmentItem": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "AppointmentServiceComponent": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "Barbershop": {
+        "before": 2,
+        "after": 3,
+        "retained": 1,
+        "identifiers": [
+          {
+            "id": "CASHBACK...tenant"
+          }
+        ]
+      },
+      "BarbershopCustomer": {
+        "before": 1,
+        "after": 2,
+        "retained": 1,
+        "identifiers": [
+          {
+            "id": "b913994a...79982d"
+          }
+        ]
+      },
+      "BarbershopUser": {
+        "before": 1,
+        "after": 2,
+        "retained": 1,
+        "identifiers": [
+          {
+            "id": "48184734...cc2ba9"
+          }
+        ]
+      },
+      "CashMovement": {
+        "before": 1,
+        "after": 2,
+        "retained": 1,
+        "identifiers": [
+          {
+            "id": "39e80c4d...9292c1"
+          }
+        ]
+      },
+      "CashRegister": {
+        "before": 1,
+        "after": 2,
+        "retained": 1,
+        "identifiers": [
+          {
+            "id": "996b2fee...bdbad3"
+          }
+        ]
+      },
+      "CashSession": {
+        "before": 1,
+        "after": 2,
+        "retained": 1,
+        "identifiers": [
+          {
+            "id": "dedaf217...53e4b9"
+          }
+        ]
+      },
+      "CashbackAccount": {
+        "before": 1,
+        "after": 2,
+        "retained": 1,
+        "identifiers": [
+          {
+            "id": "5d0195b2...7db5d0"
+          }
+        ]
+      },
+      "CashbackEntry": {
+        "before": 4,
+        "after": 10,
+        "retained": 6,
+        "identifiers": [
+          {
+            "id": "25a93faf...5a8a51"
+          },
+          {
+            "id": "37d83004...bd926f"
+          },
+          {
+            "id": "ae66754b...89d391"
+          },
+          {
+            "id": "64a97f7c...a41f56"
+          },
+          {
+            "id": "9a3653ba...a94968"
+          },
+          {
+            "id": "48b086e4...3240fb"
+          }
+        ]
+      },
+      "CashbackLot": {
+        "before": 2,
+        "after": 5,
+        "retained": 3,
+        "identifiers": [
+          {
+            "id": "385d9dcc...220700"
+          },
+          {
+            "id": "5555fc4f...2c389b"
+          },
+          {
+            "id": "aca92e89...4fffb9"
+          }
+        ]
+      },
+      "CashbackPolicyRevision": {
+        "before": 1,
+        "after": 2,
+        "retained": 1,
+        "identifiers": [
+          {
+            "id": "0a43e898...6eef68"
+          }
+        ]
+      },
+      "CashbackPolicyTarget": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "CashbackRecoveryEntry": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "CashbackSale": {
+        "before": 2,
+        "after": 5,
+        "retained": 3,
+        "identifiers": [
+          {
+            "id": "36b222f3...c08f32"
+          },
+          {
+            "id": "e7e635e8...28ecf6"
+          },
+          {
+            "id": "6cdc2e3c...2e9863"
+          }
+        ]
+      },
+      "CashbackUsageTarget": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "CheckoutActor": {
+        "before": 11,
+        "after": 25,
+        "retained": 14,
+        "identifiers": [
+          {
+            "id": "9b2fc606...59e55e"
+          },
+          {
+            "id": "5e752831...1e6bdb"
+          },
+          {
+            "id": "3b435f28...8f1ae3"
+          },
+          {
+            "id": "bf2c18e7...987978"
+          },
+          {
+            "id": "fe6258c7...3f9a25"
+          },
+          {
+            "id": "a5ab4821...a5b7ab"
+          },
+          {
+            "id": "1c350855...ac364c"
+          },
+          {
+            "id": "e85cd01b...db0793"
+          },
+          {
+            "id": "723f00b9...8626b6"
+          },
+          {
+            "id": "89bca654...673f5f"
+          },
+          {
+            "id": "2505bece...1a30da"
+          },
+          {
+            "id": "6409bd4d...9e054d"
+          },
+          {
+            "id": "e0e7bcec...228b3d"
+          },
+          {
+            "id": "6dbeeb77...a3f166"
+          }
+        ]
+      },
+      "CheckoutAuditEvent": {
+        "before": 11,
+        "after": 25,
+        "retained": 14,
+        "identifiers": [
+          {
+            "id": "f6cba02b...1db32a"
+          },
+          {
+            "id": "8706ef84...b41b9b"
+          },
+          {
+            "id": "2adb73d7...43d064"
+          },
+          {
+            "id": "32dd2504...27b31f"
+          },
+          {
+            "id": "831f2332...f70abf"
+          },
+          {
+            "id": "1d646918...3f6d60"
+          },
+          {
+            "id": "0aba62aa...418acb"
+          },
+          {
+            "id": "0fce6508...035da9"
+          },
+          {
+            "id": "df6d2bd0...3e10f5"
+          },
+          {
+            "id": "0faf8c07...a18e1d"
+          },
+          {
+            "id": "7a3fa99f...cdc8fb"
+          },
+          {
+            "id": "c0893ca8...e5a0bc"
+          },
+          {
+            "id": "be15fc38...e11f15"
+          },
+          {
+            "id": "2a6c692e...d565a4"
+          }
+        ]
+      },
+      "CheckoutIdempotency": {
+        "before": 11,
+        "after": 25,
+        "retained": 14,
+        "identifiers": [
+          {
+            "id": "50e548cf...1be7d9"
+          },
+          {
+            "id": "4acd1673...f00e72"
+          },
+          {
+            "id": "c185abdb...7fb043"
+          },
+          {
+            "id": "215a802e...c74c95"
+          },
+          {
+            "id": "097b2052...fb3ff1"
+          },
+          {
+            "id": "60d96c77...2af100"
+          },
+          {
+            "id": "9ed6cb39...5a2656"
+          },
+          {
+            "id": "0d608d44...9a544a"
+          },
+          {
+            "id": "88e93fab...9927ab"
+          },
+          {
+            "id": "e5fd5809...587f63"
+          },
+          {
+            "id": "de64d9e2...4d2ced"
+          },
+          {
+            "id": "0eb3c240...d8acc5"
+          },
+          {
+            "id": "29c9e8b0...1054fc"
+          },
+          {
+            "id": "cc49a4d8...0359e6"
+          }
+        ]
+      },
+      "CommissionEntry": {
+        "before": 2,
+        "after": 5,
+        "retained": 3,
+        "identifiers": [
+          {
+            "id": "923da73c...4d1309"
+          },
+          {
+            "id": "31840af6...ddef39"
+          },
+          {
+            "id": "2e7f84c4...419168"
+          }
+        ]
+      },
+      "CustomerAccount": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "InventoryBalance": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "InventoryMovement": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "Payment": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "Product": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "ProductCategory": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "Professional": {
+        "before": 1,
+        "after": 2,
+        "retained": 1,
+        "identifiers": [
+          {
+            "id": "1e221d50...cd7071"
+          }
+        ]
+      },
+      "ProfessionalService": {
+        "before": 1,
+        "after": 2,
+        "retained": 1,
+        "identifiers": [
+          {
+            "barbershopId": "CASHBACK...tenant",
+            "professionalId": "1e221d50...cd7071",
+            "serviceId": "9ed69d82...0165d2"
+          }
+        ]
+      },
+      "Sale": {
+        "before": 3,
+        "after": 7,
+        "retained": 4,
+        "identifiers": [
+          {
+            "id": "8a8841c0...6bb55d"
+          },
+          {
+            "id": "66b90f90...aac3dd"
+          },
+          {
+            "id": "c4d2123b...729249"
+          },
+          {
+            "id": "96741b7f...ddfdb0"
+          }
+        ]
+      },
+      "SaleItem": {
+        "before": 3,
+        "after": 7,
+        "retained": 4,
+        "identifiers": [
+          {
+            "id": "51e18cd0...7c1c38"
+          },
+          {
+            "id": "d443fdda...620fac"
+          },
+          {
+            "id": "d674b98d...85d4bd"
+          },
+          {
+            "id": "085bc88d...f4f3f1"
+          }
+        ]
+      },
+      "SaleServiceComponent": {
+        "before": 3,
+        "after": 7,
+        "retained": 4,
+        "identifiers": [
+          {
+            "id": "7181a535...7208ad"
+          },
+          {
+            "id": "cfcee55f...fc8000"
+          },
+          {
+            "id": "c88b1d19...2ad63c"
+          },
+          {
+            "id": "d99e1840...7e1075"
+          }
+        ]
+      },
+      "SaleTip": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "ScheduleCalendar": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "ScheduleDateException": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "ScheduleEntry": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "ScheduleExceptionWindow": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "ScheduleWeeklyWindow": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "Service": {
+        "before": 1,
+        "after": 2,
+        "retained": 1,
+        "identifiers": [
+          {
+            "id": "9ed69d82...0165d2"
+          }
+        ]
+      },
+      "ServiceCategory": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "ServicePackage": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "ServicePackageItem": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "TvMedia": {
+        "before": 0,
+        "after": 0,
+        "retained": 0,
+        "identifiers": []
+      },
+      "User": {
+        "before": 1,
+        "after": 2,
+        "retained": 1,
+        "identifiers": [
+          {
+            "id": "CASHBACK...:owner"
+          }
+        ]
+      }
+    }
+  },
+  "totalScenarioFixtures": 145,
+  "unexpectedRecords": 0,
+  "financial": {
+    "Sale": [
+      {
+        "id": "8a8841c0...6bb55d",
+        "status": "PENDING",
+        "version": 0,
+        "totalCents": 10000
+      },
+      {
+        "id": "66b90f90...aac3dd",
+        "status": "PAID",
+        "version": 1,
+        "totalCents": 10000
+      },
+      {
+        "id": "c4d2123b...729249",
+        "status": "PAID",
+        "version": 1,
+        "totalCents": 10000
+      },
+      {
+        "id": "96741b7f...ddfdb0",
+        "status": "PAID",
+        "version": 1,
+        "totalCents": 10000
+      }
+    ],
+    "CashbackSale": [
+      {
+        "id": "36b222f3...c08f32",
+        "saleId": "66b90f90...aac3dd",
+        "usedCents": 10000,
+        "generatedCents": 0,
+        "grantedCents": 0,
+        "recoveredCents": 0
+      },
+      {
+        "id": "e7e635e8...28ecf6",
+        "saleId": "c4d2123b...729249",
+        "usedCents": 10000,
+        "generatedCents": 0,
+        "grantedCents": 0,
+        "recoveredCents": 0
+      },
+      {
+        "id": "6cdc2e3c...2e9863",
+        "saleId": "96741b7f...ddfdb0",
+        "usedCents": 10000,
+        "generatedCents": 0,
+        "grantedCents": 0,
+        "recoveredCents": 0
+      }
+    ],
+    "CashbackAccount": [
+      {
+        "id": "5d0195b2...7db5d0",
+        "postedBalanceCents": 0
+      }
+    ],
+    "CashbackLot": [
+      {
+        "id": "385d9dcc...220700",
+        "amountCents": 10000,
+        "sourceSaleId": null,
+        "createdAt": "2026-12-09T11:29:29.046Z",
+        "expiresAt": "2027-12-09T11:29:25.335Z"
+      },
+      {
+        "id": "5555fc4f...2c389b",
+        "amountCents": 10000,
+        "sourceSaleId": null,
+        "createdAt": "2026-12-09T11:29:55.440Z",
+        "expiresAt": "2027-12-09T11:29:18.038Z"
+      },
+      {
+        "id": "aca92e89...4fffb9",
+        "amountCents": 10000,
+        "sourceSaleId": null,
+        "createdAt": "2026-12-09T11:30:07.852Z",
+        "expiresAt": "2027-12-09T11:29:30.514Z"
+      }
+    ],
+    "CashbackEntry": [
+      {
+        "id": "25a93faf...5a8a51",
+        "lotId": "385d9dcc...220700",
+        "saleId": null,
+        "kind": "GRANT",
+        "amountCents": 10000
+      },
+      {
+        "id": "37d83004...bd926f",
+        "lotId": "385d9dcc...220700",
+        "saleId": "66b90f90...aac3dd",
+        "kind": "REDEMPTION",
+        "amountCents": 10000
+      },
+      {
+        "id": "ae66754b...89d391",
+        "lotId": "5555fc4f...2c389b",
+        "saleId": null,
+        "kind": "GRANT",
+        "amountCents": 10000
+      },
+      {
+        "id": "64a97f7c...a41f56",
+        "lotId": "5555fc4f...2c389b",
+        "saleId": "c4d2123b...729249",
+        "kind": "REDEMPTION",
+        "amountCents": 10000
+      },
+      {
+        "id": "9a3653ba...a94968",
+        "lotId": "aca92e89...4fffb9",
+        "saleId": null,
+        "kind": "GRANT",
+        "amountCents": 10000
+      },
+      {
+        "id": "48b086e4...3240fb",
+        "lotId": "aca92e89...4fffb9",
+        "saleId": "96741b7f...ddfdb0",
+        "kind": "REDEMPTION",
+        "amountCents": 10000
+      }
+    ],
+    "CommissionEntry": [
+      {
+        "id": "923da73c...4d1309",
+        "kind": "EARNED",
+        "baseCents": 10000,
+        "amountCents": 4000
+      },
+      {
+        "id": "31840af6...ddef39",
+        "kind": "EARNED",
+        "baseCents": 10000,
+        "amountCents": 4000
+      },
+      {
+        "id": "2e7f84c4...419168",
+        "kind": "EARNED",
+        "baseCents": 10000,
+        "amountCents": 4000
+      }
+    ],
+    "Payment": [],
+    "CashMovement": [
+      {
+        "id": "39e80c4d...9292c1",
+        "kind": "OPENING",
+        "amountCents": 0,
+        "saleId": null,
+        "paymentId": null,
+        "cashSessionId": "dedaf217...53e4b9"
+      }
+    ],
+    "CheckoutIdempotency": [
+      {
+        "id": "50e548cf...1be7d9",
+        "operation": "cashback.policy.create",
+        "key": ":draft",
+        "saleId": null,
+        "responseStatus": 201,
+        "requestHash": "6118817ea8793bf25cb6ae3f9e6bed6969436b2264da9e464ae6b15e19d3ba79",
+        "responseHash": "95d6de6316efdf27d7512f981f55f1de111adc139c4da7787a96437aeb5a2437"
+      },
+      {
+        "id": "4acd1673...f00e72",
+        "operation": "cashback.policy.publish",
+        "key": ":publish",
+        "saleId": null,
+        "responseStatus": 200,
+        "requestHash": "682d28653083ab835ed71f67dd7fd8afb12c013cd06a90d257489b20a16e7cd4",
+        "responseHash": "c7d8555eb65c190421a00f582d27c44803c40d8b8937c30f2e3c69e2637345c5"
+      },
+      {
+        "id": "c185abdb...7fb043",
+        "operation": "cashback.grant",
+        "key": ":grant",
+        "saleId": null,
+        "responseStatus": 201,
+        "requestHash": "3e1dad5fd5ef6b2300930fcba75d7bc20d532f346b51b0a0b690629c6526f417",
+        "responseHash": "3e2be7ff8173a6f6e439664c0183359586db96133caa1a704ee6b4d0f3454130"
+      },
+      {
+        "id": "215a802e...c74c95",
+        "operation": "cash_register.created",
+        "key": ":register",
+        "saleId": null,
+        "responseStatus": 201,
+        "requestHash": "6698dfb48f8ff577705bf85bc3012d6526b37c19e50e7947381acecf90251eca",
+        "responseHash": "403bb600373a739d7164dc6cec699b74d386546b90357a6afbce094aaeaba99a"
+      },
+      {
+        "id": "097b2052...fb3ff1",
+        "operation": "cash.open",
+        "key": ":open",
+        "saleId": null,
+        "responseStatus": 201,
+        "requestHash": "614d91c23ea45789e524071341d30648b9bc83e8c58cbef93131991f8249ad4d",
+        "responseHash": "2080702f36ce9741f7ef633391a934b1885e2479e53cd4001bc8febb3a735a71",
+        "responseSaleStatus": "OPEN"
+      },
+      {
+        "id": "60d96c77...2af100",
+        "operation": "sale.create",
+        "key": ":create:first",
+        "saleId": "66b90f90...aac3dd",
+        "responseStatus": 201,
+        "requestHash": "bbae5ac73b80d5980b21afb111d433258cbe0bf2b4dafd3d735e463ace3d23f2",
+        "responseHash": "2073c5609649786d99e3455ed583f4f29c625ceb4b67e6548d082bf0009d39af",
+        "responseSaleStatus": "PENDING"
+      },
+      {
+        "id": "9ed6cb39...5a2656",
+        "operation": "sale.create",
+        "key": ":create:second",
+        "saleId": "8a8841c0...6bb55d",
+        "responseStatus": 201,
+        "requestHash": "bbae5ac73b80d5980b21afb111d433258cbe0bf2b4dafd3d735e463ace3d23f2",
+        "responseHash": "49b251eab703bd6b7f4c2bacdce52676c00f13b2a09953ce788463e198abf4cc",
+        "responseSaleStatus": "PENDING"
+      },
+      {
+        "id": "0d608d44...9a544a",
+        "operation": "sale.finalize",
+        "key": ":pay:0",
+        "saleId": "66b90f90...aac3dd",
+        "responseStatus": 200,
+        "requestHash": "d035869c1ea4b889977a27c47361af3bfcfa92b63b951be4a5c6ae936e0f96ea",
+        "responseHash": "3b9e775c002818d78662e541e4e75c49405ec8a438abf2d10025ca149f158052",
+        "responseSaleStatus": "PAID"
+      },
+      {
+        "id": "88e93fab...9927ab",
+        "operation": "cashback.grant",
+        "key": ":grant:same",
+        "saleId": null,
+        "responseStatus": 201,
+        "requestHash": "3e1dad5fd5ef6b2300930fcba75d7bc20d532f346b51b0a0b690629c6526f417",
+        "responseHash": "24515963fc540bd96218ef9aeb935ee43073cb906439d7acedffedd89be9b3dc"
+      },
+      {
+        "id": "e5fd5809...587f63",
+        "operation": "sale.create",
+        "key": ":create:same",
+        "saleId": "c4d2123b...729249",
+        "responseStatus": 201,
+        "requestHash": "bbae5ac73b80d5980b21afb111d433258cbe0bf2b4dafd3d735e463ace3d23f2",
+        "responseHash": "40fd5dc3ba2ba46496ceb92d192675d64e20616bf3fe29c5b15988a565564197",
+        "responseSaleStatus": "PENDING"
+      },
+      {
+        "id": "de64d9e2...4d2ced",
+        "operation": "sale.finalize",
+        "key": ":pay:same",
+        "saleId": "c4d2123b...729249",
+        "responseStatus": 200,
+        "requestHash": "ca98176d89a8db18bec88cc18974ff800f1ce3171091711aee9374c8bba8171e",
+        "responseHash": "211accf713fcb75b23e3d9bc6fbe9afc8c9ede1f103a2f2249bd089cc1446d74",
+        "responseSaleStatus": "PAID"
+      },
+      {
+        "id": "0eb3c240...d8acc5",
+        "operation": "cashback.grant",
+        "key": ":grant:divergent",
+        "saleId": null,
+        "responseStatus": 201,
+        "requestHash": "3e1dad5fd5ef6b2300930fcba75d7bc20d532f346b51b0a0b690629c6526f417",
+        "responseHash": "a7dac298beef7fb005f098a5c5302e45c2b88e82b457660a23a82e9c882da0de"
+      },
+      {
+        "id": "29c9e8b0...1054fc",
+        "operation": "sale.create",
+        "key": ":create:divergent",
+        "saleId": "96741b7f...ddfdb0",
+        "responseStatus": 201,
+        "requestHash": "bbae5ac73b80d5980b21afb111d433258cbe0bf2b4dafd3d735e463ace3d23f2",
+        "responseHash": "176fcc91167045892d3037b5d4b62ec0b6b3c6a03d44718ab16823e81bd7a00a",
+        "responseSaleStatus": "PENDING"
+      },
+      {
+        "id": "cc49a4d8...0359e6",
+        "operation": "sale.finalize",
+        "key": ":pay:divergent",
+        "saleId": "96741b7f...ddfdb0",
+        "responseStatus": 200,
+        "requestHash": "01f064f3b5a364342acabdc257b92dfaa83584538a8f5b3c34a324311b812532",
+        "responseHash": "814f281eb675a329948f030e80fff9d47766c59ffb5b19a8021abcebce89a922",
+        "responseSaleStatus": "PAID"
+      }
+    ],
+    "CheckoutAuditEvent": [
+      {
+        "id": "f6cba02b...1db32a",
+        "action": "cashback.policy.create",
+        "entity": "CashbackPolicyRevision",
+        "entityId": "0a43e898...6eef68"
+      },
+      {
+        "id": "8706ef84...b41b9b",
+        "action": "cashback.policy.publish",
+        "entity": "CashbackPolicyRevision",
+        "entityId": "0a43e898...6eef68"
+      },
+      {
+        "id": "2adb73d7...43d064",
+        "action": "cashback.grant",
+        "entity": "CashbackLot",
+        "entityId": "385d9dcc...220700"
+      },
+      {
+        "id": "32dd2504...27b31f",
+        "action": "cash_register.created",
+        "entity": "CashRegister",
+        "entityId": "996b2fee...bdbad3"
+      },
+      {
+        "id": "831f2332...f70abf",
+        "action": "cash.open",
+        "entity": "CashSession",
+        "entityId": "dedaf217...53e4b9"
+      },
+      {
+        "id": "1d646918...3f6d60",
+        "action": "sale.create",
+        "entity": "Sale",
+        "entityId": "66b90f90...aac3dd"
+      },
+      {
+        "id": "0aba62aa...418acb",
+        "action": "sale.create",
+        "entity": "Sale",
+        "entityId": "8a8841c0...6bb55d"
+      },
+      {
+        "id": "0fce6508...035da9",
+        "action": "sale.finalize",
+        "entity": "Sale",
+        "entityId": "66b90f90...aac3dd"
+      },
+      {
+        "id": "df6d2bd0...3e10f5",
+        "action": "cashback.grant",
+        "entity": "CashbackLot",
+        "entityId": "5555fc4f...2c389b"
+      },
+      {
+        "id": "0faf8c07...a18e1d",
+        "action": "sale.create",
+        "entity": "Sale",
+        "entityId": "c4d2123b...729249"
+      },
+      {
+        "id": "7a3fa99f...cdc8fb",
+        "action": "sale.finalize",
+        "entity": "Sale",
+        "entityId": "c4d2123b...729249"
+      },
+      {
+        "id": "c0893ca8...e5a0bc",
+        "action": "cashback.grant",
+        "entity": "CashbackLot",
+        "entityId": "aca92e89...4fffb9"
+      },
+      {
+        "id": "be15fc38...e11f15",
+        "action": "sale.create",
+        "entity": "Sale",
+        "entityId": "96741b7f...ddfdb0"
+      },
+      {
+        "id": "2a6c692e...d565a4",
+        "action": "sale.finalize",
+        "entity": "Sale",
+        "entityId": "96741b7f...ddfdb0"
+      }
+    ],
+    "lotBalances": [
+      {
+        "id": "385d9dcc...220700",
+        "remainingCents": 0
+      },
+      {
+        "id": "5555fc4f...2c389b",
+        "remainingCents": 0
+      },
+      {
+        "id": "aca92e89...4fffb9",
+        "remainingCents": 0
+      }
+    ],
+    "aggregates": {
+      "grantedCents": 30000,
+      "redeemedCents": 30000,
+      "postedBalanceCents": 0,
+      "commissionBaseCents": 30000,
+      "commissionCents": 12000,
+      "paymentCents": 0
+    }
+  },
+  "flows": [
+    {
+      "tag": "cashback-checkout-race",
+      "prefix": "CASHBACK_CHECKOUT_RACE_9e310f8f-f4c8-42b1-b9f3-dad63176f619",
+      "stage": "distinct_keys",
+      "observedTransactions": 2,
+      "effectiveIsolations": [
+        "serializable",
+        "serializable"
+      ],
+      "outcomes": [
+        "fulfilled",
+        "rejected"
+      ],
+      "commits": [
+        {
+          "client": "a",
+          "transaction": 1,
+          "committed": true
+        },
+        {
+          "client": "b",
+          "transaction": 1,
+          "committed": false
+        },
+        {
+          "client": "b",
+          "transaction": 2,
+          "committed": true
+        },
+        {
+          "client": "b",
+          "transaction": 3,
+          "committed": true
+        },
+        {
+          "client": "b",
+          "transaction": 4,
+          "committed": true
+        },
+        {
+          "client": "b",
+          "transaction": 5,
+          "committed": false
+        }
+      ]
+    },
+    {
+      "tag": "cashback-checkout-race",
+      "prefix": "CASHBACK_CHECKOUT_RACE_9e310f8f-f4c8-42b1-b9f3-dad63176f619",
+      "stage": "same_key_same_intention",
+      "observedTransactions": 2,
+      "effectiveIsolations": [
+        "serializable",
+        "serializable"
+      ],
+      "outcomes": [
+        "fulfilled",
+        "fulfilled"
+      ],
+      "commits": [
+        {
+          "client": "a",
+          "transaction": 1,
+          "committed": true
+        },
+        {
+          "client": "b",
+          "transaction": 1,
+          "committed": false
+        },
+        {
+          "client": "b",
+          "transaction": 2,
+          "committed": true
+        }
+      ]
+    },
+    {
+      "tag": "cashback-checkout-race",
+      "prefix": "CASHBACK_CHECKOUT_RACE_9e310f8f-f4c8-42b1-b9f3-dad63176f619",
+      "stage": "same_key_divergent_intention",
+      "observedTransactions": 2,
+      "effectiveIsolations": [
+        "serializable",
+        "serializable"
+      ],
+      "outcomes": [
+        "fulfilled",
+        "rejected"
+      ],
+      "commits": [
+        {
+          "client": "a",
+          "transaction": 1,
+          "committed": true
+        },
+        {
+          "client": "b",
+          "transaction": 1,
+          "committed": false
+        },
+        {
+          "client": "b",
+          "transaction": 2,
+          "committed": false
+        }
+      ]
+    }
+  ],
+  "traceChecks": [
+    {
+      "transaction": "distinct_keys:a:1",
+      "xid": "496645",
+      "financial": true,
+      "acquired": [
+        "Barbershop",
+        "CashSession",
+        "Sale"
+      ],
+      "serializable": true,
+      "actorAfterTenant": true,
+      "lockOrder": true
+    },
+    {
+      "transaction": "distinct_keys:b:1",
+      "xid": "496646",
+      "financial": true,
+      "acquired": [
+        "Barbershop"
+      ],
+      "serializable": true,
+      "actorAfterTenant": true,
+      "lockOrder": true
+    },
+    {
+      "transaction": "distinct_keys:b:2",
+      "xid": "496647",
+      "financial": false,
+      "acquired": [],
+      "serializable": true,
+      "actorAfterTenant": true,
+      "lockOrder": true
+    },
+    {
+      "transaction": "distinct_keys:b:3",
+      "xid": "496648",
+      "financial": false,
+      "acquired": [],
+      "serializable": true,
+      "actorAfterTenant": true,
+      "lockOrder": true
+    },
+    {
+      "transaction": "distinct_keys:b:4",
+      "xid": "496649",
+      "financial": false,
+      "acquired": [],
+      "serializable": true,
+      "actorAfterTenant": true,
+      "lockOrder": true
+    },
+    {
+      "transaction": "distinct_keys:b:5",
+      "xid": "496650",
+      "financial": true,
+      "acquired": [
+        "Barbershop",
+        "CashSession",
+        "Sale"
+      ],
+      "serializable": true,
+      "actorAfterTenant": true,
+      "lockOrder": true
+    },
+    {
+      "transaction": "same_key_same_intention:a:1",
+      "xid": "496653",
+      "financial": true,
+      "acquired": [
+        "Barbershop",
+        "CashSession",
+        "Sale"
+      ],
+      "serializable": true,
+      "actorAfterTenant": true,
+      "lockOrder": true
+    },
+    {
+      "transaction": "same_key_same_intention:b:1",
+      "xid": "496654",
+      "financial": true,
+      "acquired": [
+        "Barbershop"
+      ],
+      "serializable": true,
+      "actorAfterTenant": true,
+      "lockOrder": true
+    },
+    {
+      "transaction": "same_key_same_intention:b:2",
+      "xid": "496655",
+      "financial": false,
+      "acquired": [],
+      "serializable": true,
+      "actorAfterTenant": true,
+      "lockOrder": true
+    },
+    {
+      "transaction": "same_key_divergent_intention:a:1",
+      "xid": "496659",
+      "financial": true,
+      "acquired": [
+        "Barbershop",
+        "CashSession",
+        "Sale"
+      ],
+      "serializable": true,
+      "actorAfterTenant": true,
+      "lockOrder": true
+    },
+    {
+      "transaction": "same_key_divergent_intention:b:1",
+      "xid": "496660",
+      "financial": true,
+      "acquired": [
+        "Barbershop"
+      ],
+      "serializable": true,
+      "actorAfterTenant": true,
+      "lockOrder": true
+    },
+    {
+      "transaction": "same_key_divergent_intention:b:2",
+      "xid": "496661",
+      "financial": false,
+      "acquired": [],
+      "serializable": true,
+      "actorAfterTenant": true,
+      "lockOrder": true
+    }
+  ],
+  "retryLimits": [
+    {
+      "contender": "distinct_keys:a",
+      "financialAttempts": 1,
+      "freshTransactions": true,
+      "barriers": 1
+    },
+    {
+      "contender": "distinct_keys:b",
+      "financialAttempts": 2,
+      "freshTransactions": true,
+      "barriers": 1
+    },
+    {
+      "contender": "same_key_same_intention:a",
+      "financialAttempts": 1,
+      "freshTransactions": true,
+      "barriers": 1
+    },
+    {
+      "contender": "same_key_same_intention:b",
+      "financialAttempts": 1,
+      "freshTransactions": true,
+      "barriers": 1
+    },
+    {
+      "contender": "same_key_divergent_intention:a",
+      "financialAttempts": 1,
+      "freshTransactions": true,
+      "barriers": 1
+    },
+    {
+      "contender": "same_key_divergent_intention:b",
+      "financialAttempts": 1,
+      "freshTransactions": true,
+      "barriers": 1
+    }
+  ],
+  "diagnostics": [
+    {
+      "tag": "cashback-concurrency-diagnostic",
+      "event": "original_operation_exception",
+      "stage": "distinct_keys",
+      "operation": "CheckoutActor.create",
+      "assertion": null,
+      "configuredIsolation": "Serializable",
+      "effectiveIsolation": "serializable",
+      "client": "b",
+      "kind": "PrismaClientKnownRequestError",
+      "message": "\nInvalid `prisma.checkoutActor.create()` invocation:\n\n\nTransaction failed due to a write conflict or a deadlock. Please retry your transaction",
+      "databaseMessage": null,
+      "prismaCode": "P2034",
+      "sqlstate": "40001",
+      "metaCode": null,
+      "constraint": null,
+      "responsibleObjects": [],
+      "expected": null,
+      "actual": null,
+      "operator": null
+    },
+    {
+      "tag": "cashback-concurrency-diagnostic",
+      "event": "transaction_callback_not_acknowledged",
+      "stage": "distinct_keys",
+      "operation": "CheckoutActor.create",
+      "assertion": null,
+      "configuredIsolation": "Serializable",
+      "effectiveIsolation": "serializable",
+      "client": "b",
+      "kind": "PrismaClientKnownRequestError",
+      "message": "\nInvalid `prisma.checkoutActor.create()` invocation:\n\n\nTransaction failed due to a write conflict or a deadlock. Please retry your transaction",
+      "databaseMessage": null,
+      "prismaCode": "P2034",
+      "sqlstate": "40001",
+      "metaCode": null,
+      "constraint": null,
+      "responsibleObjects": [],
+      "expected": null,
+      "actual": null,
+      "operator": null
+    },
+    {
+      "tag": "cashback-concurrency-diagnostic",
+      "event": "transaction_callback_not_acknowledged",
+      "stage": "distinct_keys",
+      "operation": "CashbackRecoveryEntry.findMany",
+      "assertion": null,
+      "configuredIsolation": "Serializable",
+      "effectiveIsolation": "serializable",
+      "client": "b",
+      "kind": "CheckoutError",
+      "message": "Cashback excede o saldo ou o limite permitido. Confira novamente.",
+      "databaseMessage": null,
+      "prismaCode": null,
+      "sqlstate": null,
+      "metaCode": null,
+      "constraint": null,
+      "responsibleObjects": [],
+      "expected": null,
+      "actual": null,
+      "operator": null
+    },
+    {
+      "tag": "cashback-concurrency-diagnostic",
+      "event": "original_operation_exception",
+      "stage": "same_key_same_intention",
+      "operation": "CheckoutActor.create",
+      "assertion": null,
+      "configuredIsolation": "Serializable",
+      "effectiveIsolation": "serializable",
+      "client": "b",
+      "kind": "PrismaClientKnownRequestError",
+      "message": "\nInvalid `prisma.checkoutActor.create()` invocation:\n\n\nTransaction failed due to a write conflict or a deadlock. Please retry your transaction",
+      "databaseMessage": null,
+      "prismaCode": "P2034",
+      "sqlstate": "40001",
+      "metaCode": null,
+      "constraint": null,
+      "responsibleObjects": [],
+      "expected": null,
+      "actual": null,
+      "operator": null
+    },
+    {
+      "tag": "cashback-concurrency-diagnostic",
+      "event": "transaction_callback_not_acknowledged",
+      "stage": "same_key_same_intention",
+      "operation": "CheckoutActor.create",
+      "assertion": null,
+      "configuredIsolation": "Serializable",
+      "effectiveIsolation": "serializable",
+      "client": "b",
+      "kind": "PrismaClientKnownRequestError",
+      "message": "\nInvalid `prisma.checkoutActor.create()` invocation:\n\n\nTransaction failed due to a write conflict or a deadlock. Please retry your transaction",
+      "databaseMessage": null,
+      "prismaCode": "P2034",
+      "sqlstate": "40001",
+      "metaCode": null,
+      "constraint": null,
+      "responsibleObjects": [],
+      "expected": null,
+      "actual": null,
+      "operator": null
+    },
+    {
+      "tag": "cashback-concurrency-diagnostic",
+      "event": "original_operation_exception",
+      "stage": "same_key_divergent_intention",
+      "operation": "CheckoutActor.create",
+      "assertion": null,
+      "configuredIsolation": "Serializable",
+      "effectiveIsolation": "serializable",
+      "client": "b",
+      "kind": "PrismaClientKnownRequestError",
+      "message": "\nInvalid `prisma.checkoutActor.create()` invocation:\n\n\nTransaction failed due to a write conflict or a deadlock. Please retry your transaction",
+      "databaseMessage": null,
+      "prismaCode": "P2034",
+      "sqlstate": "40001",
+      "metaCode": null,
+      "constraint": null,
+      "responsibleObjects": [],
+      "expected": null,
+      "actual": null,
+      "operator": null
+    },
+    {
+      "tag": "cashback-concurrency-diagnostic",
+      "event": "transaction_callback_not_acknowledged",
+      "stage": "same_key_divergent_intention",
+      "operation": "CheckoutActor.create",
+      "assertion": null,
+      "configuredIsolation": "Serializable",
+      "effectiveIsolation": "serializable",
+      "client": "b",
+      "kind": "PrismaClientKnownRequestError",
+      "message": "\nInvalid `prisma.checkoutActor.create()` invocation:\n\n\nTransaction failed due to a write conflict or a deadlock. Please retry your transaction",
+      "databaseMessage": null,
+      "prismaCode": "P2034",
+      "sqlstate": "40001",
+      "metaCode": null,
+      "constraint": null,
+      "responsibleObjects": [],
+      "expected": null,
+      "actual": null,
+      "operator": null
+    },
+    {
+      "tag": "cashback-concurrency-diagnostic",
+      "event": "transaction_callback_not_acknowledged",
+      "stage": "same_key_divergent_intention",
+      "operation": "CheckoutIdempotency.findUnique",
+      "assertion": null,
+      "configuredIsolation": "Serializable",
+      "effectiveIsolation": "serializable",
+      "client": "b",
+      "kind": "CheckoutError",
+      "message": "Chave de idempotência já utilizada com outro conteúdo ou operador.",
+      "databaseMessage": null,
+      "prismaCode": null,
+      "sqlstate": null,
+      "metaCode": null,
+      "constraint": null,
+      "responsibleObjects": [],
+      "expected": null,
+      "actual": null,
+      "operator": null
+    }
+  ],
+  "events": [
+    {
+      "tag": "cashback-checkout-retention-scope",
+      "prefix": "CASHBACK_CHECKOUT_RACE_9e310f8f-f4c8-42b1-b9f3-dad63176f619",
+      "tenant": "CASHBACK_CHECKOUT_RACE_9e310f8f-f4c8-42b1-b9f3-dad63176f619:tenant",
+      "firstWriteNotStarted": true,
+      "phases": [
+        "distinct_keys",
+        "same_key_same_intention",
+        "same_key_divergent_intention"
+      ]
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "a",
+      "transaction": 1,
+      "event": "transaction_started",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496645"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "a",
+      "transaction": 1,
+      "event": "initial_barrier",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496645"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "b",
+      "transaction": 1,
+      "event": "transaction_started",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496646"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "b",
+      "transaction": 1,
+      "event": "initial_barrier",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496646"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_requested",
+      "object": "Barbershop",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496645"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "b",
+      "transaction": 1,
+      "event": "lock_requested",
+      "object": "Barbershop",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496646"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_acquired",
+      "object": "Barbershop",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496645"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "a",
+      "transaction": 1,
+      "event": "actor_create",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496645"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_requested",
+      "object": "CashSession",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496645"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_acquired",
+      "object": "CashSession",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496645"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_requested",
+      "object": "Sale",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496645"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_acquired",
+      "object": "Sale",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496645"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "b",
+      "transaction": 1,
+      "event": "lock_acquired",
+      "object": "Barbershop",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496646"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "b",
+      "transaction": 1,
+      "event": "actor_create",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496646"
+    },
+    {
+      "tag": "cashback-concurrency-diagnostic",
+      "event": "original_operation_exception",
+      "stage": "distinct_keys",
+      "operation": "CheckoutActor.create",
+      "assertion": null,
+      "configuredIsolation": "Serializable",
+      "effectiveIsolation": "serializable",
+      "client": "b",
+      "kind": "PrismaClientKnownRequestError",
+      "message": "\nInvalid `prisma.checkoutActor.create()` invocation:\n\n\nTransaction failed due to a write conflict or a deadlock. Please retry your transaction",
+      "databaseMessage": null,
+      "prismaCode": "P2034",
+      "sqlstate": "40001",
+      "metaCode": null,
+      "constraint": null,
+      "responsibleObjects": [],
+      "expected": null,
+      "actual": null,
+      "operator": null
+    },
+    {
+      "tag": "cashback-concurrency-diagnostic",
+      "event": "transaction_callback_not_acknowledged",
+      "stage": "distinct_keys",
+      "operation": "CheckoutActor.create",
+      "assertion": null,
+      "configuredIsolation": "Serializable",
+      "effectiveIsolation": "serializable",
+      "client": "b",
+      "kind": "PrismaClientKnownRequestError",
+      "message": "\nInvalid `prisma.checkoutActor.create()` invocation:\n\n\nTransaction failed due to a write conflict or a deadlock. Please retry your transaction",
+      "databaseMessage": null,
+      "prismaCode": "P2034",
+      "sqlstate": "40001",
+      "metaCode": null,
+      "constraint": null,
+      "responsibleObjects": [],
+      "expected": null,
+      "actual": null,
+      "operator": null
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "b",
+      "transaction": 2,
+      "event": "transaction_started",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496647"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "b",
+      "transaction": 3,
+      "event": "transaction_started",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496648"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "b",
+      "transaction": 4,
+      "event": "transaction_started",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496649"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "b",
+      "transaction": 5,
+      "event": "transaction_started",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496650"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "b",
+      "transaction": 5,
+      "event": "lock_requested",
+      "object": "Barbershop",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496650"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "b",
+      "transaction": 5,
+      "event": "lock_acquired",
+      "object": "Barbershop",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496650"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "b",
+      "transaction": 5,
+      "event": "actor_create",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496650"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "b",
+      "transaction": 5,
+      "event": "lock_requested",
+      "object": "CashSession",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496650"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "b",
+      "transaction": 5,
+      "event": "lock_acquired",
+      "object": "CashSession",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496650"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "b",
+      "transaction": 5,
+      "event": "lock_requested",
+      "object": "Sale",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496650"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "distinct_keys",
+      "client": "b",
+      "transaction": 5,
+      "event": "lock_acquired",
+      "object": "Sale",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496650"
+    },
+    {
+      "tag": "cashback-concurrency-diagnostic",
+      "event": "transaction_callback_not_acknowledged",
+      "stage": "distinct_keys",
+      "operation": "CashbackRecoveryEntry.findMany",
+      "assertion": null,
+      "configuredIsolation": "Serializable",
+      "effectiveIsolation": "serializable",
+      "client": "b",
+      "kind": "CheckoutError",
+      "message": "Cashback excede o saldo ou o limite permitido. Confira novamente.",
+      "databaseMessage": null,
+      "prismaCode": null,
+      "sqlstate": null,
+      "metaCode": null,
+      "constraint": null,
+      "responsibleObjects": [],
+      "expected": null,
+      "actual": null,
+      "operator": null
+    },
+    {
+      "tag": "cashback-checkout-race",
+      "prefix": "CASHBACK_CHECKOUT_RACE_9e310f8f-f4c8-42b1-b9f3-dad63176f619",
+      "stage": "distinct_keys",
+      "observedTransactions": 2,
+      "effectiveIsolations": [
+        "serializable",
+        "serializable"
+      ],
+      "outcomes": [
+        "fulfilled",
+        "rejected"
+      ],
+      "commits": [
+        {
+          "client": "a",
+          "transaction": 1,
+          "committed": true
+        },
+        {
+          "client": "b",
+          "transaction": 1,
+          "committed": false
+        },
+        {
+          "client": "b",
+          "transaction": 2,
+          "committed": true
+        },
+        {
+          "client": "b",
+          "transaction": 3,
+          "committed": true
+        },
+        {
+          "client": "b",
+          "transaction": 4,
+          "committed": true
+        },
+        {
+          "client": "b",
+          "transaction": 5,
+          "committed": false
+        }
+      ]
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_same_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "transaction_started",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496653"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_same_intention",
+      "client": "b",
+      "transaction": 1,
+      "event": "transaction_started",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496654"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_same_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "initial_barrier",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496653"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_same_intention",
+      "client": "b",
+      "transaction": 1,
+      "event": "initial_barrier",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496654"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_same_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_requested",
+      "object": "Barbershop",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496653"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_same_intention",
+      "client": "b",
+      "transaction": 1,
+      "event": "lock_requested",
+      "object": "Barbershop",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496654"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_same_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_acquired",
+      "object": "Barbershop",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496653"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_same_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "actor_create",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496653"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_same_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_requested",
+      "object": "CashSession",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496653"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_same_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_acquired",
+      "object": "CashSession",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496653"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_same_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_requested",
+      "object": "Sale",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496653"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_same_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_acquired",
+      "object": "Sale",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496653"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_same_intention",
+      "client": "b",
+      "transaction": 1,
+      "event": "lock_acquired",
+      "object": "Barbershop",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496654"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_same_intention",
+      "client": "b",
+      "transaction": 1,
+      "event": "actor_create",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496654"
+    },
+    {
+      "tag": "cashback-concurrency-diagnostic",
+      "event": "original_operation_exception",
+      "stage": "same_key_same_intention",
+      "operation": "CheckoutActor.create",
+      "assertion": null,
+      "configuredIsolation": "Serializable",
+      "effectiveIsolation": "serializable",
+      "client": "b",
+      "kind": "PrismaClientKnownRequestError",
+      "message": "\nInvalid `prisma.checkoutActor.create()` invocation:\n\n\nTransaction failed due to a write conflict or a deadlock. Please retry your transaction",
+      "databaseMessage": null,
+      "prismaCode": "P2034",
+      "sqlstate": "40001",
+      "metaCode": null,
+      "constraint": null,
+      "responsibleObjects": [],
+      "expected": null,
+      "actual": null,
+      "operator": null
+    },
+    {
+      "tag": "cashback-concurrency-diagnostic",
+      "event": "transaction_callback_not_acknowledged",
+      "stage": "same_key_same_intention",
+      "operation": "CheckoutActor.create",
+      "assertion": null,
+      "configuredIsolation": "Serializable",
+      "effectiveIsolation": "serializable",
+      "client": "b",
+      "kind": "PrismaClientKnownRequestError",
+      "message": "\nInvalid `prisma.checkoutActor.create()` invocation:\n\n\nTransaction failed due to a write conflict or a deadlock. Please retry your transaction",
+      "databaseMessage": null,
+      "prismaCode": "P2034",
+      "sqlstate": "40001",
+      "metaCode": null,
+      "constraint": null,
+      "responsibleObjects": [],
+      "expected": null,
+      "actual": null,
+      "operator": null
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_same_intention",
+      "client": "b",
+      "transaction": 2,
+      "event": "transaction_started",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496655"
+    },
+    {
+      "tag": "cashback-checkout-race",
+      "prefix": "CASHBACK_CHECKOUT_RACE_9e310f8f-f4c8-42b1-b9f3-dad63176f619",
+      "stage": "same_key_same_intention",
+      "observedTransactions": 2,
+      "effectiveIsolations": [
+        "serializable",
+        "serializable"
+      ],
+      "outcomes": [
+        "fulfilled",
+        "fulfilled"
+      ],
+      "commits": [
+        {
+          "client": "a",
+          "transaction": 1,
+          "committed": true
+        },
+        {
+          "client": "b",
+          "transaction": 1,
+          "committed": false
+        },
+        {
+          "client": "b",
+          "transaction": 2,
+          "committed": true
+        }
+      ]
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_divergent_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "transaction_started",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496659"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_divergent_intention",
+      "client": "b",
+      "transaction": 1,
+      "event": "transaction_started",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496660"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_divergent_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "initial_barrier",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496659"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_divergent_intention",
+      "client": "b",
+      "transaction": 1,
+      "event": "initial_barrier",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496660"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_divergent_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_requested",
+      "object": "Barbershop",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496659"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_divergent_intention",
+      "client": "b",
+      "transaction": 1,
+      "event": "lock_requested",
+      "object": "Barbershop",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496660"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_divergent_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_acquired",
+      "object": "Barbershop",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496659"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_divergent_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "actor_create",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496659"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_divergent_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_requested",
+      "object": "CashSession",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496659"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_divergent_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_acquired",
+      "object": "CashSession",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496659"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_divergent_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_requested",
+      "object": "Sale",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496659"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_divergent_intention",
+      "client": "a",
+      "transaction": 1,
+      "event": "lock_acquired",
+      "object": "Sale",
+      "isolation": "serializable",
+      "pid": 1095,
+      "xid": "496659"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_divergent_intention",
+      "client": "b",
+      "transaction": 1,
+      "event": "lock_acquired",
+      "object": "Barbershop",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496660"
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_divergent_intention",
+      "client": "b",
+      "transaction": 1,
+      "event": "actor_create",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496660"
+    },
+    {
+      "tag": "cashback-concurrency-diagnostic",
+      "event": "original_operation_exception",
+      "stage": "same_key_divergent_intention",
+      "operation": "CheckoutActor.create",
+      "assertion": null,
+      "configuredIsolation": "Serializable",
+      "effectiveIsolation": "serializable",
+      "client": "b",
+      "kind": "PrismaClientKnownRequestError",
+      "message": "\nInvalid `prisma.checkoutActor.create()` invocation:\n\n\nTransaction failed due to a write conflict or a deadlock. Please retry your transaction",
+      "databaseMessage": null,
+      "prismaCode": "P2034",
+      "sqlstate": "40001",
+      "metaCode": null,
+      "constraint": null,
+      "responsibleObjects": [],
+      "expected": null,
+      "actual": null,
+      "operator": null
+    },
+    {
+      "tag": "cashback-concurrency-diagnostic",
+      "event": "transaction_callback_not_acknowledged",
+      "stage": "same_key_divergent_intention",
+      "operation": "CheckoutActor.create",
+      "assertion": null,
+      "configuredIsolation": "Serializable",
+      "effectiveIsolation": "serializable",
+      "client": "b",
+      "kind": "PrismaClientKnownRequestError",
+      "message": "\nInvalid `prisma.checkoutActor.create()` invocation:\n\n\nTransaction failed due to a write conflict or a deadlock. Please retry your transaction",
+      "databaseMessage": null,
+      "prismaCode": "P2034",
+      "sqlstate": "40001",
+      "metaCode": null,
+      "constraint": null,
+      "responsibleObjects": [],
+      "expected": null,
+      "actual": null,
+      "operator": null
+    },
+    {
+      "tag": "cashback-concurrency-trace",
+      "stage": "same_key_divergent_intention",
+      "client": "b",
+      "transaction": 2,
+      "event": "transaction_started",
+      "isolation": "serializable",
+      "pid": 1108,
+      "xid": "496661"
+    },
+    {
+      "tag": "cashback-concurrency-diagnostic",
+      "event": "transaction_callback_not_acknowledged",
+      "stage": "same_key_divergent_intention",
+      "operation": "CheckoutIdempotency.findUnique",
+      "assertion": null,
+      "configuredIsolation": "Serializable",
+      "effectiveIsolation": "serializable",
+      "client": "b",
+      "kind": "CheckoutError",
+      "message": "Chave de idempotência já utilizada com outro conteúdo ou operador.",
+      "databaseMessage": null,
+      "prismaCode": null,
+      "sqlstate": null,
+      "metaCode": null,
+      "constraint": null,
+      "responsibleObjects": [],
+      "expected": null,
+      "actual": null,
+      "operator": null
+    },
+    {
+      "tag": "cashback-checkout-race",
+      "prefix": "CASHBACK_CHECKOUT_RACE_9e310f8f-f4c8-42b1-b9f3-dad63176f619",
+      "stage": "same_key_divergent_intention",
+      "observedTransactions": 2,
+      "effectiveIsolations": [
+        "serializable",
+        "serializable"
+      ],
+      "outcomes": [
+        "fulfilled",
+        "rejected"
+      ],
+      "commits": [
+        {
+          "client": "a",
+          "transaction": 1,
+          "committed": true
+        },
+        {
+          "client": "b",
+          "transaction": 1,
+          "committed": false
+        },
+        {
+          "client": "b",
+          "transaction": 2,
+          "committed": false
+        }
+      ]
+    },
+    {
+      "tag": "cashback-checkout-retained",
+      "prefix": "CASHBACK_CHECKOUT_RACE_9e310f8f-f4c8-42b1-b9f3-dad63176f619",
+      "tenant": "CASHBACK_CHECKOUT_RACE_9e310f8f-f4c8-42b1-b9f3-dad63176f619:tenant",
+      "totalRecords": 81,
+      "tables": {
+        "Professional": {
+          "count": 1,
+          "ids": [
+            "1e221d50…cd7071"
+          ]
+        },
+        "Service": {
+          "count": 1,
+          "ids": [
+            "9ed69d82…0165d2"
+          ]
+        },
+        "Product": {
+          "count": 0,
+          "ids": []
+        },
+        "ProductCategory": {
+          "count": 0,
+          "ids": []
+        },
+        "InventoryBalance": {
+          "count": 0,
+          "ids": []
+        },
+        "InventoryMovement": {
+          "count": 0,
+          "ids": []
+        },
+        "BarbershopCustomer": {
+          "count": 1,
+          "ids": [
+            "b913994a…79982d"
+          ]
+        },
+        "CashRegister": {
+          "count": 1,
+          "ids": [
+            "996b2fee…bdbad3"
+          ]
+        },
+        "CashSession": {
+          "count": 1,
+          "ids": [
+            "dedaf217…53e4b9"
+          ]
+        },
+        "CashMovement": {
+          "count": 1,
+          "ids": [
+            "39e80c4d…9292c1"
+          ]
+        },
+        "Sale": {
+          "count": 4,
+          "ids": [
+            "66b90f90…aac3dd",
+            "8a8841c0…6bb55d",
+            "96741b7f…ddfdb0",
+            "c4d2123b…729249"
+          ]
+        },
+        "SaleItem": {
+          "count": 4,
+          "ids": [
+            "085bc88d…f4f3f1",
+            "51e18cd0…7c1c38",
+            "d443fdda…620fac",
+            "d674b98d…85d4bd"
+          ]
+        },
+        "SaleServiceComponent": {
+          "count": 4,
+          "ids": [
+            "7181a535…7208ad",
+            "c88b1d19…2ad63c",
+            "cfcee55f…fc8000",
+            "d99e1840…7e1075"
+          ]
+        },
+        "SaleTip": {
+          "count": 0,
+          "ids": []
+        },
+        "Payment": {
+          "count": 0,
+          "ids": []
+        },
+        "CommissionEntry": {
+          "count": 3,
+          "ids": [
+            "2e7f84c4…419168",
+            "31840af6…ddef39",
+            "923da73c…4d1309"
+          ]
+        },
+        "CheckoutActor": {
+          "count": 14,
+          "ids": [
+            "1c350855…ac364c",
+            "2505bece…1a30da",
+            "3b435f28…8f1ae3",
+            "5e752831…1e6bdb",
+            "6409bd4d…9e054d",
+            "6dbeeb77…a3f166",
+            "723f00b9…8626b6",
+            "89bca654…673f5f",
+            "9b2fc606…59e55e",
+            "a5ab4821…a5b7ab",
+            "bf2c18e7…987978",
+            "e0e7bcec…228b3d",
+            "e85cd01b…db0793",
+            "fe6258c7…3f9a25"
+          ]
+        },
+        "CheckoutAuditEvent": {
+          "count": 14,
+          "ids": [
+            "0aba62aa…418acb",
+            "0faf8c07…a18e1d",
+            "0fce6508…035da9",
+            "1d646918…3f6d60",
+            "2a6c692e…d565a4",
+            "2adb73d7…43d064",
+            "32dd2504…27b31f",
+            "7a3fa99f…cdc8fb",
+            "831f2332…f70abf",
+            "8706ef84…b41b9b",
+            "be15fc38…e11f15",
+            "c0893ca8…e5a0bc",
+            "df6d2bd0…3e10f5",
+            "f6cba02b…1db32a"
+          ]
+        },
+        "CheckoutIdempotency": {
+          "count": 14,
+          "ids": [
+            "097b2052…fb3ff1",
+            "0d608d44…9a544a",
+            "0eb3c240…d8acc5",
+            "215a802e…c74c95",
+            "29c9e8b0…1054fc",
+            "4acd1673…f00e72",
+            "50e548cf…1be7d9",
+            "60d96c77…2af100",
+            "88e93fab…9927ab",
+            "9ed6cb39…5a2656",
+            "c185abdb…7fb043",
+            "cc49a4d8…0359e6",
+            "de64d9e2…4d2ced",
+            "e5fd5809…587f63"
+          ]
+        },
+        "CashbackPolicyRevision": {
+          "count": 1,
+          "ids": [
+            "0a43e898…6eef68"
+          ]
+        },
+        "CashbackPolicyTarget": {
+          "count": 0,
+          "ids": []
+        },
+        "CashbackUsageTarget": {
+          "count": 0,
+          "ids": []
+        },
+        "CashbackAccount": {
+          "count": 1,
+          "ids": [
+            "5d0195b2…7db5d0"
+          ]
+        },
+        "CashbackLot": {
+          "count": 3,
+          "ids": [
+            "385d9dcc…220700",
+            "5555fc4f…2c389b",
+            "aca92e89…4fffb9"
+          ]
+        },
+        "CashbackEntry": {
+          "count": 6,
+          "ids": [
+            "25a93faf…5a8a51",
+            "37d83004…bd926f",
+            "48b086e4…3240fb",
+            "64a97f7c…a41f56",
+            "9a3653ba…a94968",
+            "ae66754b…89d391"
+          ]
+        },
+        "CashbackSale": {
+          "count": 3,
+          "ids": [
+            "36b222f3…c08f32",
+            "6cdc2e3c…2e9863",
+            "e7e635e8…28ecf6"
+          ]
+        },
+        "CashbackRecoveryEntry": {
+          "count": 0,
+          "ids": []
+        },
+        "Barbershop": {
+          "count": 1,
+          "ids": [
+            "CASHBACK…tenant"
+          ]
+        },
+        "User": {
+          "count": 1,
+          "ids": [
+            "CASHBACK…:owner"
+          ]
+        },
+        "CustomerAccount": {
+          "count": 0,
+          "ids": []
+        },
+        "BarbershopUser": {
+          "count": 1,
+          "keys": [
+            {
+              "barbershopId": "CASHBACK…tenant",
+              "userId": "CASHBACK…:owner"
+            }
+          ]
+        },
+        "ProfessionalService": {
+          "count": 1,
+          "keys": [
+            {
+              "barbershopId": "CASHBACK…tenant",
+              "professionalId": "1e221d50…cd7071",
+              "serviceId": "9ed69d82…0165d2"
+            }
+          ]
+        }
+      },
+      "expectedCounts": {
+        "Barbershop": 1,
+        "User": 1,
+        "BarbershopUser": 1,
+        "BarbershopCustomer": 1,
+        "Professional": 1,
+        "Service": 1,
+        "ProfessionalService": 1,
+        "CashRegister": 1,
+        "CashSession": 1,
+        "CashMovement": 1,
+        "CashbackPolicyRevision": 1,
+        "CashbackAccount": 1,
+        "CashbackLot": 3,
+        "CashbackEntry": 6,
+        "CashbackSale": 3,
+        "Sale": 4,
+        "SaleItem": 4,
+        "SaleServiceComponent": 4,
+        "CommissionEntry": 3,
+        "Payment": 0,
+        "CheckoutActor": 14,
+        "CheckoutAuditEvent": 14,
+        "CheckoutIdempotency": 14
+      },
+      "completeExecution": true
+    },
+    {
+      "tag": "cashback-checkout-integrity",
+      "tenant": "CASHBACK_CHECKOUT_RACE_9e310f8f-f4c8-42b1-b9f3-dad63176f619:tenant",
+      "preexistingUnchanged": true,
+      "activeChecksums": "27/27",
+      "counts": {
+        "Appointment": 0,
+        "AppointmentItem": 0,
+        "AppointmentServiceComponent": 0,
+        "Barbershop": 3,
+        "BarbershopCustomer": 2,
+        "BarbershopUser": 2,
+        "CashMovement": 2,
+        "CashRegister": 2,
+        "CashSession": 2,
+        "CashbackAccount": 2,
+        "CashbackEntry": 10,
+        "CashbackLot": 5,
+        "CashbackPolicyRevision": 2,
+        "CashbackPolicyTarget": 0,
+        "CashbackRecoveryEntry": 0,
+        "CashbackSale": 5,
+        "CashbackUsageTarget": 0,
+        "CheckoutActor": 25,
+        "CheckoutAuditEvent": 25,
+        "CheckoutIdempotency": 25,
+        "CommissionEntry": 5,
+        "CustomerAccount": 0,
+        "InventoryBalance": 0,
+        "InventoryMovement": 0,
+        "Payment": 0,
+        "Product": 0,
+        "ProductCategory": 0,
+        "Professional": 2,
+        "ProfessionalService": 2,
+        "Sale": 7,
+        "SaleItem": 7,
+        "SaleServiceComponent": 7,
+        "SaleTip": 0,
+        "ScheduleCalendar": 0,
+        "ScheduleDateException": 0,
+        "ScheduleEntry": 0,
+        "ScheduleExceptionWindow": 0,
+        "ScheduleWeeklyWindow": 0,
+        "Service": 2,
+        "ServiceCategory": 0,
+        "ServicePackage": 0,
+        "ServicePackageItem": 0,
+        "TvMedia": 0,
+        "User": 2
+      }
+    }
+  ],
+  "localFilesUnchanged": true,
+  "processesAfter": {
+    "testOrRuntime": 0,
+    "confirmedByLocalProcessInspection": true
+  },
+  "acceptedProspectiveBaseline": {
+    "source": "cashback-fase2-fingerprint-auditoria.json",
+    "sha256": "b14853a288f079bbe8ae5e37f3f72c6f03269d8475160c36e4db316a976cc41f",
+    "matchedBeforeExecution": true,
+    "retroactiveFullHistoricalCertification": false
+  },
+  "classification": {
+    "bootstrap": 1,
+    "historicalFixtures": 64,
+    "newFixtures": 81,
+    "unexpectedRecords": 0,
+    "totalScenarioFixtures": 145,
+    "totalApplicationRecords": 146
+  },
+  "authorizedExecutionCount": 1,
+  "scenarios1To7Executed": false,
+  "retentionCleanupExecuted": false
+}

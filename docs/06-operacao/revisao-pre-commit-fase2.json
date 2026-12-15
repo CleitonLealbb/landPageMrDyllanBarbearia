@@ -1,0 +1,3518 @@
+{
+  "date": "2026-12-10",
+  "branch": "feat/agenda-operacional",
+  "head": "f7e3fb9b86345de46a360317b87004b69ddd98cc",
+  "databaseAccessed": false,
+  "codeChanged": false,
+  "schemaOrMigrationsChanged": false,
+  "environmentFileContentsOpened": false,
+  "originalCount": 326,
+  "originalStatusCounts": {
+    " M": 72,
+    "??": 254
+  },
+  "finalCount": 329,
+  "finalStatusCounts": {
+    " M": 72,
+    "??": 256
+  },
+  "staged": [],
+  "temporaries": {
+    "targets": [
+      {
+        "path": ".tmp-cashback-final-local-validation.mjs",
+        "exists": false,
+        "tracked": false,
+        "ignored": false,
+        "inGitStatus": false
+      },
+      {
+        "path": ".tmp-cashback-final-preservation.json",
+        "exists": false,
+        "tracked": false,
+        "ignored": false,
+        "inGitStatus": false
+      }
+    ],
+    "relatedRemaining": [],
+    "removedThisReview": [],
+    "previouslyRemoved": 14,
+    "uiInterpretation": "Any remaining UI entry does not correspond to the current filesystem or Git status; UI itself was not operated."
+  },
+  "security": {
+    "candidateFilesScanned": 326,
+    "highConfidenceOperationalSecrets": 0,
+    "unresolvedFindings": [],
+    "binaryCandidates": [],
+    "sensitiveCandidatePaths": [],
+    "reviewedSyntheticFindings": [
+      {
+        "path": "tests/integration/agenda-calendars-postgres.test.ts",
+        "line": 42,
+        "kind": "literal_secret_assignment",
+        "classification": "reviewed_synthetic_test_fixture_or_redaction_marker",
+        "valuePrinted": false
+      },
+      {
+        "path": "tests/integration/agenda-inheritance-postgres.test.ts",
+        "line": 39,
+        "kind": "literal_secret_assignment",
+        "classification": "reviewed_synthetic_test_fixture_or_redaction_marker",
+        "valuePrinted": false
+      },
+      {
+        "path": "tests/integration/agenda-overlap-postgres.test.ts",
+        "line": 107,
+        "kind": "literal_secret_assignment",
+        "classification": "reviewed_synthetic_test_fixture_or_redaction_marker",
+        "valuePrinted": false
+      },
+      {
+        "path": "tests/integration/benefits-postgres.test.ts",
+        "line": 42,
+        "kind": "literal_secret_assignment",
+        "classification": "reviewed_synthetic_test_fixture_or_redaction_marker",
+        "valuePrinted": false
+      },
+      {
+        "path": "tests/integration/cashback-checkout-runtime.ts",
+        "line": 84,
+        "kind": "literal_secret_assignment",
+        "classification": "reviewed_synthetic_test_fixture_or_redaction_marker",
+        "valuePrinted": false
+      },
+      {
+        "path": "tests/routes/checkout-history.test.ts",
+        "line": 97,
+        "kind": "literal_secret_assignment",
+        "classification": "reviewed_synthetic_test_fixture_or_redaction_marker",
+        "valuePrinted": false
+      },
+      {
+        "path": "tests/unit/cashback-concurrency-runtime.test.ts",
+        "line": 23,
+        "kind": "embedded_connection_credential",
+        "classification": "reviewed_synthetic_test_fixture_or_redaction_marker",
+        "valuePrinted": false
+      },
+      {
+        "path": "tests/unit/cashback-fresh-neon.test.ts",
+        "line": 5,
+        "kind": "embedded_connection_credential",
+        "classification": "reviewed_synthetic_test_fixture_or_redaction_marker",
+        "valuePrinted": false
+      },
+      {
+        "path": "tests/unit/checkout-injection.test.ts",
+        "line": 22,
+        "kind": "embedded_connection_credential",
+        "classification": "reviewed_synthetic_test_fixture_or_redaction_marker",
+        "valuePrinted": false
+      }
+    ],
+    "valuesPrinted": false,
+    "scope": "Pattern scan of candidate text files with redacted output; no environment credential values opened; this is not an absolute certification against all possible secret formats.",
+    "excludedOutsidePlan": [
+      ".env*",
+      "node_modules/",
+      ".next/",
+      "coverage/",
+      ".vercel/",
+      "next-env.d.ts",
+      "*.tsbuildinfo",
+      "*.pem",
+      "private keys",
+      "temporary scripts/configs/locks/journals",
+      "logs and database dumps"
+    ],
+    "excludedOriginalFiles": [],
+    "definitiveReportsPreserved": true
+  },
+  "logicalGroups": {
+    "agenda_checkout_shared": {
+      "label": "Agenda operacional, Checkout e componentes compartilhados",
+      "objective": "Agenda, calendários, fuso operacional, preview, encaixe, atualização localizada, navegação, Checkout e integração compartilhada.",
+      "files": [
+        "src/app/api/agenda/appointments/preview/route.ts",
+        "src/app/api/agenda/calendars/[id]/publish/route.ts",
+        "src/app/api/agenda/calendars/[id]/route.ts",
+        "src/app/api/agenda/calendars/professionals/[id]/inherit/route.ts",
+        "src/app/api/agenda/calendars/route.ts",
+        "src/app/api/agenda/local-time/route.ts",
+        "src/app/api/company/location/preview/route.ts",
+        "src/app/api/company/location/route.ts",
+        "src/app/dashboard/configuracoes/horarios-agenda/page.tsx",
+        "src/app/dashboard/page.tsx",
+        "src/components/layout/nav-main.tsx",
+        "src/components/layout/nav-secondary.tsx",
+        "src/components/ui/card.tsx",
+        "src/components/ui/dialog.tsx",
+        "src/components/views/agenda-views.tsx",
+        "src/components/views/perfil-empresa-views.tsx",
+        "src/features/agenda/appointment-appearance.ts",
+        "src/features/agenda/appointment-checkout.ts",
+        "src/features/agenda/appointment-lanes.ts",
+        "src/features/agenda/calendars/calendar-manager.tsx",
+        "src/features/agenda/calendars/compact-week.tsx",
+        "src/features/agenda/calendars/draft-session.ts",
+        "src/features/agenda/calendars/exceptions-editor.tsx",
+        "src/features/agenda/calendars/inheritance-dialog.tsx",
+        "src/features/agenda/calendars/operating-controller.ts",
+        "src/features/agenda/calendars/operating-dialogs.tsx",
+        "src/features/agenda/calendars/operating-helpers.ts",
+        "src/features/agenda/calendars/operating-history.tsx",
+        "src/features/agenda/calendars/operating-hours-screen.tsx",
+        "src/features/agenda/calendars/operating-summary.tsx",
+        "src/features/agenda/calendars/operating-types.ts",
+        "src/features/agenda/calendars/professional-hours.tsx",
+        "src/features/agenda/calendars/types.ts",
+        "src/features/agenda/calendars/week-editor.tsx",
+        "src/features/agenda/components/agenda-grid.tsx",
+        "src/features/agenda/components/agenda-list.tsx",
+        "src/features/agenda/components/agenda-screen.tsx",
+        "src/features/agenda/components/agenda.module.css",
+        "src/features/agenda/components/appointment-card.tsx",
+        "src/features/agenda/components/appointment-catalog.tsx",
+        "src/features/agenda/components/appointment-customer.tsx",
+        "src/features/agenda/components/appointment-form.tsx",
+        "src/features/agenda/components/appointment-status.module.css",
+        "src/features/agenda/components/block-form.tsx",
+        "src/features/agenda/components/civil-time-choice.tsx",
+        "src/features/agenda/components/details.tsx",
+        "src/features/agenda/components/feedback.tsx",
+        "src/features/agenda/components/overlap-confirmation.tsx",
+        "src/features/agenda/components/pending-appointment.tsx",
+        "src/features/agenda/components/register-customer.tsx",
+        "src/features/agenda/components/toolbar.tsx",
+        "src/features/agenda/controller.ts",
+        "src/features/agenda/current-time.ts",
+        "src/features/agenda/grid-geometry.ts",
+        "src/features/agenda/helpers.ts",
+        "src/features/agenda/http.ts",
+        "src/features/agenda/overlap-contract.ts",
+        "src/features/agenda/pending-presentation.ts",
+        "src/features/agenda/reconciliation.ts",
+        "src/features/agenda/types.ts",
+        "src/features/agenda/use-cancellation-close.ts",
+        "src/features/checkout/components/cash-panel.tsx",
+        "src/features/checkout/components/checkout-screen.tsx",
+        "src/features/checkout/components/payments.tsx",
+        "src/features/checkout/components/receipt.tsx",
+        "src/features/checkout/controller.ts",
+        "src/features/checkout/types.ts",
+        "src/features/company/company-profile.tsx",
+        "src/features/company/location-fields.tsx",
+        "src/features/company/location-selection.ts",
+        "src/features/settings/components/settings-view.tsx",
+        "src/features/settings/settings-cards.ts",
+        "src/lib/agenda/appointments.ts",
+        "src/lib/agenda/authorization.ts",
+        "src/lib/agenda/availability.ts",
+        "src/lib/agenda/bootstrap-diagnostic.ts",
+        "src/lib/agenda/calendar-draft-metadata.ts",
+        "src/lib/agenda/calendar-validation.ts",
+        "src/lib/agenda/calendars.ts",
+        "src/lib/agenda/checkout.ts",
+        "src/lib/agenda/client.ts",
+        "src/lib/agenda/company-location.ts",
+        "src/lib/agenda/dates.ts",
+        "src/lib/agenda/errors.ts",
+        "src/lib/agenda/factory.ts",
+        "src/lib/agenda/foundation.ts",
+        "src/lib/agenda/http.ts",
+        "src/lib/agenda/local-time.ts",
+        "src/lib/agenda/overlap-availability.ts",
+        "src/lib/agenda/overlap.ts",
+        "src/lib/agenda/presentation.ts",
+        "src/lib/agenda/preview.ts",
+        "src/lib/agenda/production.ts",
+        "src/lib/agenda/queries.ts",
+        "src/lib/agenda/snapshots.ts",
+        "src/lib/agenda/transaction.ts",
+        "src/lib/agenda/validation.ts",
+        "src/lib/brazil-states.ts",
+        "src/lib/checkout/bootstrap.ts",
+        "src/lib/checkout/cancellation.ts",
+        "src/lib/checkout/client.ts",
+        "src/lib/checkout/factory.ts",
+        "src/lib/checkout/finalization.ts",
+        "src/lib/checkout/history.ts",
+        "src/lib/checkout/presentation.ts",
+        "src/lib/checkout/production.ts",
+        "src/lib/checkout/sales.ts",
+        "src/lib/checkout/transaction.ts",
+        "src/lib/checkout/validation.ts",
+        "src/lib/operational-timezones.ts",
+        "src/lib/permissions.ts",
+        "src/lib/tenant-location.ts"
+      ],
+      "dependencies": [
+        "schema_shared",
+        "migrations",
+        "customers",
+        "cashback_phase1",
+        "cashback_phase2",
+        "tests"
+      ],
+      "suggestedMessageIfFutureExtraction": "feat(agenda): conclui agenda operacional e integração com checkout",
+      "safeStandaloneCommit": false,
+      "approvedValidation": "Full local suite 2525 (Agenda/Checkout), TypeScript and official build; reviewed lock/retry contracts.",
+      "recommendedOrder": "Commit 1 (atomic functional snapshot)"
+    },
+    "customers": {
+      "label": "Clientes administrativos",
+      "objective": "Cadastro administrativo sem conta automática; telefone, CPF, código CLI, datas e preferências tenant-safe.",
+      "files": [
+        "src/app/api/customers/[id]/route.ts",
+        "src/app/api/customers/route.ts",
+        "src/app/api/customers/search/route.ts",
+        "src/features/customers/api.ts",
+        "src/features/customers/components/customer-additional-fields.tsx",
+        "src/features/customers/components/customer-cpf-field.tsx",
+        "src/features/customers/components/customer-form-dialog.tsx",
+        "src/features/customers/components/customer-form.module.css",
+        "src/features/customers/components/customer-relationship.tsx",
+        "src/features/customers/components/customer-view.tsx",
+        "src/features/customers/cpf.ts",
+        "src/features/customers/form.ts",
+        "src/features/customers/relationship.ts",
+        "src/features/customers/types.ts",
+        "src/features/customers/use-dialog-viewport.ts",
+        "src/lib/customers/details.ts",
+        "src/lib/customers/http.ts",
+        "src/lib/customers/profile.ts",
+        "src/lib/customers/retry.ts",
+        "src/lib/customers/search.ts",
+        "src/lib/customers/services.ts",
+        "src/lib/customers/validation.ts"
+      ],
+      "dependencies": [
+        "schema_shared",
+        "migrations",
+        "cashback_phase1",
+        "tests"
+      ],
+      "suggestedMessageIfFutureExtraction": "feat(clientes): implementa cadastro administrativo tenant-safe",
+      "safeStandaloneCommit": false,
+      "approvedValidation": "Customer route/unit regressions in full suite 2525; Prisma validate/generate, TypeScript and build.",
+      "recommendedOrder": "Commit 1 (atomic functional snapshot)"
+    },
+    "cashback_phase1": {
+      "label": "Cashback Fase 1 e abrangência",
+      "objective": "Políticas versionadas, concessão interna, saldo, ledger, escopos, configuração e ficha do cliente.",
+      "files": [
+        "src/app/api/benefits/cashback/policies/[id]/publish/route.ts",
+        "src/app/api/benefits/cashback/policies/route.ts",
+        "src/app/api/benefits/cashback/preview/route.ts",
+        "src/app/api/customers/[id]/benefits/grants/route.ts",
+        "src/app/api/customers/[id]/benefits/lots/[lotId]/expire/route.ts",
+        "src/app/api/customers/[id]/benefits/route.ts",
+        "src/app/dashboard/configuracoes/beneficios/page.tsx",
+        "src/features/benefits/api.ts",
+        "src/features/benefits/components/customer-benefits.tsx",
+        "src/features/benefits/components/policy-fields.tsx",
+        "src/features/benefits/components/policy-settings.tsx",
+        "src/features/benefits/components/policy-simulation.tsx",
+        "src/features/benefits/components/policy-usage.tsx",
+        "src/features/benefits/policy-form.ts",
+        "src/lib/benefits/calculations.ts",
+        "src/lib/benefits/client.ts",
+        "src/lib/benefits/http.ts",
+        "src/lib/benefits/services.ts",
+        "src/lib/benefits/transaction.ts",
+        "src/lib/benefits/validation.ts"
+      ],
+      "dependencies": [
+        "customers",
+        "schema_shared",
+        "migrations",
+        "agenda_checkout_shared",
+        "cashback_phase2",
+        "tests"
+      ],
+      "suggestedMessageIfFutureExtraction": "feat(beneficios): adiciona cashback promocional versionado",
+      "safeStandaloneCommit": false,
+      "approvedValidation": "Benefits policy, ledger, snapshots and permission regressions in focused 1160 and full 2525; scoped lint.",
+      "recommendedOrder": "Commit 1 (atomic functional snapshot)"
+    },
+    "cashback_phase2": {
+      "label": "Cashback Fase 2 — arquivos exclusivos",
+      "objective": "Uso financeiro, geração proporcional, estorno/recuperação e integração visual com Checkout; retry/replay também modificam arquivos compartilhados.",
+      "files": [
+        "src/app/api/checkout/sales/[id]/cashback/route.ts",
+        "src/features/checkout/cashback.ts",
+        "src/features/checkout/components/cashback-panel.tsx",
+        "src/lib/benefits/checkout-calculations.ts",
+        "src/lib/benefits/checkout.ts"
+      ],
+      "dependencies": [
+        "cashback_phase1",
+        "customers",
+        "agenda_checkout_shared",
+        "schema_shared",
+        "migrations",
+        "tests",
+        "scripts"
+      ],
+      "suggestedMessageIfFutureExtraction": "feat(checkout): integra cashback com retry e replay idempotente",
+      "safeStandaloneCommit": false,
+      "approvedValidation": "Focused 1160, full 2525, TypeScript/build; archived PostgreSQL 1-8 PASS, including the three scenario-8 races.",
+      "recommendedOrder": "Commit 1 (atomic functional snapshot)"
+    },
+    "professionals_auxiliary": {
+      "label": "Profissionais — escopo auxiliar fora do cashback",
+      "objective": "Identidade e vínculo de usuário existente, parse JSON/FormData, campos profissionais e interface da equipe.",
+      "files": [
+        "src/app/api/professionals/identity/route.ts",
+        "src/app/api/professionals/route.ts",
+        "src/features/professionals/components/professionals-top.tsx",
+        "src/features/professionals/components/professionals-view.tsx",
+        "src/features/professionals/team.ts",
+        "src/lib/professionals/diagnostic.ts",
+        "src/lib/professionals/http.ts",
+        "src/lib/professionals/management.ts",
+        "src/lib/professionals/request.ts"
+      ],
+      "dependencies": [
+        "tests",
+        "agenda_checkout_shared"
+      ],
+      "suggestedMessageIfFutureExtraction": "fix(profissionais): valida cadastro e vínculo tenant-safe",
+      "safeStandaloneCommit": false,
+      "approvedValidation": "Professional identity, route and management regressions in full suite 2525; TypeScript/build.",
+      "recommendedOrder": "Commit 1 (atomic functional snapshot)"
+    },
+    "schema_shared": {
+      "label": "Schema compartilhado",
+      "objective": "Modelo Prisma final reunindo Agenda, clientes e cashback, sem alterar novamente o arquivo.",
+      "files": [
+        "prisma/schema.prisma"
+      ],
+      "dependencies": [
+        "migrations",
+        "customers",
+        "cashback_phase1",
+        "cashback_phase2",
+        "agenda_checkout_shared"
+      ],
+      "suggestedMessageIfFutureExtraction": "feat(prisma): consolida modelos de agenda clientes e cashback",
+      "safeStandaloneCommit": false,
+      "approvedValidation": "Prisma validate/generate 6.6.0, TypeScript and official build.",
+      "recommendedOrder": "Commit 1 (atomic functional snapshot)"
+    },
+    "migrations": {
+      "label": "Migrations incrementais",
+      "objective": "Dez migrations novas em relação ao HEAD, preservadas; catálogo local total de 27.",
+      "files": [
+        "prisma/migrations/20261103120000_agenda_calendar_publication/migration.sql",
+        "prisma/migrations/20261104120000_agenda_professional_calendar_inheritance/migration.sql",
+        "prisma/migrations/20261112120000_agenda_authorized_overlap/migration.sql",
+        "prisma/migrations/20261124120000_customer_admin_profile/migration.sql",
+        "prisma/migrations/20261125120000_customer_administrative_details/migration.sql",
+        "prisma/migrations/20261126120000_customer_cashback_foundation/migration.sql",
+        "prisma/migrations/20261127120000_cashback_usage_scope/migration.sql",
+        "prisma/migrations/20261128120000_cashback_checkout/migration.sql",
+        "prisma/migrations/20261204120000_cashback_guard_alias_disambiguation/migration.sql",
+        "prisma/migrations/20261204130000_cashback_sale_close_current_state/migration.sql"
+      ],
+      "dependencies": [
+        "schema_shared",
+        "tests"
+      ],
+      "suggestedMessageIfFutureExtraction": "feat(db): adiciona migrations incrementais de agenda clientes e cashback",
+      "safeStandaloneCommit": false,
+      "approvedValidation": "27 local hashes and structural regression tests; matches archived PostgreSQL active checksums. No deploy in this review.",
+      "recommendedOrder": "Commit 1 (atomic functional snapshot)"
+    },
+    "tests": {
+      "label": "Testes e fixtures",
+      "objective": "Mocks comuns, rotas, unitários, regressões, manifestos de hashes e PostgreSQL opt-in.",
+      "files": [
+        "tests/fixtures/agenda-migrations-before-c1.json",
+        "tests/fixtures/agenda-migrations-before-inheritance.json",
+        "tests/fixtures/benefits-migrations-before.json",
+        "tests/fixtures/cashback-checkout-migrations-before.json",
+        "tests/fixtures/cashback-usage-migrations-before.json",
+        "tests/fixtures/customer-migrations-before-details.json",
+        "tests/integration/agenda-calendars-postgres.test.ts",
+        "tests/integration/agenda-inheritance-postgres.test.ts",
+        "tests/integration/agenda-overlap-postgres.test.ts",
+        "tests/integration/benefits-checkout-concurrency-postgres.test.ts",
+        "tests/integration/benefits-checkout-postgres.test.ts",
+        "tests/integration/benefits-postgres.test.ts",
+        "tests/integration/cashback-checkout-runtime.ts",
+        "tests/integration/cashback-concurrency-barrier.ts",
+        "tests/integration/cashback-concurrency-observer.ts",
+        "tests/integration/cashback-evidence-fingerprint.ts",
+        "tests/routes/agenda-bootstrap-diagnostic.test.ts",
+        "tests/routes/agenda-calendars.test.ts",
+        "tests/routes/agenda-inheritance.test.ts",
+        "tests/routes/agenda-overlap.test.ts",
+        "tests/routes/agenda-preview.test.ts",
+        "tests/routes/agenda.test.ts",
+        "tests/routes/benefits.test.ts",
+        "tests/routes/checkout-bootstrap.test.ts",
+        "tests/routes/checkout-cashback.test.ts",
+        "tests/routes/checkout-history.test.ts",
+        "tests/routes/company-location.test.ts",
+        "tests/routes/customers.test.ts",
+        "tests/routes/professionals-link.test.ts",
+        "tests/routes/professionals-request.test.ts",
+        "tests/routes/professionals.test.ts",
+        "tests/setup/agenda-interface.ts",
+        "tests/setup/agenda.ts",
+        "tests/setup/benefits.ts",
+        "tests/setup/checkout.ts",
+        "tests/setup/operating-hours.ts",
+        "tests/setup/prisma-mock.ts",
+        "tests/unit/agenda-appointment-appearance.test.ts",
+        "tests/unit/agenda-appointment-card.test.ts",
+        "tests/unit/agenda-appointment-panel.test.ts",
+        "tests/unit/agenda-availability-blocks.test.ts",
+        "tests/unit/agenda-background-refresh.test.ts",
+        "tests/unit/agenda-barber-migration.test.ts",
+        "tests/unit/agenda-calendar-draft-metadata.test.ts",
+        "tests/unit/agenda-calendar-migration.test.ts",
+        "tests/unit/agenda-calendar-ui.test.ts",
+        "tests/unit/agenda-calendars.test.ts",
+        "tests/unit/agenda-cancellation-close.test.ts",
+        "tests/unit/agenda-checkout-actions.test.ts",
+        "tests/unit/agenda-create-ui-complement.test.ts",
+        "tests/unit/agenda-current-time.test.ts",
+        "tests/unit/agenda-draft-selection.test.ts",
+        "tests/unit/agenda-edit-reason.test.ts",
+        "tests/unit/agenda-grid-presentation.test.ts",
+        "tests/unit/agenda-grid-scroll.test.ts",
+        "tests/unit/agenda-grid-selection.test.ts",
+        "tests/unit/agenda-history-navigation.test.ts",
+        "tests/unit/agenda-inheritance-migration.test.ts",
+        "tests/unit/agenda-inheritance-ui.test.ts",
+        "tests/unit/agenda-inheritance.test.ts",
+        "tests/unit/agenda-interface.test.ts",
+        "tests/unit/agenda-operating-hours.test.ts",
+        "tests/unit/agenda-overlap-confirmation-flow.test.ts",
+        "tests/unit/agenda-overlap-interface.test.ts",
+        "tests/unit/agenda-overlap-migration.test.ts",
+        "tests/unit/agenda-overlap.test.ts",
+        "tests/unit/agenda-preview.test.ts",
+        "tests/unit/agenda-schema.test.ts",
+        "tests/unit/agenda-view-selector.test.ts",
+        "tests/unit/benefits-calculations.test.ts",
+        "tests/unit/benefits-checkout-calculations.test.ts",
+        "tests/unit/benefits-checkout-interface.test.ts",
+        "tests/unit/benefits-checkout-schema.test.ts",
+        "tests/unit/benefits-checkout-services.test.ts",
+        "tests/unit/benefits-interface.test.ts",
+        "tests/unit/benefits-policy-form.test.ts",
+        "tests/unit/benefits-schema.test.ts",
+        "tests/unit/benefits-services.test.ts",
+        "tests/unit/benefits-settings-flow.test.ts",
+        "tests/unit/benefits-usage-migration.test.ts",
+        "tests/unit/benefits-usage.test.ts",
+        "tests/unit/cashback-checkout-runtime-fixture.test.ts",
+        "tests/unit/cashback-concurrency-barrier.test.ts",
+        "tests/unit/cashback-concurrency-runtime.test.ts",
+        "tests/unit/cashback-evidence-fingerprint.test.ts",
+        "tests/unit/cashback-fresh-neon.test.ts",
+        "tests/unit/cashback-sale-close-migration.test.ts",
+        "tests/unit/checkout-domain.test.ts",
+        "tests/unit/checkout-edit-interface.test.ts",
+        "tests/unit/checkout-finalization-recovery.test.ts",
+        "tests/unit/checkout-foundation-schema.test.ts",
+        "tests/unit/checkout-history-interface.test.ts",
+        "tests/unit/checkout-history-operations.test.ts",
+        "tests/unit/checkout-injection.test.ts",
+        "tests/unit/checkout-interface.test.ts",
+        "tests/unit/checkout-payment-controller.test.ts",
+        "tests/unit/checkout-payment-ui.test.ts",
+        "tests/unit/checkout-register-interface.test.ts",
+        "tests/unit/company-location-ui.test.ts",
+        "tests/unit/customer-agenda.test.ts",
+        "tests/unit/customer-details-schema.test.ts",
+        "tests/unit/customer-details-ui.test.ts",
+        "tests/unit/customer-details.test.ts",
+        "tests/unit/customer-modal-viewport.test.ts",
+        "tests/unit/customer-modal.test.ts",
+        "tests/unit/customer-relationship.test.ts",
+        "tests/unit/customer-schema.test.ts",
+        "tests/unit/customer-services.test.ts",
+        "tests/unit/owner-professional-link-schema.test.ts",
+        "tests/unit/professional-agenda-visibility.test.ts",
+        "tests/unit/professional-management.test.ts",
+        "tests/unit/professionals-team.test.ts",
+        "tests/unit/service-packages-schema.test.ts",
+        "tests/unit/settings-cards.test.ts",
+        "tests/unit/sidebar-navigation-active.test.ts",
+        "tests/unit/tenant-timezone-ui.test.ts",
+        "tests/unit/tenant-timezone.test.ts"
+      ],
+      "dependencies": [
+        "all runtime groups",
+        "scripts",
+        "docs/06-operacao/cashback-fase2-cenario8-inventario.json",
+        "docs/06-operacao/cashback-fase2-fingerprint-auditoria.json"
+      ],
+      "suggestedMessageIfFutureExtraction": "test: cobre agenda clientes e cashback com rollback e concorrência",
+      "safeStandaloneCommit": false,
+      "approvedValidation": "Focused 1160 and full 2525 PASS, PostgreSQL opt-ins excluded; scoped lint PASS.",
+      "recommendedOrder": "Commit 1 (atomic functional snapshot)"
+    },
+    "scripts": {
+      "label": "Scripts de validação",
+      "objective": "Guard puro de destino descartável, também importado por testes; seu CLI histórico de 25 migrations não deve ser usado como verificador atual de 27.",
+      "files": [
+        "scripts/cashback-fresh-neon.mjs"
+      ],
+      "dependencies": [
+        "tests"
+      ],
+      "suggestedMessageIfFutureExtraction": "chore(validation): adiciona guard de destino Neon descartável",
+      "safeStandaloneCommit": false,
+      "approvedValidation": "Local fresh-Neon guard regressions and scoped lint; no live invocation.",
+      "recommendedOrder": "Commit 1 (atomic functional snapshot)"
+    },
+    "documentation": {
+      "label": "Documentação operacional e evidências",
+      "objective": "Runbooks, API, resultados, inventários sanitizados e esta revisão; dois JSONs são dependências diretas de testes.",
+      "files": [
+        "docs/05-api/agenda.md",
+        "docs/06-operacao/agenda-c1-entrega.md",
+        "docs/06-operacao/agenda-c2-atendimento.md",
+        "docs/06-operacao/agenda-c2-interface.md",
+        "docs/06-operacao/agenda-encaixe-autorizado.md",
+        "docs/06-operacao/agenda-linha-horario-atual.md",
+        "docs/06-operacao/agenda-rascunhos-deterministicos.md",
+        "docs/06-operacao/agenda-retorno-horario-geral.md",
+        "docs/06-operacao/beneficios-fase1.md",
+        "docs/06-operacao/beneficios-fase2-checkout.md",
+        "docs/06-operacao/beneficios-validade-abrangencia.md",
+        "docs/06-operacao/cashback-fase2-cenario8-corrigido-inventario.json",
+        "docs/06-operacao/cashback-fase2-cenario8-corrigido-resultado.md",
+        "docs/06-operacao/cashback-fase2-cenario8-inventario.json",
+        "docs/06-operacao/cashback-fase2-cenario8-resultado.md",
+        "docs/06-operacao/cashback-fase2-cenario8-v2-inventario.json",
+        "docs/06-operacao/cashback-fase2-cenario8-v2-resultado.md",
+        "docs/06-operacao/cashback-fase2-entrega-final.md",
+        "docs/06-operacao/cashback-fase2-fingerprint-auditoria.json",
+        "docs/06-operacao/cashback-fase2-fingerprint-auditoria.md",
+        "docs/06-operacao/cashback-fase2-inventario-final-worktree.json",
+        "docs/06-operacao/cashback-fase2-inventario-final-worktree.md",
+        "docs/06-operacao/cashback-fase2-inventario-worktree.md",
+        "docs/06-operacao/cashback-fase2-validacao-local-final.json",
+        "docs/06-operacao/cashback-validacao-neon-vazio.md",
+        "docs/06-operacao/clientes-administrativos.md",
+        "docs/06-operacao/clientes-dados-adicionais.md",
+        "docs/06-operacao/fuso-centralizado-barbearia.md",
+        "docs/06-operacao/fuso-operacional-confirmado.md",
+        "docs/06-operacao/revisao-pre-commit-fase2.json",
+        "docs/06-operacao/revisao-pre-commit-fase2.md"
+      ],
+      "dependencies": [
+        "functional delivery; two evidence JSONs must accompany test consumers"
+      ],
+      "suggestedMessageIfFutureExtraction": "docs: consolida operação e evidências da entrega multitenant",
+      "safeStandaloneCommit": false,
+      "approvedValidation": "JSON parsing, dependency-path review, redacted security scan and diff check.",
+      "recommendedOrder": "Commit 1: two required evidence JSONs; commit 2: other 29 documents"
+    },
+    "migration_byte_preservation": {
+      "label": "Migration byte preservation",
+      "objective": "Preserve applied migration checksums with exact-path -text and whitespace=cr-at-eol attributes.",
+      "files": [
+        ".gitattributes"
+      ],
+      "recommendedOrder": "Commit 1"
+    }
+  },
+  "crossCuttingFiles": [
+    "src/lib/checkout/finalization.ts",
+    "src/lib/checkout/transaction.ts",
+    "src/lib/checkout/client.ts",
+    "src/lib/checkout/cancellation.ts",
+    "src/lib/checkout/bootstrap.ts",
+    "src/lib/checkout/factory.ts",
+    "src/lib/checkout/history.ts",
+    "src/lib/checkout/presentation.ts",
+    "src/lib/checkout/production.ts",
+    "src/lib/checkout/sales.ts",
+    "src/lib/checkout/validation.ts",
+    "src/features/checkout/controller.ts",
+    "src/features/checkout/types.ts",
+    "src/features/checkout/components/checkout-screen.tsx",
+    "src/features/settings/components/settings-view.tsx",
+    "src/features/settings/settings-cards.ts",
+    "src/features/customers/components/customer-view.tsx",
+    "src/lib/permissions.ts",
+    "src/components/ui/card.tsx",
+    "src/components/ui/dialog.tsx"
+  ],
+  "notDirectlyCashback": [
+    "src/app/api/professionals/identity/route.ts",
+    "src/app/api/professionals/route.ts",
+    "src/features/professionals/components/professionals-top.tsx",
+    "src/features/professionals/components/professionals-view.tsx",
+    "src/features/professionals/team.ts",
+    "src/lib/professionals/diagnostic.ts",
+    "src/lib/professionals/http.ts",
+    "src/lib/professionals/management.ts",
+    "src/lib/professionals/request.ts",
+    "tests/routes/professionals-link.test.ts",
+    "tests/routes/professionals-request.test.ts",
+    "tests/routes/professionals.test.ts",
+    "tests/unit/professional-agenda-visibility.test.ts",
+    "tests/unit/professional-management.test.ts",
+    "tests/unit/professionals-team.test.ts"
+  ],
+  "commitPlan": [
+    {
+      "order": 1,
+      "message": "feat: integra agenda, clientes, profissionais e cashback ao checkout",
+      "objective": "Atomic functional snapshot: all runtime, final schema, ten incremental migrations, tests, validation guard and both required evidence JSONs.",
+      "files": [
+        ".gitattributes",
+        "docs/06-operacao/cashback-fase2-cenario8-inventario.json",
+        "docs/06-operacao/cashback-fase2-fingerprint-auditoria.json",
+        "prisma/migrations/20261103120000_agenda_calendar_publication/migration.sql",
+        "prisma/migrations/20261104120000_agenda_professional_calendar_inheritance/migration.sql",
+        "prisma/migrations/20261112120000_agenda_authorized_overlap/migration.sql",
+        "prisma/migrations/20261124120000_customer_admin_profile/migration.sql",
+        "prisma/migrations/20261125120000_customer_administrative_details/migration.sql",
+        "prisma/migrations/20261126120000_customer_cashback_foundation/migration.sql",
+        "prisma/migrations/20261127120000_cashback_usage_scope/migration.sql",
+        "prisma/migrations/20261128120000_cashback_checkout/migration.sql",
+        "prisma/migrations/20261204120000_cashback_guard_alias_disambiguation/migration.sql",
+        "prisma/migrations/20261204130000_cashback_sale_close_current_state/migration.sql",
+        "prisma/schema.prisma",
+        "scripts/cashback-fresh-neon.mjs",
+        "src/app/api/agenda/appointments/preview/route.ts",
+        "src/app/api/agenda/calendars/[id]/publish/route.ts",
+        "src/app/api/agenda/calendars/[id]/route.ts",
+        "src/app/api/agenda/calendars/professionals/[id]/inherit/route.ts",
+        "src/app/api/agenda/calendars/route.ts",
+        "src/app/api/agenda/local-time/route.ts",
+        "src/app/api/benefits/cashback/policies/[id]/publish/route.ts",
+        "src/app/api/benefits/cashback/policies/route.ts",
+        "src/app/api/benefits/cashback/preview/route.ts",
+        "src/app/api/checkout/sales/[id]/cashback/route.ts",
+        "src/app/api/company/location/preview/route.ts",
+        "src/app/api/company/location/route.ts",
+        "src/app/api/customers/[id]/benefits/grants/route.ts",
+        "src/app/api/customers/[id]/benefits/lots/[lotId]/expire/route.ts",
+        "src/app/api/customers/[id]/benefits/route.ts",
+        "src/app/api/customers/[id]/route.ts",
+        "src/app/api/customers/route.ts",
+        "src/app/api/customers/search/route.ts",
+        "src/app/api/professionals/identity/route.ts",
+        "src/app/api/professionals/route.ts",
+        "src/app/dashboard/configuracoes/beneficios/page.tsx",
+        "src/app/dashboard/configuracoes/horarios-agenda/page.tsx",
+        "src/app/dashboard/page.tsx",
+        "src/components/layout/nav-main.tsx",
+        "src/components/layout/nav-secondary.tsx",
+        "src/components/ui/card.tsx",
+        "src/components/ui/dialog.tsx",
+        "src/components/views/agenda-views.tsx",
+        "src/components/views/perfil-empresa-views.tsx",
+        "src/features/agenda/appointment-appearance.ts",
+        "src/features/agenda/appointment-checkout.ts",
+        "src/features/agenda/appointment-lanes.ts",
+        "src/features/agenda/calendars/calendar-manager.tsx",
+        "src/features/agenda/calendars/compact-week.tsx",
+        "src/features/agenda/calendars/draft-session.ts",
+        "src/features/agenda/calendars/exceptions-editor.tsx",
+        "src/features/agenda/calendars/inheritance-dialog.tsx",
+        "src/features/agenda/calendars/operating-controller.ts",
+        "src/features/agenda/calendars/operating-dialogs.tsx",
+        "src/features/agenda/calendars/operating-helpers.ts",
+        "src/features/agenda/calendars/operating-history.tsx",
+        "src/features/agenda/calendars/operating-hours-screen.tsx",
+        "src/features/agenda/calendars/operating-summary.tsx",
+        "src/features/agenda/calendars/operating-types.ts",
+        "src/features/agenda/calendars/professional-hours.tsx",
+        "src/features/agenda/calendars/types.ts",
+        "src/features/agenda/calendars/week-editor.tsx",
+        "src/features/agenda/components/agenda-grid.tsx",
+        "src/features/agenda/components/agenda-list.tsx",
+        "src/features/agenda/components/agenda-screen.tsx",
+        "src/features/agenda/components/agenda.module.css",
+        "src/features/agenda/components/appointment-card.tsx",
+        "src/features/agenda/components/appointment-catalog.tsx",
+        "src/features/agenda/components/appointment-customer.tsx",
+        "src/features/agenda/components/appointment-form.tsx",
+        "src/features/agenda/components/appointment-status.module.css",
+        "src/features/agenda/components/block-form.tsx",
+        "src/features/agenda/components/civil-time-choice.tsx",
+        "src/features/agenda/components/details.tsx",
+        "src/features/agenda/components/feedback.tsx",
+        "src/features/agenda/components/overlap-confirmation.tsx",
+        "src/features/agenda/components/pending-appointment.tsx",
+        "src/features/agenda/components/register-customer.tsx",
+        "src/features/agenda/components/toolbar.tsx",
+        "src/features/agenda/controller.ts",
+        "src/features/agenda/current-time.ts",
+        "src/features/agenda/grid-geometry.ts",
+        "src/features/agenda/helpers.ts",
+        "src/features/agenda/http.ts",
+        "src/features/agenda/overlap-contract.ts",
+        "src/features/agenda/pending-presentation.ts",
+        "src/features/agenda/reconciliation.ts",
+        "src/features/agenda/types.ts",
+        "src/features/agenda/use-cancellation-close.ts",
+        "src/features/benefits/api.ts",
+        "src/features/benefits/components/customer-benefits.tsx",
+        "src/features/benefits/components/policy-fields.tsx",
+        "src/features/benefits/components/policy-settings.tsx",
+        "src/features/benefits/components/policy-simulation.tsx",
+        "src/features/benefits/components/policy-usage.tsx",
+        "src/features/benefits/policy-form.ts",
+        "src/features/checkout/cashback.ts",
+        "src/features/checkout/components/cash-panel.tsx",
+        "src/features/checkout/components/cashback-panel.tsx",
+        "src/features/checkout/components/checkout-screen.tsx",
+        "src/features/checkout/components/payments.tsx",
+        "src/features/checkout/components/receipt.tsx",
+        "src/features/checkout/controller.ts",
+        "src/features/checkout/types.ts",
+        "src/features/company/company-profile.tsx",
+        "src/features/company/location-fields.tsx",
+        "src/features/company/location-selection.ts",
+        "src/features/customers/api.ts",
+        "src/features/customers/components/customer-additional-fields.tsx",
+        "src/features/customers/components/customer-cpf-field.tsx",
+        "src/features/customers/components/customer-form-dialog.tsx",
+        "src/features/customers/components/customer-form.module.css",
+        "src/features/customers/components/customer-relationship.tsx",
+        "src/features/customers/components/customer-view.tsx",
+        "src/features/customers/cpf.ts",
+        "src/features/customers/form.ts",
+        "src/features/customers/relationship.ts",
+        "src/features/customers/types.ts",
+        "src/features/customers/use-dialog-viewport.ts",
+        "src/features/professionals/components/professionals-top.tsx",
+        "src/features/professionals/components/professionals-view.tsx",
+        "src/features/professionals/team.ts",
+        "src/features/settings/components/settings-view.tsx",
+        "src/features/settings/settings-cards.ts",
+        "src/lib/agenda/appointments.ts",
+        "src/lib/agenda/authorization.ts",
+        "src/lib/agenda/availability.ts",
+        "src/lib/agenda/bootstrap-diagnostic.ts",
+        "src/lib/agenda/calendar-draft-metadata.ts",
+        "src/lib/agenda/calendar-validation.ts",
+        "src/lib/agenda/calendars.ts",
+        "src/lib/agenda/checkout.ts",
+        "src/lib/agenda/client.ts",
+        "src/lib/agenda/company-location.ts",
+        "src/lib/agenda/dates.ts",
+        "src/lib/agenda/errors.ts",
+        "src/lib/agenda/factory.ts",
+        "src/lib/agenda/foundation.ts",
+        "src/lib/agenda/http.ts",
+        "src/lib/agenda/local-time.ts",
+        "src/lib/agenda/overlap-availability.ts",
+        "src/lib/agenda/overlap.ts",
+        "src/lib/agenda/presentation.ts",
+        "src/lib/agenda/preview.ts",
+        "src/lib/agenda/production.ts",
+        "src/lib/agenda/queries.ts",
+        "src/lib/agenda/snapshots.ts",
+        "src/lib/agenda/transaction.ts",
+        "src/lib/agenda/validation.ts",
+        "src/lib/benefits/calculations.ts",
+        "src/lib/benefits/checkout-calculations.ts",
+        "src/lib/benefits/checkout.ts",
+        "src/lib/benefits/client.ts",
+        "src/lib/benefits/http.ts",
+        "src/lib/benefits/services.ts",
+        "src/lib/benefits/transaction.ts",
+        "src/lib/benefits/validation.ts",
+        "src/lib/brazil-states.ts",
+        "src/lib/checkout/bootstrap.ts",
+        "src/lib/checkout/cancellation.ts",
+        "src/lib/checkout/client.ts",
+        "src/lib/checkout/factory.ts",
+        "src/lib/checkout/finalization.ts",
+        "src/lib/checkout/history.ts",
+        "src/lib/checkout/presentation.ts",
+        "src/lib/checkout/production.ts",
+        "src/lib/checkout/sales.ts",
+        "src/lib/checkout/transaction.ts",
+        "src/lib/checkout/validation.ts",
+        "src/lib/customers/details.ts",
+        "src/lib/customers/http.ts",
+        "src/lib/customers/profile.ts",
+        "src/lib/customers/retry.ts",
+        "src/lib/customers/search.ts",
+        "src/lib/customers/services.ts",
+        "src/lib/customers/validation.ts",
+        "src/lib/operational-timezones.ts",
+        "src/lib/permissions.ts",
+        "src/lib/professionals/diagnostic.ts",
+        "src/lib/professionals/http.ts",
+        "src/lib/professionals/management.ts",
+        "src/lib/professionals/request.ts",
+        "src/lib/tenant-location.ts",
+        "tests/fixtures/agenda-migrations-before-c1.json",
+        "tests/fixtures/agenda-migrations-before-inheritance.json",
+        "tests/fixtures/benefits-migrations-before.json",
+        "tests/fixtures/cashback-checkout-migrations-before.json",
+        "tests/fixtures/cashback-usage-migrations-before.json",
+        "tests/fixtures/customer-migrations-before-details.json",
+        "tests/integration/agenda-calendars-postgres.test.ts",
+        "tests/integration/agenda-inheritance-postgres.test.ts",
+        "tests/integration/agenda-overlap-postgres.test.ts",
+        "tests/integration/benefits-checkout-concurrency-postgres.test.ts",
+        "tests/integration/benefits-checkout-postgres.test.ts",
+        "tests/integration/benefits-postgres.test.ts",
+        "tests/integration/cashback-checkout-runtime.ts",
+        "tests/integration/cashback-concurrency-barrier.ts",
+        "tests/integration/cashback-concurrency-observer.ts",
+        "tests/integration/cashback-evidence-fingerprint.ts",
+        "tests/routes/agenda-bootstrap-diagnostic.test.ts",
+        "tests/routes/agenda-calendars.test.ts",
+        "tests/routes/agenda-inheritance.test.ts",
+        "tests/routes/agenda-overlap.test.ts",
+        "tests/routes/agenda-preview.test.ts",
+        "tests/routes/agenda.test.ts",
+        "tests/routes/benefits.test.ts",
+        "tests/routes/checkout-bootstrap.test.ts",
+        "tests/routes/checkout-cashback.test.ts",
+        "tests/routes/checkout-history.test.ts",
+        "tests/routes/company-location.test.ts",
+        "tests/routes/customers.test.ts",
+        "tests/routes/professionals-link.test.ts",
+        "tests/routes/professionals-request.test.ts",
+        "tests/routes/professionals.test.ts",
+        "tests/setup/agenda-interface.ts",
+        "tests/setup/agenda.ts",
+        "tests/setup/benefits.ts",
+        "tests/setup/checkout.ts",
+        "tests/setup/operating-hours.ts",
+        "tests/setup/prisma-mock.ts",
+        "tests/unit/agenda-appointment-appearance.test.ts",
+        "tests/unit/agenda-appointment-card.test.ts",
+        "tests/unit/agenda-appointment-panel.test.ts",
+        "tests/unit/agenda-availability-blocks.test.ts",
+        "tests/unit/agenda-background-refresh.test.ts",
+        "tests/unit/agenda-barber-migration.test.ts",
+        "tests/unit/agenda-calendar-draft-metadata.test.ts",
+        "tests/unit/agenda-calendar-migration.test.ts",
+        "tests/unit/agenda-calendar-ui.test.ts",
+        "tests/unit/agenda-calendars.test.ts",
+        "tests/unit/agenda-cancellation-close.test.ts",
+        "tests/unit/agenda-checkout-actions.test.ts",
+        "tests/unit/agenda-create-ui-complement.test.ts",
+        "tests/unit/agenda-current-time.test.ts",
+        "tests/unit/agenda-draft-selection.test.ts",
+        "tests/unit/agenda-edit-reason.test.ts",
+        "tests/unit/agenda-grid-presentation.test.ts",
+        "tests/unit/agenda-grid-scroll.test.ts",
+        "tests/unit/agenda-grid-selection.test.ts",
+        "tests/unit/agenda-history-navigation.test.ts",
+        "tests/unit/agenda-inheritance-migration.test.ts",
+        "tests/unit/agenda-inheritance-ui.test.ts",
+        "tests/unit/agenda-inheritance.test.ts",
+        "tests/unit/agenda-interface.test.ts",
+        "tests/unit/agenda-operating-hours.test.ts",
+        "tests/unit/agenda-overlap-confirmation-flow.test.ts",
+        "tests/unit/agenda-overlap-interface.test.ts",
+        "tests/unit/agenda-overlap-migration.test.ts",
+        "tests/unit/agenda-overlap.test.ts",
+        "tests/unit/agenda-preview.test.ts",
+        "tests/unit/agenda-schema.test.ts",
+        "tests/unit/agenda-view-selector.test.ts",
+        "tests/unit/benefits-calculations.test.ts",
+        "tests/unit/benefits-checkout-calculations.test.ts",
+        "tests/unit/benefits-checkout-interface.test.ts",
+        "tests/unit/benefits-checkout-schema.test.ts",
+        "tests/unit/benefits-checkout-services.test.ts",
+        "tests/unit/benefits-interface.test.ts",
+        "tests/unit/benefits-policy-form.test.ts",
+        "tests/unit/benefits-schema.test.ts",
+        "tests/unit/benefits-services.test.ts",
+        "tests/unit/benefits-settings-flow.test.ts",
+        "tests/unit/benefits-usage-migration.test.ts",
+        "tests/unit/benefits-usage.test.ts",
+        "tests/unit/cashback-checkout-runtime-fixture.test.ts",
+        "tests/unit/cashback-concurrency-barrier.test.ts",
+        "tests/unit/cashback-concurrency-runtime.test.ts",
+        "tests/unit/cashback-evidence-fingerprint.test.ts",
+        "tests/unit/cashback-fresh-neon.test.ts",
+        "tests/unit/cashback-sale-close-migration.test.ts",
+        "tests/unit/checkout-domain.test.ts",
+        "tests/unit/checkout-edit-interface.test.ts",
+        "tests/unit/checkout-finalization-recovery.test.ts",
+        "tests/unit/checkout-foundation-schema.test.ts",
+        "tests/unit/checkout-history-interface.test.ts",
+        "tests/unit/checkout-history-operations.test.ts",
+        "tests/unit/checkout-injection.test.ts",
+        "tests/unit/checkout-interface.test.ts",
+        "tests/unit/checkout-payment-controller.test.ts",
+        "tests/unit/checkout-payment-ui.test.ts",
+        "tests/unit/checkout-register-interface.test.ts",
+        "tests/unit/company-location-ui.test.ts",
+        "tests/unit/customer-agenda.test.ts",
+        "tests/unit/customer-details-schema.test.ts",
+        "tests/unit/customer-details-ui.test.ts",
+        "tests/unit/customer-details.test.ts",
+        "tests/unit/customer-modal-viewport.test.ts",
+        "tests/unit/customer-modal.test.ts",
+        "tests/unit/customer-relationship.test.ts",
+        "tests/unit/customer-schema.test.ts",
+        "tests/unit/customer-services.test.ts",
+        "tests/unit/owner-professional-link-schema.test.ts",
+        "tests/unit/professional-agenda-visibility.test.ts",
+        "tests/unit/professional-management.test.ts",
+        "tests/unit/professionals-team.test.ts",
+        "tests/unit/service-packages-schema.test.ts",
+        "tests/unit/settings-cards.test.ts",
+        "tests/unit/sidebar-navigation-active.test.ts",
+        "tests/unit/tenant-timezone-ui.test.ts",
+        "tests/unit/tenant-timezone.test.ts"
+      ],
+      "count": 300,
+      "dependsOn": [],
+      "validation": "Regenerate Prisma Client from the committed schema, TypeScript, full local tests excluding PostgreSQL and build. Prior full worktree validation passed; no intermediate commit was created/tested here."
+    },
+    {
+      "order": 2,
+      "message": "docs: consolida operação e evidências da entrega multitenant",
+      "objective": "All remaining operational documentation, definitive results and pre-commit review.",
+      "files": [
+        "docs/05-api/agenda.md",
+        "docs/06-operacao/agenda-c1-entrega.md",
+        "docs/06-operacao/agenda-c2-atendimento.md",
+        "docs/06-operacao/agenda-c2-interface.md",
+        "docs/06-operacao/agenda-encaixe-autorizado.md",
+        "docs/06-operacao/agenda-linha-horario-atual.md",
+        "docs/06-operacao/agenda-rascunhos-deterministicos.md",
+        "docs/06-operacao/agenda-retorno-horario-geral.md",
+        "docs/06-operacao/beneficios-fase1.md",
+        "docs/06-operacao/beneficios-fase2-checkout.md",
+        "docs/06-operacao/beneficios-validade-abrangencia.md",
+        "docs/06-operacao/cashback-fase2-cenario8-corrigido-inventario.json",
+        "docs/06-operacao/cashback-fase2-cenario8-corrigido-resultado.md",
+        "docs/06-operacao/cashback-fase2-cenario8-resultado.md",
+        "docs/06-operacao/cashback-fase2-cenario8-v2-inventario.json",
+        "docs/06-operacao/cashback-fase2-cenario8-v2-resultado.md",
+        "docs/06-operacao/cashback-fase2-entrega-final.md",
+        "docs/06-operacao/cashback-fase2-fingerprint-auditoria.md",
+        "docs/06-operacao/cashback-fase2-inventario-final-worktree.json",
+        "docs/06-operacao/cashback-fase2-inventario-final-worktree.md",
+        "docs/06-operacao/cashback-fase2-inventario-worktree.md",
+        "docs/06-operacao/cashback-fase2-validacao-local-final.json",
+        "docs/06-operacao/cashback-validacao-neon-vazio.md",
+        "docs/06-operacao/clientes-administrativos.md",
+        "docs/06-operacao/clientes-dados-adicionais.md",
+        "docs/06-operacao/fuso-centralizado-barbearia.md",
+        "docs/06-operacao/fuso-operacional-confirmado.md",
+        "docs/06-operacao/revisao-pre-commit-fase2.json",
+        "docs/06-operacao/revisao-pre-commit-fase2.md"
+      ],
+      "count": 29,
+      "dependsOn": [
+        1
+      ],
+      "validation": "JSON validity, documentation review and diff check. Does not change executable code."
+    }
+  ],
+  "unsafeSplits": [
+    {
+      "split": "schema/migrations before affected code",
+      "evidence": "BarbershopCustomer.customerAccount becomes nullable; HEAD checkout/bootstrap maps c.customerAccount.name without a null check. The final schema also adds Cashback delegates required by CheckoutDatabase."
+    },
+    {
+      "split": "cashback phases by whole files",
+      "evidence": "checkout finalization/cancellation/factory import benefits checkout; customer-view imports CustomerBenefits; settings cards expose Agenda and Benefícios together."
+    },
+    {
+      "split": "tests as a later standalone commit",
+      "evidence": "HEAD concurrency assertions expect two transactions; new retry requires new whole attempts and replay reads. Shared prisma-mock and agenda/checkout setups are changed."
+    },
+    {
+      "split": "all documentation after tests",
+      "evidence": "cashback-concurrency-runtime.test.ts reads two currently untracked JSONs in docs; the opt-in test also reads one of them. Both are included in commit 1."
+    }
+  ],
+  "ci": {
+    "localWorkflowsFound": false,
+    "activeHooksFound": false,
+    "customHooksPathConfigured": false,
+    "remoteBranchRulesInspected": false,
+    "lintCommand": "npm run lint",
+    "globalLintErrors": 13,
+    "globalLintWarnings": 15,
+    "errorFiles": [
+      {
+        "file": "custom.d.ts",
+        "errors": 3,
+        "rules": [
+          "@typescript-eslint/no-explicit-any"
+        ],
+        "headUnchanged": true,
+        "headUnchangedRechecked": true
+      },
+      {
+        "file": "next.config.ts",
+        "errors": 1,
+        "rules": [
+          "@typescript-eslint/no-explicit-any"
+        ],
+        "headUnchanged": true,
+        "headUnchangedRechecked": true
+      },
+      {
+        "file": "src/components/layout/nav-user.tsx",
+        "errors": 1,
+        "rules": [
+          "react-hooks/set-state-in-effect"
+        ],
+        "headUnchanged": true,
+        "headUnchangedRechecked": true
+      },
+      {
+        "file": "src/components/ui/sidebar.tsx",
+        "errors": 1,
+        "rules": [
+          "react-hooks/purity"
+        ],
+        "headUnchanged": true,
+        "headUnchangedRechecked": true
+      },
+      {
+        "file": "src/components/views/marketing-views.tsx",
+        "errors": 1,
+        "rules": [
+          "react-hooks/set-state-in-effect"
+        ],
+        "headUnchanged": true,
+        "headUnchangedRechecked": true
+      },
+      {
+        "file": "src/features/barbershops/components/DeleteBarbershopDialog.tsx",
+        "errors": 2,
+        "rules": [
+          "react/no-unescaped-entities"
+        ],
+        "headUnchanged": true,
+        "headUnchangedRechecked": true
+      },
+      {
+        "file": "src/features/services/components/services-view.tsx",
+        "errors": 2,
+        "rules": [
+          "react-hooks/set-state-in-effect"
+        ],
+        "headUnchanged": true,
+        "headUnchangedRechecked": true
+      },
+      {
+        "file": "src/hooks/use-mobile.tsx",
+        "errors": 1,
+        "rules": [
+          "react-hooks/set-state-in-effect"
+        ],
+        "headUnchanged": true,
+        "headUnchangedRechecked": true
+      },
+      {
+        "file": "tailwind.config.js",
+        "errors": 1,
+        "rules": [
+          "@typescript-eslint/no-require-imports"
+        ],
+        "headUnchanged": true,
+        "headUnchangedRechecked": true
+      }
+    ],
+    "conditionalPRBlocking": "A required CI job running global lint would fail; no local workflow/hook proves actual external enforcement. Git itself does not reject commits for these diagnostics.",
+    "recommendation": "Prefer a separate lint-fix change. Any temporary exception must be explicit and approved; do not silently disable rules."
+  },
+  "approvedValidationReference": {
+    "date": "2026-12-09",
+    "focused": {
+      "total": 1160,
+      "passed": 1160,
+      "failed": 0,
+      "pending": 0,
+      "todo": 0
+    },
+    "full": {
+      "total": 2525,
+      "passed": 2525,
+      "failed": 0,
+      "pending": 0,
+      "todo": 0
+    },
+    "prismaValidate": "PASS",
+    "prismaGenerate": "PASS 6.6.0",
+    "typescript": "PASS",
+    "lintScope": {
+      "files": 105,
+      "errors": 0,
+      "warnings": 0
+    },
+    "globalLint": {
+      "errors": 13,
+      "warnings": 15
+    },
+    "build": "PASS",
+    "diffCheck": "PASS",
+    "postgresScenarios": "1–8 PASS as prior recorded evidence; not executed during this review"
+  },
+  "allFiles": [
+    {
+      "status": "A ",
+      "path": ".gitattributes",
+      "staged": true,
+      "group": "migration_byte_preservation",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "docs/05-api/agenda.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/agenda-c1-entrega.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/agenda-c2-atendimento.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/agenda-c2-interface.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/agenda-encaixe-autorizado.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/agenda-linha-horario-atual.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/agenda-rascunhos-deterministicos.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/agenda-retorno-horario-geral.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/beneficios-fase1.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/beneficios-fase2-checkout.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/beneficios-validade-abrangencia.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/cashback-fase2-cenario8-corrigido-inventario.json",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/cashback-fase2-cenario8-corrigido-resultado.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/cashback-fase2-cenario8-inventario.json",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/cashback-fase2-cenario8-resultado.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/cashback-fase2-cenario8-v2-inventario.json",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/cashback-fase2-cenario8-v2-resultado.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/cashback-fase2-entrega-final.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/cashback-fase2-fingerprint-auditoria.json",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/cashback-fase2-fingerprint-auditoria.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/cashback-fase2-inventario-final-worktree.json",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/cashback-fase2-inventario-final-worktree.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/cashback-fase2-inventario-worktree.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/cashback-fase2-validacao-local-final.json",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/cashback-validacao-neon-vazio.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/clientes-administrativos.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/clientes-dados-adicionais.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/fuso-centralizado-barbearia.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/fuso-operacional-confirmado.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/revisao-pre-commit-fase2.json",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "docs/06-operacao/revisao-pre-commit-fase2.md",
+      "staged": false,
+      "group": "documentation",
+      "proposedCommit": 2
+    },
+    {
+      "status": "??",
+      "path": "prisma/migrations/20261103120000_agenda_calendar_publication/migration.sql",
+      "staged": false,
+      "group": "migrations",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "prisma/migrations/20261104120000_agenda_professional_calendar_inheritance/migration.sql",
+      "staged": false,
+      "group": "migrations",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "prisma/migrations/20261112120000_agenda_authorized_overlap/migration.sql",
+      "staged": false,
+      "group": "migrations",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "prisma/migrations/20261124120000_customer_admin_profile/migration.sql",
+      "staged": false,
+      "group": "migrations",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "prisma/migrations/20261125120000_customer_administrative_details/migration.sql",
+      "staged": false,
+      "group": "migrations",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "prisma/migrations/20261126120000_customer_cashback_foundation/migration.sql",
+      "staged": false,
+      "group": "migrations",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "prisma/migrations/20261127120000_cashback_usage_scope/migration.sql",
+      "staged": false,
+      "group": "migrations",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "prisma/migrations/20261128120000_cashback_checkout/migration.sql",
+      "staged": false,
+      "group": "migrations",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "prisma/migrations/20261204120000_cashback_guard_alias_disambiguation/migration.sql",
+      "staged": false,
+      "group": "migrations",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "prisma/migrations/20261204130000_cashback_sale_close_current_state/migration.sql",
+      "staged": false,
+      "group": "migrations",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "prisma/schema.prisma",
+      "staged": false,
+      "group": "schema_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "scripts/cashback-fresh-neon.mjs",
+      "staged": false,
+      "group": "scripts",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/agenda/appointments/preview/route.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/agenda/calendars/[id]/publish/route.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/agenda/calendars/[id]/route.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/agenda/calendars/professionals/[id]/inherit/route.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/agenda/calendars/route.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/agenda/local-time/route.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/benefits/cashback/policies/[id]/publish/route.ts",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/benefits/cashback/policies/route.ts",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/benefits/cashback/preview/route.ts",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/checkout/sales/[id]/cashback/route.ts",
+      "staged": false,
+      "group": "cashback_phase2",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/company/location/preview/route.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/company/location/route.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/customers/[id]/benefits/grants/route.ts",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/customers/[id]/benefits/lots/[lotId]/expire/route.ts",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/customers/[id]/benefits/route.ts",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/customers/[id]/route.ts",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/customers/route.ts",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/customers/search/route.ts",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/api/professionals/identity/route.ts",
+      "staged": false,
+      "group": "professionals_auxiliary",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/app/api/professionals/route.ts",
+      "staged": false,
+      "group": "professionals_auxiliary",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/dashboard/configuracoes/beneficios/page.tsx",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/app/dashboard/configuracoes/horarios-agenda/page.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/app/dashboard/page.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/components/layout/nav-main.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/components/layout/nav-secondary.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/components/ui/card.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/components/ui/dialog.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/components/views/agenda-views.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/components/views/perfil-empresa-views.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/appointment-appearance.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/appointment-checkout.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/appointment-lanes.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/calendars/calendar-manager.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/calendars/compact-week.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/calendars/draft-session.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/calendars/exceptions-editor.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/calendars/inheritance-dialog.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/calendars/operating-controller.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/calendars/operating-dialogs.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/calendars/operating-helpers.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/calendars/operating-history.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/calendars/operating-hours-screen.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/calendars/operating-summary.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/calendars/operating-types.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/calendars/professional-hours.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/calendars/types.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/calendars/week-editor.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/agenda-grid.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/agenda-list.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/agenda-screen.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/agenda.module.css",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/appointment-card.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/appointment-catalog.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/appointment-customer.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/appointment-form.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/appointment-status.module.css",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/block-form.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/civil-time-choice.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/details.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/feedback.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/overlap-confirmation.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/pending-appointment.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/register-customer.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/components/toolbar.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/controller.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/current-time.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/grid-geometry.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/helpers.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/http.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/overlap-contract.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/pending-presentation.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/reconciliation.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/types.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/agenda/use-cancellation-close.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/benefits/api.ts",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/benefits/components/customer-benefits.tsx",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/benefits/components/policy-fields.tsx",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/benefits/components/policy-settings.tsx",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/benefits/components/policy-simulation.tsx",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/benefits/components/policy-usage.tsx",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/benefits/policy-form.ts",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/checkout/cashback.ts",
+      "staged": false,
+      "group": "cashback_phase2",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/features/checkout/components/cash-panel.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/checkout/components/cashback-panel.tsx",
+      "staged": false,
+      "group": "cashback_phase2",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/features/checkout/components/checkout-screen.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/features/checkout/components/payments.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/features/checkout/components/receipt.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/features/checkout/controller.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/features/checkout/types.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/company/company-profile.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/company/location-fields.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/company/location-selection.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/customers/api.ts",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/customers/components/customer-additional-fields.tsx",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/customers/components/customer-cpf-field.tsx",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/customers/components/customer-form-dialog.tsx",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/customers/components/customer-form.module.css",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/customers/components/customer-relationship.tsx",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/features/customers/components/customer-view.tsx",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/customers/cpf.ts",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/customers/form.ts",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/customers/relationship.ts",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/customers/types.ts",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/customers/use-dialog-viewport.ts",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/features/professionals/components/professionals-top.tsx",
+      "staged": false,
+      "group": "professionals_auxiliary",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/features/professionals/components/professionals-view.tsx",
+      "staged": false,
+      "group": "professionals_auxiliary",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/features/professionals/team.ts",
+      "staged": false,
+      "group": "professionals_auxiliary",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/features/settings/components/settings-view.tsx",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/features/settings/settings-cards.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/agenda/appointments.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/agenda/authorization.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/agenda/availability.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/agenda/bootstrap-diagnostic.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/agenda/calendar-draft-metadata.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/agenda/calendar-validation.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/agenda/calendars.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/agenda/checkout.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/agenda/client.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/agenda/company-location.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/agenda/dates.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/agenda/errors.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/agenda/factory.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/agenda/foundation.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/agenda/http.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/agenda/local-time.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/agenda/overlap-availability.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/agenda/overlap.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/agenda/presentation.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/agenda/preview.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/agenda/production.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/agenda/queries.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/agenda/snapshots.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/agenda/transaction.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/agenda/validation.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/benefits/calculations.ts",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/benefits/checkout-calculations.ts",
+      "staged": false,
+      "group": "cashback_phase2",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/benefits/checkout.ts",
+      "staged": false,
+      "group": "cashback_phase2",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/benefits/client.ts",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/benefits/http.ts",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/benefits/services.ts",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/benefits/transaction.ts",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/benefits/validation.ts",
+      "staged": false,
+      "group": "cashback_phase1",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/brazil-states.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/checkout/bootstrap.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/checkout/cancellation.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/checkout/client.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/checkout/factory.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/checkout/finalization.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/checkout/history.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/checkout/presentation.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/checkout/production.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/checkout/sales.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/checkout/transaction.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/checkout/validation.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/customers/details.ts",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/customers/http.ts",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/customers/profile.ts",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/customers/retry.ts",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/customers/search.ts",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/customers/services.ts",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/customers/validation.ts",
+      "staged": false,
+      "group": "customers",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/operational-timezones.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "src/lib/permissions.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/professionals/diagnostic.ts",
+      "staged": false,
+      "group": "professionals_auxiliary",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/professionals/http.ts",
+      "staged": false,
+      "group": "professionals_auxiliary",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/professionals/management.ts",
+      "staged": false,
+      "group": "professionals_auxiliary",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/professionals/request.ts",
+      "staged": false,
+      "group": "professionals_auxiliary",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "src/lib/tenant-location.ts",
+      "staged": false,
+      "group": "agenda_checkout_shared",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/fixtures/agenda-migrations-before-c1.json",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/fixtures/agenda-migrations-before-inheritance.json",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/fixtures/benefits-migrations-before.json",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/fixtures/cashback-checkout-migrations-before.json",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/fixtures/cashback-usage-migrations-before.json",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/fixtures/customer-migrations-before-details.json",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/integration/agenda-calendars-postgres.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/integration/agenda-inheritance-postgres.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/integration/agenda-overlap-postgres.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/integration/benefits-checkout-concurrency-postgres.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/integration/benefits-checkout-postgres.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/integration/benefits-postgres.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/integration/cashback-checkout-runtime.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/integration/cashback-concurrency-barrier.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/integration/cashback-concurrency-observer.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/integration/cashback-evidence-fingerprint.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/routes/agenda-bootstrap-diagnostic.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/routes/agenda-calendars.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/routes/agenda-inheritance.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/routes/agenda-overlap.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/routes/agenda-preview.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/routes/agenda.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/routes/benefits.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/routes/checkout-bootstrap.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/routes/checkout-cashback.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/routes/checkout-history.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/routes/company-location.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/routes/customers.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/routes/professionals-link.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/routes/professionals-request.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/routes/professionals.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/setup/agenda-interface.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/setup/agenda.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/setup/benefits.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/setup/checkout.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/setup/operating-hours.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/setup/prisma-mock.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-appointment-appearance.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-appointment-card.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-appointment-panel.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/unit/agenda-availability-blocks.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-background-refresh.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/unit/agenda-barber-migration.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-calendar-draft-metadata.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-calendar-migration.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-calendar-ui.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-calendars.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-cancellation-close.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-checkout-actions.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-create-ui-complement.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-current-time.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-draft-selection.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-edit-reason.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-grid-presentation.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-grid-scroll.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-grid-selection.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-history-navigation.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-inheritance-migration.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-inheritance-ui.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-inheritance.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-interface.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-operating-hours.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-overlap-confirmation-flow.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-overlap-interface.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-overlap-migration.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-overlap.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-preview.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/unit/agenda-schema.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/agenda-view-selector.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/benefits-calculations.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/benefits-checkout-calculations.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/benefits-checkout-interface.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/benefits-checkout-schema.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/benefits-checkout-services.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/benefits-interface.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/benefits-policy-form.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/benefits-schema.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/benefits-services.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/benefits-settings-flow.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/benefits-usage-migration.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/benefits-usage.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/cashback-checkout-runtime-fixture.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/cashback-concurrency-barrier.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/cashback-concurrency-runtime.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/cashback-evidence-fingerprint.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/cashback-fresh-neon.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/cashback-sale-close-migration.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/unit/checkout-domain.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/unit/checkout-edit-interface.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/checkout-finalization-recovery.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/unit/checkout-foundation-schema.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/unit/checkout-history-interface.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/unit/checkout-history-operations.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/unit/checkout-injection.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/unit/checkout-interface.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/unit/checkout-payment-controller.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/unit/checkout-payment-ui.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/unit/checkout-register-interface.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/company-location-ui.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/customer-agenda.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/customer-details-schema.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/customer-details-ui.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/customer-details.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/customer-modal-viewport.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/customer-modal.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/customer-relationship.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/customer-schema.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/customer-services.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/unit/owner-professional-link-schema.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/professional-agenda-visibility.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/professional-management.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/professionals-team.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/unit/service-packages-schema.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": " M",
+      "path": "tests/unit/settings-cards.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/sidebar-navigation-active.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/tenant-timezone-ui.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    },
+    {
+      "status": "??",
+      "path": "tests/unit/tenant-timezone.test.ts",
+      "staged": false,
+      "group": "tests",
+      "proposedCommit": 1
+    }
+  ],
+  "readiness": {
+    "reviewReady": true,
+    "globalLintGreen": false,
+    "automaticStagingAuthorized": false,
+    "commitExecuted": false,
+    "requiresScopeReview": true,
+    "productionEnvironment": false
+  },
+  "preservation": {
+    "original326FilesUnchanged": true,
+    "originalFilesRemoved": 0,
+    "onlyAddedReviewFiles": [
+      "docs/06-operacao/revisao-pre-commit-fase2.md",
+      "docs/06-operacao/revisao-pre-commit-fase2.json"
+    ],
+    "functionalCodeSchemaMigrationsDependenciesUnchanged": true,
+    "envContentsNotOpened": true
+  },
+  "indexPreservationAmendment": {
+    "firstCommitFiles": 300,
+    "secondCommitDocuments": 29,
+    "reason": "Preserve byte-exact checksums of eight applied CRLF migrations; no normalization and no global/local Git configuration changes.",
+    "attributePaths": [
+      "prisma/migrations/20261104120000_agenda_professional_calendar_inheritance/migration.sql",
+      "prisma/migrations/20261112120000_agenda_authorized_overlap/migration.sql",
+      "prisma/migrations/20261124120000_customer_admin_profile/migration.sql",
+      "prisma/migrations/20261125120000_customer_administrative_details/migration.sql",
+      "prisma/migrations/20261126120000_customer_cashback_foundation/migration.sql",
+      "prisma/migrations/20261128120000_cashback_checkout/migration.sql",
+      "prisma/migrations/20261204120000_cashback_guard_alias_disambiguation/migration.sql",
+      "prisma/migrations/20261204130000_cashback_sale_close_current_state/migration.sql"
+    ],
+    "acceptedJSONNormalization": [
+      {
+        "path": "tests/fixtures/agenda-migrations-before-inheritance.json",
+        "onlyCRLFToLF": true,
+        "parsedJSONIdentical": true,
+        "bytesContractual": false,
+        "storedValuesAndHashesIdentical": true
+      },
+      {
+        "path": "tests/fixtures/cashback-checkout-migrations-before.json",
+        "onlyCRLFToLF": true,
+        "parsedJSONIdentical": true,
+        "bytesContractual": false,
+        "storedValuesAndHashesIdentical": true
+      }
+    ],
+    "worktreeFilesNotRewritten": true
+  }
+}

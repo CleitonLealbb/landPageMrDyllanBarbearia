@@ -1,0 +1,757 @@
+{
+  "date": "2026-12-09",
+  "databaseAccessed": false,
+  "postgresTestsExecuted": false,
+  "localValidation": {
+    "lint-global": {
+      "stage": "lint-global",
+      "exitCode": 1,
+      "status": "FAIL",
+      "seconds": 45,
+      "externalDatabaseDisabled": true,
+      "postgresOptInsDisabled": true,
+      "files": 535,
+      "errors": 13,
+      "warnings": 15,
+      "diagnostics": [
+        {
+          "file": "custom.d.ts",
+          "errors": 3,
+          "warnings": 0,
+          "messages": [
+            {
+              "rule": "@typescript-eslint/no-explicit-any",
+              "severity": 2,
+              "line": 2,
+              "message": "Unexpected any. Specify a different type."
+            },
+            {
+              "rule": "@typescript-eslint/no-explicit-any",
+              "severity": 2,
+              "line": 6,
+              "message": "Unexpected any. Specify a different type."
+            },
+            {
+              "rule": "@typescript-eslint/no-explicit-any",
+              "severity": 2,
+              "line": 10,
+              "message": "Unexpected any. Specify a different type."
+            }
+          ]
+        },
+        {
+          "file": "next.config.ts",
+          "errors": 1,
+          "warnings": 0,
+          "messages": [
+            {
+              "rule": "@typescript-eslint/no-explicit-any",
+              "severity": 2,
+              "line": 7,
+              "message": "Unexpected any. Specify a different type."
+            }
+          ]
+        },
+        {
+          "file": "src/app/api/register/route.ts",
+          "errors": 0,
+          "warnings": 1,
+          "messages": [
+            {
+              "rule": "@typescript-eslint/no-unused-vars",
+              "severity": 1,
+              "line": 3,
+              "message": "'_request' is defined but never used."
+            }
+          ]
+        },
+        {
+          "file": "src/app/forgot-password/page.tsx",
+          "errors": 0,
+          "warnings": 2,
+          "messages": [
+            {
+              "rule": "@next/next/no-img-element",
+              "severity": 1,
+              "line": 50,
+              "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+            },
+            {
+              "rule": "@next/next/no-img-element",
+              "severity": 1,
+              "line": 61,
+              "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+            }
+          ]
+        },
+        {
+          "file": "src/app/reset-password/page.tsx",
+          "errors": 0,
+          "warnings": 2,
+          "messages": [
+            {
+              "rule": "@next/next/no-img-element",
+              "severity": 1,
+              "line": 91,
+              "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+            },
+            {
+              "rule": "@next/next/no-img-element",
+              "severity": 1,
+              "line": 102,
+              "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+            }
+          ]
+        },
+        {
+          "file": "src/components/layout/nav-user.tsx",
+          "errors": 1,
+          "warnings": 0,
+          "messages": [
+            {
+              "rule": "react-hooks/set-state-in-effect",
+              "severity": 2,
+              "line": 74,
+              "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\nC:\\projetos\\landPageMrDyllanBarbearia\\src\\components\\layout\\nav-user.tsx:74:9\n  72 |\n  73 |       if (!storedUser) {\n> 74 |         setCurrentUser(user)\n     |         ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  75 |         return\n  76 |       }\n  77 |"
+            }
+          ]
+        },
+        {
+          "file": "src/components/ui/logo.tsx",
+          "errors": 0,
+          "warnings": 1,
+          "messages": [
+            {
+              "rule": "@next/next/no-img-element",
+              "severity": 1,
+              "line": 6,
+              "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+            }
+          ]
+        },
+        {
+          "file": "src/components/ui/sidebar.tsx",
+          "errors": 1,
+          "warnings": 1,
+          "messages": [
+            {
+              "rule": "@typescript-eslint/no-unused-vars",
+              "severity": 1,
+              "line": 612,
+              "message": "'className' is defined but never used."
+            },
+            {
+              "rule": "react-hooks/purity",
+              "severity": 2,
+              "line": 691,
+              "message": "Error: Cannot call impure function during render\n\n`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).\n\nC:\\projetos\\landPageMrDyllanBarbearia\\src\\components\\ui\\sidebar.tsx:691:26\n  689 |   // Random width between 50 to 90%.\n  690 |   const width = React.useMemo(() => {\n> 691 |     return `${Math.floor(Math.random() * 40) + 50}%`\n      |                          ^^^^^^^^^^^^^ Cannot call impure function\n  692 |   }, [])\n  693 |\n  694 |   return ("
+            }
+          ]
+        },
+        {
+          "file": "src/components/views/marketing-views.tsx",
+          "errors": 1,
+          "warnings": 1,
+          "messages": [
+            {
+              "rule": "@next/next/no-img-element",
+              "severity": 1,
+              "line": 205,
+              "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+            },
+            {
+              "rule": "react-hooks/set-state-in-effect",
+              "severity": 2,
+              "line": 470,
+              "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\nC:\\projetos\\landPageMrDyllanBarbearia\\src\\components\\views\\marketing-views.tsx:470:10\n  468 |\n  469 |   useEffect(() => {\n> 470 |     void loadMedia();\n      |          ^^^^^^^^^ Avoid calling setState() directly within an effect\n  471 |   }, []);\n  472 |\n  473 |   async function handleFileChange("
+            }
+          ]
+        },
+        {
+          "file": "src/features/auth/components/login-form.tsx",
+          "errors": 0,
+          "warnings": 4,
+          "messages": [
+            {
+              "rule": "@typescript-eslint/no-unused-vars",
+              "severity": 1,
+              "line": 63,
+              "message": "'text' is assigned a value but never used."
+            },
+            {
+              "rule": "@typescript-eslint/no-unused-vars",
+              "severity": 1,
+              "line": 88,
+              "message": "'error' is defined but never used."
+            },
+            {
+              "rule": "@next/next/no-img-element",
+              "severity": 1,
+              "line": 99,
+              "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+            },
+            {
+              "rule": "@next/next/no-img-element",
+              "severity": 1,
+              "line": 110,
+              "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+            }
+          ]
+        },
+        {
+          "file": "src/features/barbershops/components/DeleteBarbershopDialog.tsx",
+          "errors": 2,
+          "warnings": 0,
+          "messages": [
+            {
+              "rule": "react/no-unescaped-entities",
+              "severity": 2,
+              "line": 43,
+              "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`."
+            },
+            {
+              "rule": "react/no-unescaped-entities",
+              "severity": 2,
+              "line": 43,
+              "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`."
+            }
+          ]
+        },
+        {
+          "file": "src/features/professionals/components/professionals-view.tsx",
+          "errors": 0,
+          "warnings": 1,
+          "messages": [
+            {
+              "rule": "@next/next/no-img-element",
+              "severity": 1,
+              "line": 681,
+              "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+            }
+          ]
+        },
+        {
+          "file": "src/features/services/components/services-view.tsx",
+          "errors": 2,
+          "warnings": 0,
+          "messages": [
+            {
+              "rule": "react-hooks/set-state-in-effect",
+              "severity": 2,
+              "line": 46,
+              "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\nC:\\projetos\\landPageMrDyllanBarbearia\\src\\features\\services\\components\\services-view.tsx:46:26\n  44 |     } catch { setLoadError(true) } finally { setLoading(false) }\n  45 |   }, [])\n> 46 |   useEffect(() => { void loadCatalog() }, [loadCatalog])\n     |                          ^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  47 |   useEffect(() => { if (!loading) { setShowLoading(false); return }; const timer = window.setTimeout(() => setShowLoading(true), 180); return () => window.clearTimeout(timer) }, [loading])\n  48 |\n  49 |   const filtered = useMemo(() => { const term = query.trim().toLocaleLowerCase(\"pt-BR\"); return term ? services.filter((service) => `${service.name} ${service.description ?? \"\"} ${service.category?.name ?? \"\"}`.toLocaleLowerCase(\"pt-BR\").includes(term)) : services }, [query, services])"
+            },
+            {
+              "rule": "react-hooks/set-state-in-effect",
+              "severity": 2,
+              "line": 47,
+              "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\nC:\\projetos\\landPageMrDyllanBarbearia\\src\\features\\services\\components\\services-view.tsx:47:37\n  45 |   }, [])\n  46 |   useEffect(() => { void loadCatalog() }, [loadCatalog])\n> 47 |   useEffect(() => { if (!loading) { setShowLoading(false); return }; const timer = window.setTimeout(() => setShowLoading(true), 180); return () => window.clearTimeout(timer) }, [loading])\n     |                                     ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  48 |\n  49 |   const filtered = useMemo(() => { const term = query.trim().toLocaleLowerCase(\"pt-BR\"); return term ? services.filter((service) => `${service.name} ${service.description ?? \"\"} ${service.category?.name ?? \"\"}`.toLocaleLowerCase(\"pt-BR\").includes(term)) : services }, [query, services])\n  50 |   function openNew() { setEditing(null); setForm(emptyForm); setFormOpen(true) }"
+            }
+          ]
+        },
+        {
+          "file": "src/hooks/use-mobile.tsx",
+          "errors": 1,
+          "warnings": 0,
+          "messages": [
+            {
+              "rule": "react-hooks/set-state-in-effect",
+              "severity": 2,
+              "line": 14,
+              "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\nC:\\projetos\\landPageMrDyllanBarbearia\\src\\hooks\\use-mobile.tsx:14:5\n  12 |     }\n  13 |     mql.addEventListener(\"change\", onChange)\n> 14 |     setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)\n     |     ^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  15 |     return () => mql.removeEventListener(\"change\", onChange)\n  16 |   }, [])\n  17 |"
+            }
+          ]
+        },
+        {
+          "file": "tailwind.config.js",
+          "errors": 1,
+          "warnings": 0,
+          "messages": [
+            {
+              "rule": "@typescript-eslint/no-require-imports",
+              "severity": 2,
+              "line": 71,
+              "message": "A `require()` style import is forbidden."
+            }
+          ]
+        },
+        {
+          "file": "tests/routes/professional-by-id.test.ts",
+          "errors": 0,
+          "warnings": 1,
+          "messages": [
+            {
+              "rule": "@typescript-eslint/no-unused-vars",
+              "severity": 1,
+              "line": 122,
+              "message": "'_email' is assigned a value but never used."
+            }
+          ]
+        },
+        {
+          "file": "tests/unit/auth/claims.test.ts",
+          "errors": 0,
+          "warnings": 1,
+          "messages": [
+            {
+              "rule": "@typescript-eslint/no-unused-vars",
+              "severity": 1,
+              "line": 29,
+              "message": "'_' is defined but never used."
+            }
+          ]
+        }
+      ]
+    },
+    "full": {
+      "stage": "full",
+      "exitCode": 0,
+      "status": "PASS",
+      "seconds": 196.6,
+      "externalDatabaseDisabled": true,
+      "postgresOptInsDisabled": true,
+      "files": 141,
+      "tests": {
+        "total": 2525,
+        "passed": 2525,
+        "failed": 0,
+        "pending": 0,
+        "todo": 0
+      },
+      "selectedFiles": 141,
+      "failures": []
+    },
+    "prisma-generate": {
+      "stage": "prisma-generate",
+      "exitCode": 0,
+      "status": "PASS",
+      "seconds": 2.9,
+      "externalDatabaseDisabled": true,
+      "postgresOptInsDisabled": true,
+      "output": "Environment variables loaded from .env\nPrisma schema loaded from prisma\\schema.prisma\n\n✔ Generated Prisma Client (v6.6.0) to .\\node_modules\\@prisma\\client in 562ms\n\nStart by importing your Prisma Client (See: https://pris.ly/d/importing-client)\n\nTip: Want real-time updates to your database without manual polling? Discover how with Pulse: https://pris.ly/tip-0-pulse\n\nWarning: You did not specify an output path for your `generator` in schema.prisma. This behavior is deprecated and will no longer be supported in Prisma 7.0.0. To learn more visit https://pris.ly/cli/output-path\n"
+    },
+    "typescript": {
+      "stage": "typescript",
+      "exitCode": 0,
+      "status": "PASS",
+      "seconds": 23.8,
+      "externalDatabaseDisabled": true,
+      "postgresOptInsDisabled": true,
+      "output": ""
+    },
+    "build": {
+      "stage": "build",
+      "exitCode": 0,
+      "status": "PASS",
+      "seconds": 103.3,
+      "externalDatabaseDisabled": true,
+      "postgresOptInsDisabled": true,
+      "output": "\n> site-barbearia-mr@0.1.0 build\n> prisma generate && next build --webpack\n\nEnvironment variables loaded from .env\nPrisma schema loaded from prisma\\schema.prisma\n\n✔ Generated Prisma Client (v6.6.0) to .\\node_modules\\@prisma\\client in 466ms\n\nStart by importing your Prisma Client (See: https://pris.ly/d/importing-client)\n\nTip: Easily identify and fix slow SQL queries in your app. Optimize helps you enhance your visibility: https://pris.ly/--optimize\n\n▲ Next.js 16.2.4 (webpack)\n- Environments: .env.local, .env\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 17.9s\n  Running TypeScript ...\n  Finished TypeScript in 38.9s ...\n  Collecting page data using 11 workers ...\n  Generating static pages using 11 workers (0/53) ...\n  Generating static pages using 11 workers (13/53) \r\n  Generating static pages using 11 workers (26/53) \r\n  Generating static pages using 11 workers (39/53) \r\n✓ Generating static pages using 11 workers (53/53) in 2.4s\n  Finalizing page optimization ...\n  Collecting build traces ...\n\nRoute (app)\n┌ ○ /\n├ ○ /_not-found\n├ ƒ /api/agenda/appointments\n├ ƒ /api/agenda/appointments/[id]\n├ ƒ /api/agenda/appointments/[id]/cancel\n├ ƒ /api/agenda/appointments/[id]/checkout\n├ ƒ /api/agenda/appointments/[id]/confirm\n├ ƒ /api/agenda/appointments/[id]/no-show\n├ ƒ /api/agenda/appointments/[id]/start\n├ ƒ /api/agenda/appointments/preview\n├ ƒ /api/agenda/blocks\n├ ƒ /api/agenda/blocks/[id]/release\n├ ƒ /api/agenda/bootstrap\n├ ƒ /api/agenda/calendars\n├ ƒ /api/agenda/calendars/[id]\n├ ƒ /api/agenda/calendars/[id]/publish\n├ ƒ /api/agenda/calendars/professionals/[id]/inherit\n├ ƒ /api/agenda/local-time\n├ ƒ /api/barbershops\n├ ƒ /api/barbershops/[id]\n├ ƒ /api/barbershops/[id]/owner\n├ ƒ /api/benefits/cashback/policies\n├ ƒ /api/benefits/cashback/policies/[id]/publish\n├ ƒ /api/benefits/cashback/preview\n├ ƒ /api/checkout/bootstrap\n├ ƒ /api/checkout/cash-movements\n├ ƒ /api/checkout/cash-registers\n├ ƒ /api/checkout/cash-registers/[id]\n├ ƒ /api/checkout/cash-sessions\n├ ƒ /api/checkout/cash-sessions/[id]\n├ ƒ /api/checkout/cash-sessions/[id]/close\n├ ƒ /api/checkout/cash-sessions/current\n├ ƒ /api/checkout/cash-sessions/open\n├ ƒ /api/checkout/sales\n├ ƒ /api/checkout/sales/[id]\n├ ƒ /api/checkout/sales/[id]/cancel\n├ ƒ /api/checkout/sales/[id]/cashback\n├ ƒ /api/checkout/sales/[id]/finalize\n├ ƒ /api/checkout/sales/[id]/void\n├ ƒ /api/company/location\n├ ƒ /api/company/location/preview\n├ ƒ /api/customers\n├ ƒ /api/customers/[id]\n├ ƒ /api/customers/[id]/benefits\n├ ƒ /api/customers/[id]/benefits/grants\n├ ƒ /api/customers/[id]/benefits/lots/[lotId]/expire\n├ ƒ /api/customers/search\n├ ƒ /api/dashboard/summary\n├ ƒ /api/debug\n├ ƒ /api/first-access\n├ ƒ /api/forgot-password\n├ ƒ /api/login\n├ ƒ /api/logout\n├ ƒ /api/mobile/v1/barbershops/[slug]\n├ ƒ /api/mobile/v1/barbershops/[slug]/combos\n├ ƒ /api/mobile/v1/barbershops/[slug]/packages\n├ ƒ /api/mobile/v1/barbershops/[slug]/professionals\n├ ƒ /api/mobile/v1/barbershops/[slug]/services\n├ ƒ /api/professionals\n├ ƒ /api/professionals/[id]\n├ ƒ /api/professionals/identity\n├ ƒ /api/register\n├ ƒ /api/reset-password\n├ ƒ /api/service-categories\n├ ƒ /api/service-categories/[id]\n├ ƒ /api/service-packages\n├ ƒ /api/service-packages/[id]\n├ ƒ /api/services\n├ ƒ /api/services/[id]\n├ ƒ /api/services/[id]/professionals\n├ ƒ /api/tv/media\n├ ƒ /api/tv/media/[id]\n├ ƒ /api/tv/media/reorder\n├ ƒ /api/tv/player\n├ ƒ /api/tv/upload\n├ ƒ /api/upload\n├ ƒ /dashboard\n├ ƒ /dashboard/configuracoes\n├ ƒ /dashboard/configuracoes/beneficios\n├ ƒ /dashboard/configuracoes/caixa-pdv\n├ ƒ /dashboard/configuracoes/horarios-agenda\n├ ƒ /dashboard/configuracoes/servicos\n├ ƒ /dashboard/servicos\n├ ○ /forgot-password\n├ ○ /login\n├ ○ /primeiro-acesso\n├ ○ /reset-password\n└ ƒ /super-admin\n\n\nƒ Proxy (Middleware)\n\n○  (Static)   prerendered as static content\nƒ  (Dynamic)  server-rendered on demand\n\nWarning: You did not specify an output path for your `generator` in schema.prisma. This behavior is deprecated and will no longer be supported in Prisma 7.0.0. To learn more visit https://pris.ly/cli/output-path\n⚠ The \"middleware\" file convention is deprecated. Please use \"proxy\" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy\nBrowserslist: browsers data (caniuse-lite) is 11 months old. Please run:\n  npx update-browserslist-db@latest\n  Why you should do it regularly: https://github.com/browserslist/update-db#readme\n"
+    },
+    "focused": {
+      "stage": "focused",
+      "exitCode": 0,
+      "status": "PASS",
+      "seconds": 73.1,
+      "externalDatabaseDisabled": true,
+      "postgresOptInsDisabled": true,
+      "files": 49,
+      "tests": {
+        "total": 1160,
+        "passed": 1160,
+        "failed": 0,
+        "pending": 0,
+        "todo": 0
+      },
+      "selectedFiles": 49,
+      "failures": [],
+      "evidenceOrigin": "Recovered verbatim from the captured focused command output after concurrent summary-file overwrite; no test rerun"
+    },
+    "lint-scope": {
+      "stage": "lint-scope",
+      "exitCode": 0,
+      "status": "PASS",
+      "seconds": 29.1,
+      "externalDatabaseDisabled": true,
+      "postgresOptInsDisabled": true,
+      "files": 105,
+      "scopeFiles": [
+        "src/lib/checkout/agenda-edit.ts",
+        "src/lib/checkout/authorization.ts",
+        "src/lib/checkout/bootstrap.ts",
+        "src/lib/checkout/calculations.ts",
+        "src/lib/checkout/cancellation.ts",
+        "src/lib/checkout/cash.ts",
+        "src/lib/checkout/client.ts",
+        "src/lib/checkout/editing.ts",
+        "src/lib/checkout/errors.ts",
+        "src/lib/checkout/factory.ts",
+        "src/lib/checkout/finalization.ts",
+        "src/lib/checkout/history-query.ts",
+        "src/lib/checkout/history-totals.ts",
+        "src/lib/checkout/history.ts",
+        "src/lib/checkout/http.ts",
+        "src/lib/checkout/presentation.ts",
+        "src/lib/checkout/production.ts",
+        "src/lib/checkout/reconciliation.ts",
+        "src/lib/checkout/registers.ts",
+        "src/lib/checkout/sales.ts",
+        "src/lib/checkout/session.ts",
+        "src/lib/checkout/snapshots.ts",
+        "src/lib/checkout/transaction.ts",
+        "src/lib/checkout/validation.ts",
+        "src/lib/checkout/voiding.ts",
+        "src/lib/benefits/calculations.ts",
+        "src/lib/benefits/checkout-calculations.ts",
+        "src/lib/benefits/checkout.ts",
+        "src/lib/benefits/client.ts",
+        "src/lib/benefits/http.ts",
+        "src/lib/benefits/services.ts",
+        "src/lib/benefits/transaction.ts",
+        "src/lib/benefits/validation.ts",
+        "src/features/benefits/api.ts",
+        "src/features/benefits/components/customer-benefits.tsx",
+        "src/features/benefits/components/policy-fields.tsx",
+        "src/features/benefits/components/policy-settings.tsx",
+        "src/features/benefits/components/policy-simulation.tsx",
+        "src/features/benefits/components/policy-usage.tsx",
+        "src/features/benefits/policy-form.ts",
+        "src/app/api/benefits/cashback/policies/route.ts",
+        "src/app/api/benefits/cashback/policies/[id]/publish/route.ts",
+        "src/app/api/benefits/cashback/preview/route.ts",
+        "src/lib/agenda/retry.ts",
+        "src/lib/agenda/errors.ts",
+        "src/features/checkout/cashback.ts",
+        "src/features/checkout/components/cashback-panel.tsx",
+        "src/app/api/checkout/sales/[id]/cashback/route.ts",
+        "tests/routes/benefits.test.ts",
+        "tests/routes/checkout-bootstrap.test.ts",
+        "tests/routes/checkout-cashback.test.ts",
+        "tests/routes/checkout-edit.test.ts",
+        "tests/routes/checkout-history-summary.test.ts",
+        "tests/routes/checkout-history.test.ts",
+        "tests/routes/checkout-registers.test.ts",
+        "tests/routes/checkout-void.test.ts",
+        "tests/routes/checkout.test.ts",
+        "tests/unit/agenda-checkout-actions.test.ts",
+        "tests/unit/agenda-checkout.test.ts",
+        "tests/unit/benefits-calculations.test.ts",
+        "tests/unit/benefits-checkout-calculations.test.ts",
+        "tests/unit/benefits-checkout-interface.test.ts",
+        "tests/unit/benefits-checkout-schema.test.ts",
+        "tests/unit/benefits-checkout-services.test.ts",
+        "tests/unit/benefits-interface.test.ts",
+        "tests/unit/benefits-policy-form.test.ts",
+        "tests/unit/benefits-schema.test.ts",
+        "tests/unit/benefits-services.test.ts",
+        "tests/unit/benefits-settings-flow.test.ts",
+        "tests/unit/benefits-usage-migration.test.ts",
+        "tests/unit/benefits-usage.test.ts",
+        "tests/unit/cashback-checkout-runtime-fixture.test.ts",
+        "tests/unit/cashback-concurrency-barrier.test.ts",
+        "tests/unit/cashback-concurrency-runtime.test.ts",
+        "tests/unit/cashback-evidence-fingerprint.test.ts",
+        "tests/unit/cashback-fresh-neon.test.ts",
+        "tests/unit/cashback-sale-close-migration.test.ts",
+        "tests/unit/checkout-calculations.test.ts",
+        "tests/unit/checkout-domain.test.ts",
+        "tests/unit/checkout-edit-interface.test.ts",
+        "tests/unit/checkout-edit-schema.test.ts",
+        "tests/unit/checkout-edit-transaction.test.ts",
+        "tests/unit/checkout-error-rollback.test.ts",
+        "tests/unit/checkout-errors.test.ts",
+        "tests/unit/checkout-finalization-recovery.test.ts",
+        "tests/unit/checkout-foundation-schema.test.ts",
+        "tests/unit/checkout-history-interface.test.ts",
+        "tests/unit/checkout-history-operations.test.ts",
+        "tests/unit/checkout-injection.test.ts",
+        "tests/unit/checkout-interface.test.ts",
+        "tests/unit/checkout-payment-controller.test.ts",
+        "tests/unit/checkout-payment-draft.test.ts",
+        "tests/unit/checkout-payment-ui.test.ts",
+        "tests/unit/checkout-register-interface.test.ts",
+        "tests/unit/checkout-register-transactions.test.ts",
+        "tests/unit/checkout-void-schema.test.ts",
+        "tests/unit/checkout-void-transaction.test.ts",
+        "tests/integration/benefits-checkout-concurrency-postgres.test.ts",
+        "tests/integration/benefits-checkout-postgres.test.ts",
+        "tests/integration/benefits-postgres.test.ts",
+        "tests/integration/cashback-checkout-runtime.ts",
+        "tests/integration/cashback-concurrency-barrier.ts",
+        "tests/integration/cashback-concurrency-observer.ts",
+        "tests/integration/cashback-evidence-fingerprint.ts",
+        "tests/setup/benefits.ts"
+      ],
+      "errors": 0,
+      "warnings": 0,
+      "diagnostics": []
+    },
+    "prisma-validate": {
+      "stage": "prisma-validate",
+      "exitCode": 0,
+      "status": "PASS",
+      "seconds": 8.5,
+      "externalDatabaseDisabled": true,
+      "postgresOptInsDisabled": true,
+      "output": "Environment variables loaded from .env\nPrisma schema loaded from prisma\\schema.prisma\nThe schema at prisma\\schema.prisma is valid 🚀\n"
+    }
+  },
+  "prismaClientVersion": "6.6.0",
+  "nextVersion": "16.2.4",
+  "globalLintPreexisting": [
+    {
+      "file": "custom.d.ts",
+      "errors": 3,
+      "rules": [
+        "@typescript-eslint/no-explicit-any"
+      ],
+      "headUnchanged": true,
+      "sha256": "2623ba9055d12c665cc56a7155d487b28f0a7127f376a85c364b5bc043d84905"
+    },
+    {
+      "file": "next.config.ts",
+      "errors": 1,
+      "rules": [
+        "@typescript-eslint/no-explicit-any"
+      ],
+      "headUnchanged": true,
+      "sha256": "47d926b6896d7a55af0e739e621d5245631a26092178eae5549b517af3ca7ce6"
+    },
+    {
+      "file": "src/components/layout/nav-user.tsx",
+      "errors": 1,
+      "rules": [
+        "react-hooks/set-state-in-effect"
+      ],
+      "headUnchanged": true,
+      "sha256": "df500428bcbad2058a6954dec589684fce2dbd94f16b8c70eac528df3e2a330e"
+    },
+    {
+      "file": "src/components/ui/sidebar.tsx",
+      "errors": 1,
+      "rules": [
+        "react-hooks/purity"
+      ],
+      "headUnchanged": true,
+      "sha256": "8152a5840747f4ec824cb5316e2a9af3fff843171b01a3c792cfa19a149fa273"
+    },
+    {
+      "file": "src/components/views/marketing-views.tsx",
+      "errors": 1,
+      "rules": [
+        "react-hooks/set-state-in-effect"
+      ],
+      "headUnchanged": true,
+      "sha256": "5d4e913f3a3cc4345763d8f39d793cc7489fb85eb1305dd21edff959e39cf3a2"
+    },
+    {
+      "file": "src/features/barbershops/components/DeleteBarbershopDialog.tsx",
+      "errors": 2,
+      "rules": [
+        "react/no-unescaped-entities"
+      ],
+      "headUnchanged": true,
+      "sha256": "6039c551ee1a664fefac6c25d33147f09635ebea67f36f1df381c68ee342885d"
+    },
+    {
+      "file": "src/features/services/components/services-view.tsx",
+      "errors": 2,
+      "rules": [
+        "react-hooks/set-state-in-effect"
+      ],
+      "headUnchanged": true,
+      "sha256": "e9815d92300be600c05fa67fa59bc24a68ed65fa6365d63b4ff27764062e4695"
+    },
+    {
+      "file": "src/hooks/use-mobile.tsx",
+      "errors": 1,
+      "rules": [
+        "react-hooks/set-state-in-effect"
+      ],
+      "headUnchanged": true,
+      "sha256": "d2377fbad5ad2bdf7fa896a68c36ac8bf4aa74a974b2061f77b41ae58d623001"
+    },
+    {
+      "file": "tailwind.config.js",
+      "errors": 1,
+      "rules": [
+        "@typescript-eslint/no-require-imports"
+      ],
+      "headUnchanged": true,
+      "sha256": "9ffee5dbcded0bdd15ca78b97ac0e506eab5fc2b36de235fc386892865b9735e"
+    }
+  ],
+  "preservation": {
+    "protectedPreserved": true,
+    "productionPreserved": true,
+    "testsPreserved": true,
+    "schemaPreserved": true,
+    "envAndDependenciesPreserved": true,
+    "migrationsPreserved": true,
+    "localMigrationCount": 27
+  },
+  "localMigrations": [
+    {
+      "name": "0_init",
+      "sha256": "2f7eb28a5c9f560ecb21189bda3f413cc3addc5edb3edd6a0556c34ff3783b91"
+    },
+    {
+      "name": "20260725021546_canonical_roles_and_session_version",
+      "sha256": "1395acf91560f1f0287899b90b47590a977f42481d8b13868698583487b16eb0"
+    },
+    {
+      "name": "20260806222509_mobile_customer_catalog_foundation",
+      "sha256": "a8d008b1caa22af0c866b285b3ff4faed69e8a1e432c4c460f120f86b08aa4a3"
+    },
+    {
+      "name": "20260813010000_service_categories",
+      "sha256": "95d7a3b1568b816d04a1737252e7c0894833fea172d9ee9882d736b12077f67f"
+    },
+    {
+      "name": "20260813020000_link_owner_professional_profile",
+      "sha256": "126bbfe13046df1ab7f83d5c09d27a1941a264a70f2977caee3d83898e4f26f0"
+    },
+    {
+      "name": "20260814010000_service_packages",
+      "sha256": "7792e6209e3419b96e4ae396f6329ea37157991323397dcf429b3c4eb3fe5239"
+    },
+    {
+      "name": "20260814020000_service_package_duration",
+      "sha256": "5fb44a2483170956feca9f7162e92a0af4972db23a1a985585df5696df029313"
+    },
+    {
+      "name": "20260924_add_tv_media",
+      "sha256": "aa9266ce43b61d7492db5ae6f4388668f5022b7a2ef443e20e5e4fa3bc76da9f"
+    },
+    {
+      "name": "20260929_add_tv_media_duration",
+      "sha256": "f4fb18a98535dafb2398325b54572addfa85d44add1554fc79eadd675ef037e8"
+    },
+    {
+      "name": "20261022120000_checkout_pdv_foundation",
+      "sha256": "b40706bafc64c50961fbc3145aa4cb871638e1c5dd0039ed3db7c415aad8a38f"
+    },
+    {
+      "name": "20261022130000_checkout_duration_snapshots",
+      "sha256": "b2fa0455fcab9d52be76beed0b5d49c862045fdeecf5a041db585dcaa9f1352b"
+    },
+    {
+      "name": "20261024160000_checkout_sale_voided_enum",
+      "sha256": "4ba7dce976ebaa6425db45360b0da7997be2c5d6e95d0f1c40b27891f362710e"
+    },
+    {
+      "name": "20261024160100_checkout_sale_voided_guards",
+      "sha256": "bf89772de2b1108a6edacdcf984416152dbc5dc681447fec06b1953274817d61"
+    },
+    {
+      "name": "20261024170000_checkout_pending_snapshots",
+      "sha256": "3d7d0d2c1656bf226e12ea812eee90afc5991a5d1b29b34b7a9b747a9996a008"
+    },
+    {
+      "name": "20261029120000_agenda_foundation",
+      "sha256": "e628922588460cb5a988e72d545990ee4169814200b1378e877ea3f1c44c366e"
+    },
+    {
+      "name": "20261029120100_agenda_checkout_links",
+      "sha256": "e5cbb42f39e025b23e92e1fc2d4b109a5cf205835cb6ba6a2529b3d13d30d24c"
+    },
+    {
+      "name": "20261030120000_agenda_barber_self_booking",
+      "sha256": "6fbfda14a087189d7eae5145a1c6a80f0090cbad3a017764de225ae9a64a4937"
+    },
+    {
+      "name": "20261103120000_agenda_calendar_publication",
+      "sha256": "622a180afabcfd007093d9dd4e74f08e848f58155705e92f91a47e64e89bb782"
+    },
+    {
+      "name": "20261104120000_agenda_professional_calendar_inheritance",
+      "sha256": "da0fc5d6c457c4d97aa086945f2208363728512eae361073e877513cf9dcc312"
+    },
+    {
+      "name": "20261112120000_agenda_authorized_overlap",
+      "sha256": "a19306dfdc1b8d5d45eec79fbedab97e6eb640189914d018910808a754b1da37"
+    },
+    {
+      "name": "20261124120000_customer_admin_profile",
+      "sha256": "78d3852842fa2aa80cbf23ee63970e8be16b2ac6de3cf3bd3d4360ab1633882b"
+    },
+    {
+      "name": "20261125120000_customer_administrative_details",
+      "sha256": "e1bce315ceb5d8347a3e4d9d05fbae1d6583c23b44a874454de9916edc16bf7f"
+    },
+    {
+      "name": "20261126120000_customer_cashback_foundation",
+      "sha256": "0680a41ca2c183aa44f98c4553877a5034fd1f020c125f7c18a22cdd1a94e06d"
+    },
+    {
+      "name": "20261127120000_cashback_usage_scope",
+      "sha256": "febdae0e738528105d6ea9ce5a5655755339c49e76bfcf67b3c63eb78d84f5a9"
+    },
+    {
+      "name": "20261128120000_cashback_checkout",
+      "sha256": "651b129667bf6094cfffc0383f4995b00d4da80338e4eec1e47ed12d044267ac"
+    },
+    {
+      "name": "20261204120000_cashback_guard_alias_disambiguation",
+      "sha256": "b75c4dc4534821690630ea1001a2d2c3e6304dfcf84e3765e168545d9f2b2583"
+    },
+    {
+      "name": "20261204130000_cashback_sale_close_current_state",
+      "sha256": "bebc747184aa2e0bc1ba235a9175bce5b22c670b5fc5a51a2d941f2e54c6336a"
+    }
+  ],
+  "archivedPostgresEvidence": {
+    "source": "cashback-fase2-cenario8-v2-inventario.json",
+    "postgresScenarios1To8": "PASS (historical results, not re-executed)",
+    "scenario8ExecutionCount": 1,
+    "tenant": "CASHBACK_CHECKOUT_RACE_9e310f8f-f4c8-42b1-b9f3-dad63176f619:tenant",
+    "historicalFixtures": 64,
+    "newFixtures": 81,
+    "totalScenarioFixtures": 145,
+    "totalApplicationRecords": 146,
+    "historicalV2Unchanged": true,
+    "bootstrapUnchanged": true,
+    "activeChecksums": "27/27",
+    "maxConfiguredAttempts": 3,
+    "maxObservedAttempts": 2,
+    "retroactiveFullHistoricalCertification": false
+  },
+  "temporaryCleanup": {
+    "removedLocalValidationFiles": [
+      ".tmp-cashback-final-consolidate.mjs",
+      ".tmp-cashback-final-lint-preexisting.json",
+      ".tmp-cashback-final-local-build.json",
+      ".tmp-cashback-final-local-focused.json",
+      ".tmp-cashback-final-local-full.json",
+      ".tmp-cashback-final-local-lint-global.json",
+      ".tmp-cashback-final-local-lint-scope.json",
+      ".tmp-cashback-final-local-prisma-generate.json",
+      ".tmp-cashback-final-local-prisma-validate.json",
+      ".tmp-cashback-final-local-results.json",
+      ".tmp-cashback-final-local-typescript.json",
+      ".tmp-cashback-final-local-validation.mjs",
+      ".tmp-cashback-final-migration-hashes.json",
+      ".tmp-cashback-final-preservation.json"
+    ],
+    "removedLocalValidationCount": 14,
+    "priorExecutionFilesConfirmedAbsent": [
+      ".tmp-cashback-scenario8-corrected.config.mts",
+      ".tmp-cashback-scenario8-corrected.mjs",
+      ".tmp-cashback-scenario8-corrected-journal.json",
+      ".tmp-cashback-scenario8-v2-journal.json",
+      ".tmp-cashback-scenario8-v2-execution.lock",
+      ".tmp-cashback-fingerprint-audit.mjs"
+    ],
+    "remainingExecutionTemporaries": 0
+  },
+  "processesAfter": {
+    "projectTestBuildServerNodeProcesses": 0
+  },
+  "gitDiffCheck": "PASS",
+  "readiness": {
+    "review": true,
+    "allGlobalChecksGreen": false,
+    "commit": "Requires review and careful selection of accumulated worktree; global lint has preexisting errors",
+    "production": false
+  }
+}

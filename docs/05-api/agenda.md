@@ -3,7 +3,7 @@
 Serviços administrativos em `src/lib/agenda`, com Prisma injetável via
 `createAgendaServices(client)`. Somente a fachada `production.ts` importa o
 singleton. Os handlers usam a fachada e os parâmetros assíncronos do Next 16.
-Não há interface nova nesta entrega.
+A interface operacional da Subfase C usa esses contratos em `/dashboard?view=agenda`.
 
 ## Pré-requisito estrutural
 
@@ -211,7 +211,118 @@ A migration nova e a Subfase B ainda precisam de validação PostgreSQL real
 separada; testes de mocks não substituem comprovação de locks/rollback no banco.
 Nenhum banco foi acessado para esta implementação. A migration não foi aplicada.
 
-Interface, notificações WhatsApp/e-mail/push, agenda pública/mobile, lista de
+Notificações WhatsApp/e-mail/push, agenda pública/mobile, lista de
 espera, recorrência, múltiplos profissionais por Appointment, cashback, configuração
 visual/publicação de jornada e novos relatórios financeiros ficam para fases
 posteriores. Nenhuma dependência nova é necessária.
+
+## Subfase C — preview e interface operacional
+
+`POST /api/agenda/appointments/preview` é uma consulta autenticada, sem
+`Idempotency-Key`, sem reserva e sem escritas em qualquer tabela. Tenant e
+identidade vêm exclusivamente da sessão. O corpo tem limite de 64 KiB.
+
+Os modos explícitos são `CREATE` e `EDIT`. Ambos recebem `professionalId`,
+`date`, `time`, `offsetMinutes` opcional, `customer` e `items` nos formatos da
+criação. `EDIT` também exige `appointmentId` e `expectedVersion`. Não aceita
+preços, duração manual, identidade, tenant, notas ou motivo de mutação.
+
+A consulta reutiliza autorização, snapshots, composição, cálculo inteiro de
+centavos, duração, timezone/DST e disponibilidade da operação definitiva.
+Na edição, revalida estado, versão, fuso e permissão, exige reserva ativa e
+exclui somente as ocupações ativas do próprio atendimento da busca de conflito.
+Assistente não revisa atendimento com duração ajustada. Barbeiro não edita.
+
+O DTO inclui modo, vínculo/versão na edição, profissional, timezone, início/fim
+ISO, duração calculada, subtotal/total em centavos, itens e componentes com
+preços e durações, e `available: true`. Não expõe contato, auditoria ou dados
+internos. Disponibilidade é consultiva: criação/edição continuam recalculando e
+revalidando tudo na transação. Um conflito posterior ao preview retorna 409.
+
+A interface usa os tokens e componentes existentes. Dia tem grade de 15 minutos,
+cabeçalho/horários fixos e linha do instante atual; Semana apresenta sete dias
+consecutivos com acesso à grade diária; Lista funciona também no celular.
+Horários inexistentes por DST não são inventados; horas repetidas têm instantes
+e offsets distintos. Sem calendário publicado não se oferece disponibilidade.
+
+Criação e edição exigem “Resumo da seleção” obtido no servidor antes de salvar,
+com aviso explícito de revalidação. Alterar a seleção invalida o preview.
+Não há cliente anônimo sem nome: o contrato WALK_IN exige identificação textual.
+Buscas de clientes usam o bootstrap real, mínimo de três caracteres e até 20
+resultados. A agenda carrega todas as páginas dos dias exibidos.
+
+Confirmação, início, cancelamento, falta, bloqueio/liberação e envio ao Checkout
+usam versão e chaves reais. Resposta incerta bloqueia a edição até repetir a
+mesma intenção/chave. Não há conclusão otimista, cancelamento financeiro pela
+Agenda nem reserva feita pelo preview. A venda vinculada é recuperada pelo GET
+existente no Checkout, via `/dashboard?view=checkout&saleId=...`.
+
+Validação local inclui preview, controllers, renderização, contratos de rotas e
+regressões da Agenda/Checkout. Verificação visual autenticada e validação real
+no PostgreSQL desta interface permanecem separadas. Nenhum banco externo é
+necessário para executar a suíte local; nenhum teste local aplica migrations.
+
+## Subfase C.1 — configuração e publicação
+
+Nova migration incremental `20261103120000_agenda_calendar_publication`.
+Não modifica as 17 migrations anteriores nem adiciona tabelas/campos ao schema.
+Rascunhos são agregados completos e imutáveis, auditados na criação. Editar é
+`POST` de uma nova revisão completa, com `sourceCalendarId`; não há PATCH/DELETE.
+A origem é tenant-safe e conferida também pelo guard de auditoria do banco.
+
+Somente BARBERSHOP_OWNER acessa:
+
+- `GET /api/agenda/calendars?page=1&pageSize=20`
+- `POST /api/agenda/calendars`
+- `GET /api/agenda/calendars/[id]`
+- `POST /api/agenda/calendars/[id]/publish`
+
+Criação exige `scope` SHOP/PROFESSIONAL, profissional apenas no segundo caso,
+`date`, `time`, `offsetMinutes` opcional, `reason`, `week` com os sete dias
+explícitos (0=domingo) e `exceptions`. Dia fechado tem `windows: []`.
+Cada janela usa `startMinute`/`endMinute`; fim 1440 é permitido. Janelas semanais
+admitem `validFrom`/`validUntil` civis; ausência de validFrom usa a data de início.
+Cada exceção tem `date`, `reason`, kind CLOSED (sem janelas) ou REPLACE_WINDOWS
+(substitui o dia, com janelas). Limites: 12 janelas/dia e 100 exceções, 64 KiB.
+Sobreposição e intervalos inválidos são recusados na validação e pelo banco.
+
+Publicação exige `expectedRevision` da última publicação do escopo (zero se
+nenhuma), motivo e `acknowledgeImpact`. Transação Serializable, advisory lock
+por tenant/escopo/profissional, retry limitado já existente e idempotência.
+O banco exige expectedRevision na auditoria antes da alteração. Publicação e
+supersessão têm auditorias próprias de antes/depois, composição integral e
+autor proprietário revalidado; autor não é inferido do criador histórico.
+
+Só é permitido encerrar uma publicação ainda aberta, uma única vez. A vigência
+da sucessora deve avançar a última publicação e, na substituição, não pode ser
+retroativa. Publicações já delimitadas não são reprogramadas. Uma vigência
+futura pode ser publicada antecipadamente; não fica disponível antes do início.
+O banco exige o sucessor exato na mesma transação para aceitar o encerramento.
+Não existe backfill, reabertura de publicação ou atualização genérica histórica.
+
+A composição é selada quando seu evento de auditoria é inserido: não se pode
+anexar filhos depois, inclusive após SET CONSTRAINTS IMMEDIATE. Filhos só podem
+ser inseridos durante a criação do agregado na transação raiz. Guards de UPDATE
+e DELETE dos filhos e de DELETE do calendário continuam intactos.
+
+Sem calendário profissional aplica-se o geral; quando há ambos, usa-se a
+interseção. Um calendário profissional não amplia um dia geral fechado.
+O bootstrap inclui segmentos de vigência do dia para não antecipar horários de
+uma publicação que começa no meio do dia. A UI desabilita períodos indisponíveis,
+confere a duração inteira e conserva mensagens seguras do servidor. O backend
+continua sendo a autoridade final para preview e gravação.
+
+Configuração visual: `/dashboard/configuracoes/horarios-agenda`. Editor semanal,
+cópia entre dias, dias fechados, exceções, resumo e confirmação de publicação.
+Avisos conferem até 200 atendimentos futuros; acima disso a conferência é
+explicitamente parcial. O proprietário precisa confirmar o alerta. Nenhum
+atendimento, snapshot, ocupação ou vínculo financeiro existente é alterado.
+
+Validação PostgreSQL posterior (não executada na implementação):
+`tests/integration/agenda-calendars-postgres.test.ts` é opt-in, exige migration
+C.1 previamente aplicada sob autorização separada e checksum exato. Usa somente
+AGENDA_C1_POSTGRES_URL explícita no host descartável autorizado, jamais fallback
+DATABASE_URL ou singleton. Não executa migrations ou DDL. Cenários comuns
+terminam em ROLLBACK; a disputa entre dois clientes retém apenas o tenant com
+prefixo AGENDA_C1_RUNTIME_TEST, inventariado ao final e descartado com a branch.
+Interface autenticada e PostgreSQL real ainda precisam dessa validação separada.
