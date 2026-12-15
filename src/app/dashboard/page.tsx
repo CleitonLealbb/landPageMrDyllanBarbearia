@@ -20,7 +20,8 @@ const dashboardViews: readonly ViewKey[] = [
 ]
 
 export default function DashboardPage() {
-  const requestedView = useSearchParams()?.get("view") ?? null
+  const searchParams = useSearchParams()
+  const requestedView = searchParams?.get("view") ?? null
   const role = useDashboardRole()
   const view: ViewKey = requestedView && dashboardViews.includes(requestedView as ViewKey) ? requestedView as ViewKey : role === "BARBERSHOP_OWNER" ? "dashboard" : "agenda"
 
@@ -29,7 +30,7 @@ export default function DashboardPage() {
   return (
     <>
             {view === "agenda" && <div><AgendaView/></div>}
-            {view === "checkout" && <div><CheckoutView/></div>}
+            {view === "checkout" && <div><CheckoutView agendaSaleId={searchParams?.get("saleId") ?? undefined}/></div>}
             {view === "clientes" && <div><CustomerView/></div>}
             {view === "estoque" && <div><EstoqueView/></div>}
             {view === "marketing" && <div><MarketingView/></div>}

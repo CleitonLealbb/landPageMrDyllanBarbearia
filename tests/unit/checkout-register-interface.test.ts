@@ -12,7 +12,7 @@ vi.mock("@/components/ui/sidebar", () => ({ SidebarTrigger: () => createElement(
 
 const row: Register = { id: "register", name: "Recepção", active: true, hasOpenSession: false, openSession: null }
 function bootstrap(role: Role = "BARBERSHOP_OWNER"): Bootstrap {
-  return { operator: { id: "operator", name: "Operador", role, professionalId: null, permissions: { sell: true, cash: role !== "BARBER", discount: role === "BARBERSHOP_OWNER", cancel: role === "BARBERSHOP_OWNER" } }, services: [], packages: [], professionals: [], customers: [], products: [], cashRegisters: [], openSessions: [] }
+  return { timezone: "America/Cuiaba", city: "Cuiab\u00e1", operator: { id: "operator", name: "Operador", role, professionalId: null, permissions: { sell: true, cash: role !== "BARBER", discount: role === "BARBERSHOP_OWNER", cancel: role === "BARBERSHOP_OWNER" } }, services: [], packages: [], professionals: [], customers: [], products: [], cashRegisters: [], openSessions: [] }
 }
 describe("Configuração de caixas e atualização do Checkout", () => {
   it("configurações têm acesso real a Caixa e PDV", () => {

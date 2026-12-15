@@ -1,0 +1,27 @@
+/* Scoped status semantics; no changes to the SaaS theme or grid surfaces.
+   Status text uses the theme's card foreground, not a low-contrast tinted text.
+   Orange/red reuse theme tokens; new semantic hues are declared only here. */
+.card {
+  --appointment-contrast: 0 0% 100%;
+  color: hsl(var(--card-foreground));
+  border-color: hsl(var(--appointment-tone) / .55);
+  background: linear-gradient(hsl(var(--appointment-tone) / .08), hsl(var(--appointment-tone) / .08)), hsl(var(--card));
+  box-shadow: inset 3px 0 0 hsl(var(--appointment-tone));
+}
+.scheduled { --appointment-tone: 215 70% 42%; }
+.confirmed { --appointment-tone: var(--primary); --appointment-contrast: var(--primary-foreground); }
+.inProgress { --appointment-tone: 270 55% 42%; }
+.completed { --appointment-tone: 145 65% 28%; }
+.canceled { --appointment-tone: var(--destructive); --appointment-contrast: var(--destructive-foreground); }
+.neutral { --appointment-tone: var(--muted-foreground); --appointment-contrast: var(--background); }
+.card:hover {
+  background: linear-gradient(hsl(var(--appointment-tone) / .12), hsl(var(--appointment-tone) / .12)), hsl(var(--card));
+}
+.card:focus-within { outline: 2px solid hsl(var(--ring)); outline-offset: -2px; }
+.badge, .badge:hover {
+  background: hsl(var(--appointment-tone));
+  color: hsl(var(--appointment-contrast));
+  border-color: transparent;
+}
+/* Overlap adds an orange perimeter; the inset stripe and badge keep status. */
+.overlap { border-color: hsl(var(--primary)); }

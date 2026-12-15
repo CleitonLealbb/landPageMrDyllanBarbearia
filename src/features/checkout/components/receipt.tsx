@@ -10,6 +10,7 @@ import { CartAdjustments } from "./cart-adjustments"
 import styles from "./receipt.module.css"
 import { displayName } from "../display"
 import { Payments, FinalizeAction } from "./payments"
+import { CashbackPanel } from "./cashback-panel"
 import { estimate, methodLabel, money } from "../helpers"
 import { draftTipValue } from "../pending-draft"
 import type { CheckoutController, CheckoutState } from "../controller"
@@ -36,7 +37,7 @@ export function Receipt({ state, controller, mobile = false, onEdit }: { state: 
     </header>
     <div className={`${styles.scrollArea} min-h-0 min-w-0 flex-1 space-y-3 overflow-y-auto p-3 sm:p-4`} data-testid="receipt-scroll-area">
       {sale?.status === "PAID" && <p role="status" className="rounded-lg border border-primary/25 bg-primary/5 p-3 text-xs text-primary">Venda finalizada com sucesso.</p>}
-      {discarded && <section className="space-y-2 rounded-lg border border-border bg-muted/30 p-3 text-xs" aria-label="Descarte da comanda"><p role="status">Comanda descartada. Nenhuma movimentação financeira foi realizada.</p>{closedReason && <p className="break-words"><span className="font-medium">Motivo: </span>{closedReason}</p>}{closedBy && <p><span className="font-medium">Responsável: </span>{displayName(closedBy, "Operador")}</p>}{closedAt && <p><span className="font-medium">Horário: </span><time dateTime={closedAt}>{new Date(closedAt).toLocaleString("pt-BR")}</time></p>}</section>}
+      {discarded && <section className="space-y-2 rounded-lg border border-border bg-muted/30 p-3 text-xs" aria-label="Descarte da comanda"><p role="status">Comanda descartada. Nenhuma movimentação financeira foi realizada.</p>{closedReason && <p className="break-words"><span className="font-medium">Motivo: </span>{closedReason}</p>}{closedBy && <p><span className="font-medium">Responsável: </span>{displayName(closedBy, "Operador")}</p>}{closedAt && <p><span className="font-medium">Horário: </span><time dateTime={closedAt}>{new Intl.DateTimeFormat("pt-BR", { timeZone: data.timezone, dateStyle: "short", timeStyle: "short" }).format(new Date(closedAt))}</time></p>}</section>}
       {closure === "CANCELED" && <p role="status" className="rounded-lg border border-destructive/25 bg-destructive/5 p-3 text-xs text-destructive">Venda cancelada. Os lançamentos aplicáveis foram revertidos.</p>}
       {state.editing && <p role="status" className="rounded-lg border border-primary/25 p-3 text-xs">Comanda PENDING em edição. Alterações ainda não salvas; os totais abaixo são estimados.</p>}
       <CustomerPicker state={state} controller={controller} />
@@ -45,6 +46,7 @@ export function Receipt({ state, controller, mobile = false, onEdit }: { state: 
       <CartAdjustments state={state} controller={controller} />
 
 
+      {sale && <CashbackPanel key={`${sale.id}:${sale.version}`} state={state} controller={controller} />}
       {sale?.status === "PENDING" && <Payments state={state} controller={controller} />}
       {sale && <section className="space-y-3 border-t border-border/60 pt-4" aria-label="Ações da venda">
 
@@ -59,6 +61,7 @@ export function Receipt({ state, controller, mobile = false, onEdit }: { state: 
         <div className="flex justify-between gap-3 text-muted-foreground"><dt>Subtotal produtos</dt><dd className="shrink-0 tabular-nums text-foreground">{money(productsSubtotal)}</dd></div>
         <div className="flex justify-between gap-3 text-primary"><dt>Desconto</dt><dd className="shrink-0 tabular-nums">− {money(sale?.discountCents ?? preview.discountCents)}</dd></div>
         <div className="flex justify-between gap-3 text-muted-foreground"><dt>Gorjeta</dt><dd className="shrink-0 tabular-nums text-foreground">+ {money(sale?.tipCents ?? preview.tipCents)}</dd></div>
+        {sale && (state.cashback || sale.cashbackSettlement) && <><div className="flex justify-between gap-3"><dt>Cashback utilizado</dt><dd>− {money(sale.cashbackSettlement?.usedCents ?? state.cashback?.usedCents ?? 0)}</dd></div><div className="flex justify-between gap-3"><dt>Valor financeiro a pagar</dt><dd>{money(sale.totalCents - (sale.cashbackSettlement?.usedCents ?? state.cashback?.usedCents ?? 0))}</dd></div></>}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2"><dt className="text-[11px] font-semibold uppercase tracking-wider">{sale ? "Total confirmado" : "Total estimado"}</dt><dd className="text-xl font-bold tracking-tight text-primary">{invalid && !sale ? "—" : money(sale?.totalCents ?? preview.totalCents)}</dd></div>
       </dl>
       {!sale && <div className="space-y-1.5"><Button className="h-auto min-h-11 w-full whitespace-normal py-2 rounded-lg text-xs font-semibold" disabled={!editable || !state.lines.length || invalid} onClick={() => { void controller.create() }}>{state.busy ? "Processando…" : state.editing ? "Salvar alterações e voltar ao pagamento" : "Criar comanda e ir ao pagamento"}</Button>{state.editing ? <Button variant="outline" className="w-full" disabled={locked} onClick={() => controller.cancelEdit()}>Cancelar alterações</Button> : <Button variant="ghost" className="w-full text-xs text-destructive" disabled={!editable} onClick={() => { if (state.lines.length) setClearOpen(true); else controller.clearCart() }}>Limpar comanda</Button>}<p className="text-[10px] leading-relaxed text-muted-foreground">O servidor recalcula preços, composição, desconto e gorjeta. O pagamento usa o total confirmado pelo servidor.</p></div>}

@@ -1,3 +1,4 @@
+import { customerSearch, customerNameSelect } from "@/lib/customers/profile"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { db, owner, role, setupCheckout } from "../setup/checkout"
 const { session } = vi.hoisted(() => ({ session: vi.fn() }))
@@ -18,6 +19,18 @@ beforeEach(() => {
   db.barbershopCustomer.findMany.mockResolvedValue([{ id: "customer", customerAccount: { name: "Maria", email: "SECRET", passwordHash: "SECRET" }, internalNotes: "SECRET" }])
 })
 describe("Bootstrap tenant-safe do Checkout", () => {
+  it("usa Brasília confirmada no tenant e mantém Nova Xavantina mesmo quando a sugestão geográfica é Cuiabá", async () => {
+    db.barbershop.findFirst.mockResolvedValue({ timezone: "America/Sao_Paulo", address: "Endereço cadastrado" })
+    db.checkoutAuditEvent.findFirst.mockResolvedValue({ metadata: {
+      after: { address: "Endereço cadastrado", timezone: "America/Sao_Paulo" },
+      location: { city: "Nova Xavantina", region: "Mato Grosso", country: "BR", timezone: "America/Cuiaba" },
+      operationalTimezone: "America/Sao_Paulo", timezoneSelection: "OWNER",
+    } })
+    const response = await GET(request()), body = await response.json()
+    expect(response.status).toBe(200)
+    expect(body).toMatchObject({ timezone: "America/Sao_Paulo", city: "Nova Xavantina" })
+    expect(db.barbershop.update).not.toHaveBeenCalled()
+  })
   it.each(["cashRegister", "cashSession", "product"] as const)("reproduz tabela ausente (P2021) em %s sem ocultar falha ou expor detalhes", async model => {
     // Same structured Prisma failure observed locally, not an arbitrary Error(500).
     db[model].findMany.mockRejectedValueOnce(new Prisma.PrismaClientKnownRequestError("SECRET SQL credentials", { code: "P2021", clientVersion: "6.6.0", meta: { modelName: model, table: "private_table" } }))
@@ -86,7 +99,7 @@ describe("Bootstrap tenant-safe do Checkout", () => {
   })
   it("normaliza busca, limita a 20 e não expõe informação privada", async () => {
     await GET(request("?customerQuery=%20Maria%20%20Silva%20"))
-    expect(db.barbershopCustomer.findMany).toHaveBeenCalledWith(expect.objectContaining({ take: 20, where: { barbershopId: "shop", status: "ACTIVE", customerAccount: { name: { contains: "Maria Silva", mode: "insensitive" } } }, select: { id: true, customerAccount: { select: { name: true } } } }))
+    expect(db.barbershopCustomer.findMany).toHaveBeenCalledWith(expect.objectContaining({ take: 20, where: { barbershopId: "shop", status: "ACTIVE", ...customerSearch("Maria Silva") }, select: customerNameSelect }))
   })
   it("consulta somente registros ativos; caixa pertence ao tenant e está ativo", async () => {
     await GET(request())

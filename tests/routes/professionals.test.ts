@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import type { Prisma } from "@prisma/client"
 
 import { prismaMock } from "../setup/prisma-mock"
 import {
@@ -36,7 +37,11 @@ const validBody = {
 function allowOwner() {
   getSessionMock.mockResolvedValue(ownerSession)
   getCurrentBarbershopMock.mockResolvedValue({ id: ownerSession.barbershopId, name: "One" })
-  prismaMock.barbershopUser.findFirst.mockResolvedValue({ id: "membership" })
+  prismaMock.barbershopUser.findFirst.mockImplementation(async (...args: unknown[]) => {
+    const { where } = args[0] as { where: { user?: unknown } }
+    return where.user ? null : { id: "membership" }
+  })
+  prismaMock.$transaction.mockImplementation(async (...args: unknown[]) => (args[0] as (db: Prisma.TransactionClient) => Promise<unknown>)(prismaMock as unknown as Prisma.TransactionClient))
 }
 
 describe("/api/professionals", () => {

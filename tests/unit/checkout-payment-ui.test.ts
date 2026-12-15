@@ -7,7 +7,7 @@ import { FinalizeAction, Payments } from "@/features/checkout/components/payment
 import type { Bootstrap, Method, PaymentDraft, Sale } from "@/features/checkout/types"
 
 function fixture(): Bootstrap {
-  return { operator: { id: "operator", name: "Operador", role: "BARBERSHOP_OWNER", professionalId: null, permissions: { sell: true, cash: true, discount: true, cancel: true } }, services: [], packages: [], professionals: [], products: [], customers: [], cashRegisters: [{ id: "register", name: "Recepção" }], openSessions: [{ id: "session", cashRegisterId: "register", status: "OPEN" }] }
+  return { timezone: "America/Cuiaba", city: "Cuiab\u00e1", operator: { id: "operator", name: "Operador", role: "BARBERSHOP_OWNER", professionalId: null, permissions: { sell: true, cash: true, discount: true, cancel: true } }, services: [], packages: [], professionals: [], products: [], customers: [], cashRegisters: [{ id: "register", name: "Recepção" }], openSessions: [{ id: "session", cashRegisterId: "register", status: "OPEN" }] }
 }
 function payment(id: string, method: Method, amount: string, change: Partial<PaymentDraft> = {}): PaymentDraft {
   return { id, method, amount, received: method === "CASH" ? amount : "", confirmed: false, amountMode: "AUTO", receivedMode: "AUTO", ...change }

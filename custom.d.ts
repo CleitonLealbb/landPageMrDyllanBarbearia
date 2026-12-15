@@ -1,12 +1,12 @@
 declare module "*.svg"{
-  const value: any;
+  const value: string;
   export default value;
 }
 declare module "*.webp"{
-  const value: any;
+  const value: import("next/image").StaticImageData;
   export default value;
 }
 declare module "*.png"{
-  const value: any;
+  const value: import("next/image").StaticImageData;
   export default value;
 }

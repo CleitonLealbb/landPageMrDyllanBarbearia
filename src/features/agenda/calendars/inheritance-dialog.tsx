@@ -1,0 +1,11 @@
+import { operationalTimezoneName } from "@/lib/operational-timezones"
+import { Button } from "@/components/ui/button"
+import { Field } from "@/features/checkout/components/fields"
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { WeekPreview } from "./week-editor"
+import type { OperatingHoursController } from "./operating-controller"
+import type { HoursState } from "./operating-types"
+export function InheritanceDialog({ state: s, controller: c }: { state: HoursState; controller: OperatingHoursController }) {
+  const intent = s.inheritance
+  return <Dialog open={!!intent} onOpenChange={open => { if (!open) c.dismissInheritance() }}><DialogContent className="max-h-[90dvh] overflow-y-auto"><DialogHeader><DialogTitle>Voltar a usar o horário geral</DialogTitle><DialogDescription>A personalização será encerrada somente após a confirmação do servidor. Todo o conteúdo e o histórico serão preservados.</DialogDescription></DialogHeader>{intent && <form className="space-y-4" onSubmit={event => { event.preventDefault(); void c.confirmInheritance() }}><p className="font-semibold">{intent.professionalName}</p><p className="text-sm">Início da herança: ao confirmar, em {new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: intent.general.timezone }).format(new Date(intent.requestedAt))} · {operationalTimezoneName(intent.general.timezone)}. O instante efetivo será confirmado pelo servidor.</p><p className="text-sm">Horário geral da barbearia · revisão {intent.general.revision}. As exceções, bloqueios e atendimentos existentes continuam sendo respeitados.</p><WeekPreview week={intent.general.week} /><Field label="Motivo do retorno ao horário geral" required maxLength={500} value={intent.reason} disabled={c.locked()} onChange={e => c.inheritanceReason(e.target.value)} /><DialogFooter><Button type="button" variant="ghost" disabled={s.busy || s.uncertain} onClick={() => c.dismissInheritance()}>Manter personalização</Button>{s.uncertain && <Button type="button" disabled={s.busy} onClick={() => { void c.retry() }}>Repetir a mesma operação</Button>}<Button type="submit" disabled={c.locked() || !intent.reason.trim()}>{s.busy ? "Processando…" : "Confirmar retorno"}</Button></DialogFooter></form>}</DialogContent></Dialog>
+}

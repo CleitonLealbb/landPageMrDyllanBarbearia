@@ -651,7 +651,8 @@ const SidebarMenuAction = React.forwardRef<
             "data-[state=open]:opacity-100",
             "peer-data-[active=true]/menu-button:text-accent",
             "md:opacity-0",
-          ]
+          ],
+        className
       )}
       {...props}
     />
@@ -686,10 +687,9 @@ const SidebarMenuSkeleton = React.forwardRef<
     showIcon?: boolean
   }
 >(({ className, showIcon = false, ...props }, ref) => {
-  // Random width between 50 to 90%.
-  const width = React.useMemo(() => {
-    return `${Math.floor(Math.random() * 40) + 50}%`
-  }, [])
+  // Stable variation avoids render-time randomness and hydration mismatches.
+  const skeletonId = React.useId()
+  const width = `${50 + Array.from(skeletonId).reduce((sum, character) => sum + character.charCodeAt(0), 0) % 40}%`
 
   return (
     <div

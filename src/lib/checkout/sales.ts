@@ -11,7 +11,7 @@ export function createSale(client: CheckoutClient, ctx: Context, key: string, in
   return mutate(client, ctx, "sale.create", key, input, async (tx, actorId, who) => {
     const { items, tips, ...totals } = await snapshots(tx, ctx, who, input)
     const barbershopId = ctx.barbershopId
-    const sale = await tx.sale.create({ data: { ...totals, barbershopId, operatorId: actorId, customerId: input.customerId ?? null, status: "PENDING" }, select: { id: true } })
+    const sale = await tx.sale.create({ data: { ...totals, cashbackEnabled: true, barbershopId, operatorId: actorId, customerId: input.customerId ?? null, status: "PENDING" }, select: { id: true } })
     for (const { components, ...item } of items) {
       const row = await tx.saleItem.create({ data: { ...item, barbershopId, saleId: sale.id }, select: { id: true } })
       if (components.length) await tx.saleServiceComponent.createMany({ data: components.map(component => ({ ...component, barbershopId, saleItemId: row.id })) })

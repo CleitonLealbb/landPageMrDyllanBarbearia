@@ -139,7 +139,8 @@ describe("Checkout: finalização", () => {
     expect(db.payment.create).not.toHaveBeenCalled(); expect(db.sale.updateMany).not.toHaveBeenCalled()
   })
   it("caixa inexistente ou fechado impede finalização", async () => {
-    db.$queryRaw.mockResolvedValueOnce([])
+    // Tenant serialization precedes the cash lock in Phase 2.
+    db.$queryRaw.mockResolvedValueOnce([{ id: "shop" }]).mockResolvedValueOnce([])
     await expect(finalizeSale(owner, "missing", "sale", finalizeInput())).rejects.toMatchObject({ status: 404 })
     db.cashSession.findFirst.mockResolvedValue(null)
     await expect(finalizeSale(owner, "closed", "sale", finalizeInput())).rejects.toMatchObject({ status: 409 })
@@ -253,10 +254,11 @@ describe("Checkout: idempotência transacional", () => {
     await createSale(other, "same-key", serviceInput())
     expect(db.checkoutIdempotency.findUnique).toHaveBeenLastCalledWith(expect.objectContaining({ where: { barbershopId_operation_key: { barbershopId: "other-shop", operation: "sale.create", key: "same-key" } } }))
   })
-  it("conflito de concorrência não repete trabalho financeiro", async () => {
+  it("aborto transitório reinicia a transação inteira, sem repetir uma etapa financeira isolada", async () => {
     db.inventoryBalance.updateMany.mockRejectedValue(knownError("P2034")); db.sale.findFirst.mockResolvedValue(productSale())
     await expect(finalizeSale(owner, "conflict", "sale", finalizeInput())).rejects.toMatchObject({ code: "P2034" })
-    expect(db.inventoryBalance.updateMany).toHaveBeenCalledOnce(); expect(db.payment.create).not.toHaveBeenCalled()
-    expect(db.$transaction).toHaveBeenCalledTimes(2)
+    expect(db.inventoryBalance.updateMany).toHaveBeenCalledTimes(3); expect(db.payment.create).not.toHaveBeenCalled()
+    // Three aborted financial attempts and three fresh replay reads per abort.
+    expect(db.$transaction).toHaveBeenCalledTimes(12)
   })
 })

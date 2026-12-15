@@ -4,6 +4,7 @@ import type { CheckoutClient } from "./client"
 import { check } from "./errors"
 import { json, presentSale, saleSelect } from "./presentation"
 import { snapshots } from "./snapshots"
+import { agendaEditSnapshots } from "./agenda-edit"
 import { lockSale, mutate } from "./transaction"
 import { editSaleSchema, type EditSaleInput } from "./validation"
 
@@ -26,7 +27,7 @@ export function editSale(client: CheckoutClient, ctx: Context, key: string, id: 
     check(!payments.length && !cash.length && !stock.length && !commissions.length && !before.payment_sale.length, 409, "Comanda possui lançamentos incompatíveis com edição.")
     // An assistant/barber cannot silently remove an owner's existing discount.
     check(canAccess(ctx.session.tenantRole, "checkout:discount") || before.discountKind === "NONE", 403, "Comanda com desconto manual exige proprietário para edição.")
-    const { items, tips, ...totals } = await snapshots(tx, ctx, who, input)
+    const { items, tips, ...totals } = before.origin === "AGENDA" ? await agendaEditSnapshots(tx, ctx, who, id, input) : await snapshots(tx, ctx, who, input)
     const removal = { removedAt: new Date(), removedById: actorId, removedReason: "Revisão da comanda PENDING" }
     await tx.saleItem.updateMany({ where: { barbershopId, saleId: id, removedAt: null }, data: removal })
     await tx.saleTip.updateMany({ where: { barbershopId, saleId: id, removedAt: null }, data: removal })

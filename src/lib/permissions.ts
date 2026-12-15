@@ -5,6 +5,9 @@ export type Role =
   | "ASSISTANT"
 
 type Permission =
+  | "benefits:read"
+  | "benefits:configure"
+  | "benefits:grant"
   | "checkout:registers"
   | "checkout:sales"
   | "checkout:cash"
@@ -32,6 +35,7 @@ const permissions: Record<Role, readonly Permission[]> = {
   ],
 
   BARBERSHOP_OWNER: [
+    "benefits:read", "benefits:configure", "benefits:grant",
     "checkout:registers",
     "checkout:sales", "checkout:cash", "checkout:cancel", "checkout:discount",
     "professionals:view",
@@ -46,7 +50,7 @@ const permissions: Record<Role, readonly Permission[]> = {
 
   BARBER: ["checkout:sales"],
 
-  ASSISTANT: ["checkout:sales", "checkout:cash"],
+  ASSISTANT: ["checkout:sales", "checkout:cash", "benefits:read"],
 }
 
 function isRole(value: unknown): value is Role {

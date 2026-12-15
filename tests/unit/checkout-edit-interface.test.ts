@@ -9,6 +9,7 @@ import { pendingDraft } from "@/features/checkout/pending-draft"
 import type { Bootstrap, Sale } from "@/features/checkout/types"
 
 const data: Bootstrap = {
+  timezone: "America/Cuiaba", city: "Cuiab\u00e1",
   operator: { id: "owner", name: "Operador", role: "BARBERSHOP_OWNER", professionalId: "pro", permissions: { sell: true, cash: true, cancel: true, discount: true } },
   services: [{ id: "service", name: "Corte atual", priceCents: 5000, durationMinutes: 40, category: null }, { id: "beard", name: "Barba", priceCents: 2000, durationMinutes: 20, category: null }],
   products: [{ id: "product", name: "Pomada", priceCents: 1000, availableQuantity: 10 }], packages: [], customers: [],

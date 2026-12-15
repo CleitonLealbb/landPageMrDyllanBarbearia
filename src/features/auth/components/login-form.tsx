@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Mail, Lock, LogIn } from "lucide-react"
@@ -60,7 +61,7 @@ export function LoginForm() {
       if (contentType && contentType.includes("application/json")) {
         data = await res.json()
       } else {
-        const text = await res.text()
+        await res.text()
         throw new Error("Resposta inválida da API")
       }
 
@@ -85,7 +86,7 @@ export function LoginForm() {
         router.push("/dashboard")
       }
       router.refresh()
-    } catch (error) {
+    } catch {
       setError("Não foi possível conectar ao servidor")
     } finally {
       setLoading(false)
@@ -96,7 +97,7 @@ export function LoginForm() {
   return (
     <div className="relative min-h-screen flex items-center justify-center">
       <div className="absolute inset-0">
-        <img
+        <Image fill unoptimized loading="eager" sizes="100vw"
           src="/imagem-bg.jpg"
           alt="Background"
           className="w-full h-full object-cover"
@@ -107,7 +108,7 @@ export function LoginForm() {
       <div className="relative z-10 w-full max-w-md bg-[#111111] rounded-2xl p-8 shadow-2xl">
         <div className="flex flex-col items-center mb-8">
           <div className="w-20 h-20 rounded-full bg-[#C2A96A] flex items-center justify-center text-4xl font-bold text-black">
-            <img
+            <Image width={48} height={48} unoptimized loading="eager"
               src="/logo.png"
               alt="Logo"
               className="w-12 h-12 mr-1"

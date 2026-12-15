@@ -1,3 +1,4 @@
+import { customerSearch } from "@/lib/customers/profile"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { db, owner, role, sale, setupCheckout } from "../setup/checkout"
 import { createCheckoutServices } from "@/lib/checkout/factory"
@@ -87,7 +88,7 @@ describe("Históricos Checkout: endpoints e isolamento", () => {
   it("busca normalizada inclui cliente cadastral e profissional histórico, sem filtro de ativo", async () => {
     await sales(req(`${query}&customerQuery=%20Maria%20%20Silva%20&professionalQuery=Nome%20antigo`))
     const call = db.sale.findMany.mock.calls[0][0]
-    expect(call).toMatchObject({ where: { AND: expect.arrayContaining([expect.objectContaining({ customer: { barbershopId: "shop", customerAccount: { name: { contains: "Maria Silva", mode: "insensitive" } } } })]) } })
+    expect(call).toMatchObject({ where: { AND: expect.arrayContaining([expect.objectContaining({ customer: { barbershopId: "shop", ...customerSearch("Maria Silva") } })]) } })
     expect(JSON.stringify(call)).toContain("professionalNameSnapshot")
     expect(JSON.stringify(call)).not.toContain('"ACTIVE"')
   })

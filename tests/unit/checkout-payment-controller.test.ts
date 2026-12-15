@@ -6,6 +6,7 @@ import type { Bootstrap, Method, Sale } from "@/features/checkout/types"
 
 function bootstrap(): Bootstrap {
   return {
+    timezone: "America/Cuiaba", city: "Cuiab\u00e1",
     operator: { id: "operator", name: "Operador", role: "BARBERSHOP_OWNER", professionalId: "professional", permissions: { sell: true, cash: true, discount: true, cancel: true } },
     services: [{ id: "service", name: "Atendimento", priceCents: 11500, durationMinutes: 30, category: null }],
     packages: [], products: [], customers: [],

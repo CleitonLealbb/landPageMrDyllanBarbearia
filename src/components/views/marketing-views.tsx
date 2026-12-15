@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 import {
@@ -202,7 +203,7 @@ function SortableMediaCard({
               preload="metadata"
             />
           ) : (
-            <img
+            <Image fill unoptimized loading="eager" sizes="100vw"
               src={item.url}
               alt={item.name}
               className="h-full w-full object-cover"
@@ -437,15 +438,8 @@ export function MarketingView() {
     )
   );
 
-  async function loadMedia() {
-    try {
-      setLoading(true);
-
-      const response =
-        await fetch(
-          "/api/tv/media"
-        );
-
+  function loadMedia() {
+    return fetch("/api/tv/media").then(async (response) => {
       if (!response.ok) {
         throw new Error(
           "Erro ao buscar mídias"
@@ -456,14 +450,19 @@ export function MarketingView() {
         await response.json();
 
       setMedia(data);
-    } catch (error) {
+    }).catch((error: unknown) => {
       console.error(
         "Erro ao carregar mídias:",
         error
       );
-    } finally {
+    }).finally(() => {
       setLoading(false);
-    }
+    });
+  }
+
+  async function reloadMedia() {
+    setLoading(true);
+    await loadMedia();
   }
 
   useEffect(() => {
@@ -624,7 +623,7 @@ export function MarketingView() {
         );
       }
 
-      await loadMedia();
+      await reloadMedia();
     } catch (error) {
       console.error(
         "Erro no upload:",
@@ -698,7 +697,7 @@ export function MarketingView() {
         );
       }
 
-      await loadMedia();
+      await reloadMedia();
     } catch (error) {
       console.error(error);
 
@@ -797,7 +796,7 @@ export function MarketingView() {
           : "Não foi possível alterar a duração."
       );
 
-      await loadMedia();
+      await reloadMedia();
     } finally {
       setDurationId(null);
     }
@@ -838,7 +837,7 @@ export function MarketingView() {
         );
       }
 
-      await loadMedia();
+      await reloadMedia();
     } catch (error) {
       console.error(
         error

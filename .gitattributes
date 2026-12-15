@@ -1,0 +1,8 @@
+prisma/migrations/20261104120000_agenda_professional_calendar_inheritance/migration.sql -text whitespace=cr-at-eol
+prisma/migrations/20261112120000_agenda_authorized_overlap/migration.sql -text whitespace=cr-at-eol
+prisma/migrations/20261124120000_customer_admin_profile/migration.sql -text whitespace=cr-at-eol
+prisma/migrations/20261125120000_customer_administrative_details/migration.sql -text whitespace=cr-at-eol
+prisma/migrations/20261126120000_customer_cashback_foundation/migration.sql -text whitespace=cr-at-eol
+prisma/migrations/20261128120000_cashback_checkout/migration.sql -text whitespace=cr-at-eol
+prisma/migrations/20261204120000_cashback_guard_alias_disambiguation/migration.sql -text whitespace=cr-at-eol
+prisma/migrations/20261204130000_cashback_sale_close_current_state/migration.sql -text whitespace=cr-at-eol

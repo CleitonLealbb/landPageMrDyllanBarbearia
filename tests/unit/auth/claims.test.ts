@@ -26,7 +26,7 @@ describe("isSessionPayload", () => {
     ["array", [superAdminSession]],
     ["tipo desconhecido", { ...ownerSession, type: "SERVICE" }],
     ["role legado", { ...ownerSession, role: "BARBERSHOP_OWNER" }],
-    ["versao ausente", (({ sessionVersion: _, ...rest }) => rest)(ownerSession)],
+    ["versao ausente", Object.fromEntries(Object.entries(ownerSession).filter(([key]) => key !== "sessionVersion"))],
     ["versao string", { ...ownerSession, sessionVersion: "4" }],
     ["versao negativa", { ...ownerSession, sessionVersion: -1 }],
     ["versao decimal", { ...ownerSession, sessionVersion: 1.5 }],

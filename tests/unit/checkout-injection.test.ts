@@ -61,7 +61,11 @@ describe("Checkout: injeção sem singleton", () => {
     db.inventoryBalance.updateMany.mockRejectedValue(knownError("P2034"))
     const { services, transaction } = root()
     await expect(services.finalizeSale(owner, "key", "sale", payInput)).rejects.toMatchObject({ code: "P2034" })
-    expect(transaction).toHaveBeenCalledTimes(2)
+    // Three whole financial attempts; each abort gets three fresh replay reads.
+    // All twelve transactions must still belong to this injected root client.
+    expect(transaction).toHaveBeenCalledTimes(12)
+    expect(db.inventoryBalance.updateMany).toHaveBeenCalledTimes(3)
+    expect(db.payment.create).not.toHaveBeenCalled()
     expect(db.$transaction).not.toHaveBeenCalled()
   })
   it("Prisma 6.6 carrega ambiente mas prioriza datasource explicitamente fornecido", () => {

@@ -6,7 +6,7 @@ export type CheckoutDatabase = Pick<Prisma.TransactionClient,
   "service" | "product" | "servicePackage" | "sale" | "saleItem" |
   "saleServiceComponent" | "saleTip" | "payment" | "inventoryBalance" |
   "inventoryMovement" | "commissionEntry" | "cashRegister" | "cashSession" |
-  "cashMovement" | "checkoutActor" | "checkoutAuditEvent" | "checkoutIdempotency">
+  "cashMovement" | "checkoutActor" | "checkoutAuditEvent" | "checkoutIdempotency" | "appointment" | "cashbackPolicyRevision" | "cashbackPolicyTarget" | "cashbackUsageTarget" | "cashbackAccount" | "cashbackLot" | "cashbackEntry" | "cashbackSale" | "cashbackRecoveryEntry">
 
 export type CheckoutClient = CheckoutDatabase & Partial<Pick<PrismaClient, "$transaction">>
 

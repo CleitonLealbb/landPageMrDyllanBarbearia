@@ -1,3 +1,4 @@
+import { previewCheckoutCashback } from "@/lib/benefits/checkout"
 import type { CheckoutClient } from "./client"
 import { openCash, currentCash, moveCash, closeCash } from "./cash"
 import { createSale, readSale } from "./sales"
@@ -10,6 +11,7 @@ import { listSales, saleHistory, listCashSessions, cashHistory } from "./history
 
 export function createCheckoutServices(client: CheckoutClient) {
   return {
+    previewCashback: previewCheckoutCashback.bind(null, client),
     createRegister: createRegister.bind(null, client),
     listRegisters: listRegisters.bind(null, client),
     updateRegister: updateRegister.bind(null, client),

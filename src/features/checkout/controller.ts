@@ -1,4 +1,5 @@
 import { CheckoutHttp, CheckoutRequestError } from "./http";
+import { financialTotal, type CashbackQuote } from "./cashback";
 import { amount, CheckoutInputError, estimate, paymentInput } from "./helpers";
 import { formatPaymentCents, paymentError, paymentRemaining, syncPaymentRemainder } from "./payment-draft";
 import { draftTipValue, financialSnapshot, pendingDraft } from "./pending-draft";
@@ -24,6 +25,9 @@ import {
 } from "@/lib/checkout/validation";
 
 export type CheckoutState = {
+  cashback?: CashbackQuote | null;
+  cashbackBusy?: boolean;
+  cashbackError?: string | null;
   editing?: boolean;
   extraTips?: { professionalId: string; amountCents: number }[];
   data: Bootstrap | null;
@@ -73,6 +77,7 @@ export class CheckoutController {
       tip: "",
       tipProfessionalId: data?.operator.professionalId ?? "",
       payments: [],
+      cashback: null, cashbackError: null,
       sale: null,
       cashResult: null,
     };
@@ -85,10 +90,26 @@ export class CheckoutController {
     };
   };
   private patch(change: Partial<CheckoutState>) {
+    if (change.sale && (change.sale.id !== this.state.sale?.id || change.sale.version !== this.state.sale?.version))
+      change = { ...change, cashback: null, cashbackError: null };
     this.state = { ...this.state, ...change };
-    if (("sale" in change || "payments" in change) && this.state.sale?.status === "PENDING")
-      this.state = { ...this.state, payments: syncPaymentRemainder(this.state.payments, this.state.sale.totalCents) };
+    if (("sale" in change || "payments" in change || "cashback" in change) && this.state.sale?.status === "PENDING")
+      this.state = { ...this.state, payments: syncPaymentRemainder(this.state.payments, financialTotal(this.state)) };
     this.listeners.forEach((listener) => listener());
+  }
+  async loadCashback(usedCents = 0) {
+    const sale = this.state.sale;
+    if (!sale?.cashbackEnabled || !sale.customerId || sale.status !== "PENDING" || this.state.busy || this.state.cashbackBusy || this.state.retry) return;
+    this.patch({ cashbackBusy: true, cashbackError: null });
+    try {
+      const result = await this.http.get<CashbackQuote>(`sales/${encodeURIComponent(sale.id)}/cashback?amountCents=${usedCents}`);
+      if (this.state.sale?.id !== sale.id || this.state.sale.version !== sale.version) return;
+      const changed = (this.state.cashback?.usedCents ?? 0) !== result.usedCents;
+      this.patch({ cashback: result, ...(changed ? { payments: this.state.payments.map(p => ({ ...p, confirmed: false, reviewRequired: p.confirmed || p.reviewRequired })) } : {}) });
+    } catch (error) {
+      if (this.state.sale?.id === sale.id && this.state.sale.version === sale.version)
+        this.patch({ cashbackError: error instanceof CheckoutRequestError ? error.message : "Não foi possível conferir o cashback. Atualize o saldo e revise antes de usar." });
+    } finally { this.patch({ cashbackBusy: false }); }
   }
   editable() {
     return !this.state.busy && !this.state.retry && (!this.state.sale || (this.state.editing === true && this.state.sale.status === "PENDING"));
@@ -293,6 +314,7 @@ export class CheckoutController {
       customers: [],
       customerSearching: false,
       payments: [],
+      cashback: null, cashbackError: null,
       discount: "",
       tip: "",
     });
@@ -340,8 +362,8 @@ export class CheckoutController {
       updated.received = change.method === "CASH" ? updated.amount : "";
     }
     if ("received" in change) { updated.received = change.received!; updated.receivedMode = "MANUAL"; }
-    const payments = syncPaymentRemainder(this.state.payments.map(payment => payment.id === id ? updated : payment), this.state.sale.totalCents);
-    const error = change.confirmed ? paymentError(payments, this.state.sale.totalCents, id) : null;
+    const payments = syncPaymentRemainder(this.state.payments.map(payment => payment.id === id ? updated : payment), financialTotal(this.state));
+    const error = change.confirmed ? paymentError(payments, financialTotal(this.state), id) : null;
     this.patch({ payments: payments.map(payment => payment.id === id && change.confirmed && !error ? { ...payment, confirmed: true, reviewRequired: false } : payment), error });
   }
   addPayment(method: Method = "PIX") {
@@ -351,7 +373,7 @@ export class CheckoutController {
       this.state.sale?.status === "PENDING" &&
       this.state.payments.length < 20
     ) {
-      const remaining = paymentRemaining(this.state.payments, this.state.sale.totalCents);
+      const remaining = paymentRemaining(this.state.payments, financialTotal(this.state));
       if (remaining === null) { this.patch({ error: "Confira os valores informados antes de adicionar outro pagamento." }); return; }
       const value = formatPaymentCents(remaining);
       this.patch({
@@ -375,7 +397,7 @@ export class CheckoutController {
     if (this.state.busy || this.state.retry || this.state.sale?.status !== "PENDING") return;
     const current = this.state.payments.find(payment => payment.id === id);
     if (!current || current.confirmed) return;
-    const remaining = paymentRemaining(this.state.payments, this.state.sale.totalCents, id);
+    const remaining = paymentRemaining(this.state.payments, financialTotal(this.state), id);
     if (remaining === null) { this.patch({ error: "Confira os valores dos outros pagamentos antes de usar o restante." }); return; }
     this.patch({ error: null, payments: this.state.payments.map(payment => payment.id === id ? { ...payment, amount: formatPaymentCents(remaining), amountMode: "AUTO" } : payment) });
   }
@@ -461,7 +483,7 @@ export class CheckoutController {
       session = s.data?.openSessions.find(
         (c) => c.cashRegisterId === s.registerId,
       );
-    if (s.busy || s.retry || s.editing || s.sale?.status !== "PENDING") return;
+    if (s.busy || s.cashbackBusy || (s.cashbackError && s.cashback) || s.retry || s.editing || s.sale?.status !== "PENDING") return;
     try {
       if (!session)
         throw new CheckoutInputError(
@@ -470,7 +492,8 @@ export class CheckoutController {
       const input = finalizeSchema.parse({
         cashSessionId: session.id,
         expectedVersion: s.sale.version,
-        payments: paymentInput(s.payments, s.sale.totalCents),
+        payments: paymentInput(s.payments, financialTotal(s)),
+        ...(s.cashback ? { cashback: { amountCents: s.cashback.usedCents, fingerprint: s.cashback.fingerprint } } : {}),
       });
       const saleId = s.sale.id;
       await this.mutate(async () => {
@@ -484,6 +507,8 @@ export class CheckoutController {
         });
         await this.refresh();
       });
+      if (this.state.status === 409 && this.state.sale?.status === "PENDING" && s.cashback)
+        this.patch({ cashbackError: "Os dados mudaram. Confira o cashback novamente antes de finalizar." });
     } catch (error) {
       this.fail(error);
     }
@@ -542,6 +567,7 @@ export class CheckoutController {
         this.patch({
           sale,
           payments: [],
+      cashback: null, cashbackError: null,
           notice: "Comanda descartada. Nenhuma movimentação financeira foi realizada.",
         });
       });
@@ -720,6 +746,7 @@ export class CheckoutController {
       customer: null,
       customers: [],
       payments: [],
+      cashback: null, cashbackError: null,
       discount: "",
       tip: "",
       error: null,

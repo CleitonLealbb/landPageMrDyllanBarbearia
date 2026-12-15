@@ -1,0 +1,2145 @@
+{
+  "date": "2026-12-09",
+  "branch": "feat/agenda-operacional",
+  "head": "f7e3fb9b86345de46a360317b87004b69ddd98cc",
+  "totalFiles": 326,
+  "groupCounts": {
+    "production": 168,
+    "tests": 117,
+    "migrations": 10,
+    "schema": 1,
+    "documentation": 29,
+    "scripts": 1,
+    "configuration": 0
+  },
+  "groups": {
+    "production": [
+      {
+        "status": "??",
+        "path": "src/app/api/agenda/appointments/preview/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/agenda/calendars/[id]/publish/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/agenda/calendars/[id]/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/agenda/calendars/professionals/[id]/inherit/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/agenda/calendars/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/agenda/local-time/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/benefits/cashback/policies/[id]/publish/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/benefits/cashback/policies/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/benefits/cashback/preview/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/checkout/sales/[id]/cashback/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/company/location/preview/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/company/location/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/customers/[id]/benefits/grants/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/customers/[id]/benefits/lots/[lotId]/expire/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/customers/[id]/benefits/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/customers/[id]/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/customers/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/customers/search/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/api/professionals/identity/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/app/api/professionals/route.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/dashboard/configuracoes/beneficios/page.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/app/dashboard/configuracoes/horarios-agenda/page.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/app/dashboard/page.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/components/layout/nav-main.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/components/layout/nav-secondary.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/components/ui/card.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/components/ui/dialog.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/components/views/agenda-views.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/components/views/perfil-empresa-views.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/appointment-appearance.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/appointment-checkout.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/appointment-lanes.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/calendars/calendar-manager.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/calendars/compact-week.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/calendars/draft-session.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/calendars/exceptions-editor.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/calendars/inheritance-dialog.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/calendars/operating-controller.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/calendars/operating-dialogs.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/calendars/operating-helpers.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/calendars/operating-history.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/calendars/operating-hours-screen.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/calendars/operating-summary.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/calendars/operating-types.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/calendars/professional-hours.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/calendars/types.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/calendars/week-editor.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/agenda-grid.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/agenda-list.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/agenda-screen.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/agenda.module.css",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/appointment-card.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/appointment-catalog.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/appointment-customer.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/appointment-form.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/appointment-status.module.css",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/block-form.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/civil-time-choice.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/details.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/feedback.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/overlap-confirmation.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/pending-appointment.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/register-customer.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/components/toolbar.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/controller.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/current-time.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/grid-geometry.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/helpers.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/http.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/overlap-contract.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/pending-presentation.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/reconciliation.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/types.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/agenda/use-cancellation-close.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/benefits/api.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/benefits/components/customer-benefits.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/benefits/components/policy-fields.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/benefits/components/policy-settings.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/benefits/components/policy-simulation.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/benefits/components/policy-usage.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/benefits/policy-form.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/checkout/cashback.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/features/checkout/components/cash-panel.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/checkout/components/cashback-panel.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/features/checkout/components/checkout-screen.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/features/checkout/components/payments.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/features/checkout/components/receipt.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/features/checkout/controller.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/features/checkout/types.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/company/company-profile.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/company/location-fields.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/company/location-selection.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/customers/api.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/customers/components/customer-additional-fields.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/customers/components/customer-cpf-field.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/customers/components/customer-form-dialog.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/customers/components/customer-form.module.css",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/customers/components/customer-relationship.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/features/customers/components/customer-view.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/customers/cpf.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/customers/form.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/customers/relationship.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/customers/types.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/customers/use-dialog-viewport.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/features/professionals/components/professionals-top.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/features/professionals/components/professionals-view.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/features/professionals/team.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/features/settings/components/settings-view.tsx",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/features/settings/settings-cards.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/agenda/appointments.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/agenda/authorization.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/agenda/availability.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/agenda/bootstrap-diagnostic.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/agenda/calendar-draft-metadata.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/agenda/calendar-validation.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/agenda/calendars.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/agenda/checkout.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/agenda/client.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/agenda/company-location.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/agenda/dates.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/agenda/errors.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/agenda/factory.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/agenda/foundation.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/agenda/http.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/agenda/local-time.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/agenda/overlap-availability.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/agenda/overlap.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/agenda/presentation.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/agenda/preview.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/agenda/production.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/agenda/queries.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/agenda/snapshots.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/agenda/transaction.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/agenda/validation.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/benefits/calculations.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/benefits/checkout-calculations.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/benefits/checkout.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/benefits/client.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/benefits/http.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/benefits/services.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/benefits/transaction.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/benefits/validation.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/brazil-states.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/checkout/bootstrap.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/checkout/cancellation.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/checkout/client.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/checkout/factory.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/checkout/finalization.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/checkout/history.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/checkout/presentation.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/checkout/production.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/checkout/sales.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/checkout/transaction.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/checkout/validation.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/customers/details.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/customers/http.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/customers/profile.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/customers/retry.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/customers/search.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/customers/services.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/customers/validation.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/operational-timezones.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "src/lib/permissions.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/professionals/diagnostic.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/professionals/http.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/professionals/management.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/professionals/request.ts",
+        "group": "production",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "src/lib/tenant-location.ts",
+        "group": "production",
+        "staged": false
+      }
+    ],
+    "tests": [
+      {
+        "status": "??",
+        "path": "tests/fixtures/agenda-migrations-before-c1.json",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/fixtures/agenda-migrations-before-inheritance.json",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/fixtures/benefits-migrations-before.json",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/fixtures/cashback-checkout-migrations-before.json",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/fixtures/cashback-usage-migrations-before.json",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/fixtures/customer-migrations-before-details.json",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/integration/agenda-calendars-postgres.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/integration/agenda-inheritance-postgres.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/integration/agenda-overlap-postgres.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/integration/benefits-checkout-concurrency-postgres.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/integration/benefits-checkout-postgres.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/integration/benefits-postgres.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/integration/cashback-checkout-runtime.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/integration/cashback-concurrency-barrier.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/integration/cashback-concurrency-observer.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/integration/cashback-evidence-fingerprint.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/routes/agenda-bootstrap-diagnostic.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/routes/agenda-calendars.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/routes/agenda-inheritance.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/routes/agenda-overlap.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/routes/agenda-preview.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/routes/agenda.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/routes/benefits.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/routes/checkout-bootstrap.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/routes/checkout-cashback.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/routes/checkout-history.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/routes/company-location.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/routes/customers.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/routes/professionals-link.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/routes/professionals-request.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/routes/professionals.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/setup/agenda-interface.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/setup/agenda.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/setup/benefits.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/setup/checkout.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/setup/operating-hours.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/setup/prisma-mock.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-appointment-appearance.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-appointment-card.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-appointment-panel.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/unit/agenda-availability-blocks.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-background-refresh.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/unit/agenda-barber-migration.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-calendar-draft-metadata.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-calendar-migration.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-calendar-ui.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-calendars.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-cancellation-close.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-checkout-actions.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-create-ui-complement.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-current-time.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-draft-selection.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-edit-reason.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-grid-presentation.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-grid-scroll.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-grid-selection.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-history-navigation.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-inheritance-migration.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-inheritance-ui.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-inheritance.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-interface.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-operating-hours.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-overlap-confirmation-flow.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-overlap-interface.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-overlap-migration.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-overlap.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-preview.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/unit/agenda-schema.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/agenda-view-selector.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/benefits-calculations.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/benefits-checkout-calculations.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/benefits-checkout-interface.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/benefits-checkout-schema.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/benefits-checkout-services.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/benefits-interface.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/benefits-policy-form.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/benefits-schema.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/benefits-services.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/benefits-settings-flow.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/benefits-usage-migration.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/benefits-usage.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/cashback-checkout-runtime-fixture.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/cashback-concurrency-barrier.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/cashback-concurrency-runtime.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/cashback-evidence-fingerprint.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/cashback-fresh-neon.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/cashback-sale-close-migration.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/unit/checkout-domain.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/unit/checkout-edit-interface.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/checkout-finalization-recovery.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/unit/checkout-foundation-schema.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/unit/checkout-history-interface.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/unit/checkout-history-operations.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/unit/checkout-injection.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/unit/checkout-interface.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/unit/checkout-payment-controller.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/unit/checkout-payment-ui.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/unit/checkout-register-interface.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/company-location-ui.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/customer-agenda.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/customer-details-schema.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/customer-details-ui.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/customer-details.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/customer-modal-viewport.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/customer-modal.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/customer-relationship.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/customer-schema.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/customer-services.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/unit/owner-professional-link-schema.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/professional-agenda-visibility.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/professional-management.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/professionals-team.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/unit/service-packages-schema.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": " M",
+        "path": "tests/unit/settings-cards.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/sidebar-navigation-active.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/tenant-timezone-ui.test.ts",
+        "group": "tests",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "tests/unit/tenant-timezone.test.ts",
+        "group": "tests",
+        "staged": false
+      }
+    ],
+    "migrations": [
+      {
+        "status": "??",
+        "path": "prisma/migrations/20261103120000_agenda_calendar_publication/migration.sql",
+        "group": "migrations",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "prisma/migrations/20261104120000_agenda_professional_calendar_inheritance/migration.sql",
+        "group": "migrations",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "prisma/migrations/20261112120000_agenda_authorized_overlap/migration.sql",
+        "group": "migrations",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "prisma/migrations/20261124120000_customer_admin_profile/migration.sql",
+        "group": "migrations",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "prisma/migrations/20261125120000_customer_administrative_details/migration.sql",
+        "group": "migrations",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "prisma/migrations/20261126120000_customer_cashback_foundation/migration.sql",
+        "group": "migrations",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "prisma/migrations/20261127120000_cashback_usage_scope/migration.sql",
+        "group": "migrations",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "prisma/migrations/20261128120000_cashback_checkout/migration.sql",
+        "group": "migrations",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "prisma/migrations/20261204120000_cashback_guard_alias_disambiguation/migration.sql",
+        "group": "migrations",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "prisma/migrations/20261204130000_cashback_sale_close_current_state/migration.sql",
+        "group": "migrations",
+        "staged": false
+      }
+    ],
+    "schema": [
+      {
+        "status": " M",
+        "path": "prisma/schema.prisma",
+        "group": "schema",
+        "staged": false
+      }
+    ],
+    "documentation": [
+      {
+        "status": " M",
+        "path": "docs/05-api/agenda.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/agenda-c1-entrega.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/agenda-c2-atendimento.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/agenda-c2-interface.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/agenda-encaixe-autorizado.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/agenda-linha-horario-atual.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/agenda-rascunhos-deterministicos.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/agenda-retorno-horario-geral.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/beneficios-fase1.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/beneficios-fase2-checkout.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/beneficios-validade-abrangencia.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/cashback-fase2-cenario8-corrigido-inventario.json",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/cashback-fase2-cenario8-corrigido-resultado.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/cashback-fase2-cenario8-inventario.json",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/cashback-fase2-cenario8-resultado.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/cashback-fase2-cenario8-v2-inventario.json",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/cashback-fase2-cenario8-v2-resultado.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/cashback-fase2-entrega-final.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/cashback-fase2-fingerprint-auditoria.json",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/cashback-fase2-fingerprint-auditoria.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/cashback-fase2-inventario-final-worktree.json",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/cashback-fase2-inventario-final-worktree.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/cashback-fase2-inventario-worktree.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/cashback-fase2-validacao-local-final.json",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/cashback-validacao-neon-vazio.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/clientes-administrativos.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/clientes-dados-adicionais.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/fuso-centralizado-barbearia.md",
+        "group": "documentation",
+        "staged": false
+      },
+      {
+        "status": "??",
+        "path": "docs/06-operacao/fuso-operacional-confirmado.md",
+        "group": "documentation",
+        "staged": false
+      }
+    ],
+    "scripts": [
+      {
+        "status": "??",
+        "path": "scripts/cashback-fresh-neon.mjs",
+        "group": "scripts",
+        "staged": false
+      }
+    ],
+    "configuration": []
+  },
+  "stagedFiles": [],
+  "changedThisConsolidation": [
+    "docs/06-operacao/beneficios-fase2-checkout.md",
+    "docs/06-operacao/cashback-fase2-entrega-final.md",
+    "docs/06-operacao/cashback-fase2-validacao-local-final.json",
+    "docs/06-operacao/cashback-fase2-inventario-final-worktree.md",
+    "docs/06-operacao/cashback-fase2-inventario-final-worktree.json"
+  ],
+  "temporaryFilesRemoved": [
+    ".tmp-cashback-final-consolidate.mjs",
+    ".tmp-cashback-final-lint-preexisting.json",
+    ".tmp-cashback-final-local-build.json",
+    ".tmp-cashback-final-local-focused.json",
+    ".tmp-cashback-final-local-full.json",
+    ".tmp-cashback-final-local-lint-global.json",
+    ".tmp-cashback-final-local-lint-scope.json",
+    ".tmp-cashback-final-local-prisma-generate.json",
+    ".tmp-cashback-final-local-prisma-validate.json",
+    ".tmp-cashback-final-local-results.json",
+    ".tmp-cashback-final-local-typescript.json",
+    ".tmp-cashback-final-local-validation.mjs",
+    ".tmp-cashback-final-migration-hashes.json",
+    ".tmp-cashback-final-preservation.json"
+  ],
+  "previousExecutionTemporariesAbsent": [
+    ".tmp-cashback-scenario8-corrected.config.mts",
+    ".tmp-cashback-scenario8-corrected.mjs",
+    ".tmp-cashback-scenario8-corrected-journal.json",
+    ".tmp-cashback-scenario8-v2-journal.json",
+    ".tmp-cashback-scenario8-v2-execution.lock",
+    ".tmp-cashback-fingerprint-audit.mjs"
+  ],
+  "preservation": {
+    "protectedPreserved": true,
+    "productionPreserved": true,
+    "testsPreserved": true,
+    "schemaPreserved": true,
+    "envAndDependenciesPreserved": true,
+    "migrationsPreserved": true,
+    "localMigrationCount": 27
+  },
+  "localMigrations": [
+    {
+      "name": "0_init",
+      "sha256": "2f7eb28a5c9f560ecb21189bda3f413cc3addc5edb3edd6a0556c34ff3783b91"
+    },
+    {
+      "name": "20260725021546_canonical_roles_and_session_version",
+      "sha256": "1395acf91560f1f0287899b90b47590a977f42481d8b13868698583487b16eb0"
+    },
+    {
+      "name": "20260806222509_mobile_customer_catalog_foundation",
+      "sha256": "a8d008b1caa22af0c866b285b3ff4faed69e8a1e432c4c460f120f86b08aa4a3"
+    },
+    {
+      "name": "20260813010000_service_categories",
+      "sha256": "95d7a3b1568b816d04a1737252e7c0894833fea172d9ee9882d736b12077f67f"
+    },
+    {
+      "name": "20260813020000_link_owner_professional_profile",
+      "sha256": "126bbfe13046df1ab7f83d5c09d27a1941a264a70f2977caee3d83898e4f26f0"
+    },
+    {
+      "name": "20260814010000_service_packages",
+      "sha256": "7792e6209e3419b96e4ae396f6329ea37157991323397dcf429b3c4eb3fe5239"
+    },
+    {
+      "name": "20260814020000_service_package_duration",
+      "sha256": "5fb44a2483170956feca9f7162e92a0af4972db23a1a985585df5696df029313"
+    },
+    {
+      "name": "20260924_add_tv_media",
+      "sha256": "aa9266ce43b61d7492db5ae6f4388668f5022b7a2ef443e20e5e4fa3bc76da9f"
+    },
+    {
+      "name": "20260929_add_tv_media_duration",
+      "sha256": "f4fb18a98535dafb2398325b54572addfa85d44add1554fc79eadd675ef037e8"
+    },
+    {
+      "name": "20261022120000_checkout_pdv_foundation",
+      "sha256": "b40706bafc64c50961fbc3145aa4cb871638e1c5dd0039ed3db7c415aad8a38f"
+    },
+    {
+      "name": "20261022130000_checkout_duration_snapshots",
+      "sha256": "b2fa0455fcab9d52be76beed0b5d49c862045fdeecf5a041db585dcaa9f1352b"
+    },
+    {
+      "name": "20261024160000_checkout_sale_voided_enum",
+      "sha256": "4ba7dce976ebaa6425db45360b0da7997be2c5d6e95d0f1c40b27891f362710e"
+    },
+    {
+      "name": "20261024160100_checkout_sale_voided_guards",
+      "sha256": "bf89772de2b1108a6edacdcf984416152dbc5dc681447fec06b1953274817d61"
+    },
+    {
+      "name": "20261024170000_checkout_pending_snapshots",
+      "sha256": "3d7d0d2c1656bf226e12ea812eee90afc5991a5d1b29b34b7a9b747a9996a008"
+    },
+    {
+      "name": "20261029120000_agenda_foundation",
+      "sha256": "e628922588460cb5a988e72d545990ee4169814200b1378e877ea3f1c44c366e"
+    },
+    {
+      "name": "20261029120100_agenda_checkout_links",
+      "sha256": "e5cbb42f39e025b23e92e1fc2d4b109a5cf205835cb6ba6a2529b3d13d30d24c"
+    },
+    {
+      "name": "20261030120000_agenda_barber_self_booking",
+      "sha256": "6fbfda14a087189d7eae5145a1c6a80f0090cbad3a017764de225ae9a64a4937"
+    },
+    {
+      "name": "20261103120000_agenda_calendar_publication",
+      "sha256": "622a180afabcfd007093d9dd4e74f08e848f58155705e92f91a47e64e89bb782"
+    },
+    {
+      "name": "20261104120000_agenda_professional_calendar_inheritance",
+      "sha256": "da0fc5d6c457c4d97aa086945f2208363728512eae361073e877513cf9dcc312"
+    },
+    {
+      "name": "20261112120000_agenda_authorized_overlap",
+      "sha256": "a19306dfdc1b8d5d45eec79fbedab97e6eb640189914d018910808a754b1da37"
+    },
+    {
+      "name": "20261124120000_customer_admin_profile",
+      "sha256": "78d3852842fa2aa80cbf23ee63970e8be16b2ac6de3cf3bd3d4360ab1633882b"
+    },
+    {
+      "name": "20261125120000_customer_administrative_details",
+      "sha256": "e1bce315ceb5d8347a3e4d9d05fbae1d6583c23b44a874454de9916edc16bf7f"
+    },
+    {
+      "name": "20261126120000_customer_cashback_foundation",
+      "sha256": "0680a41ca2c183aa44f98c4553877a5034fd1f020c125f7c18a22cdd1a94e06d"
+    },
+    {
+      "name": "20261127120000_cashback_usage_scope",
+      "sha256": "febdae0e738528105d6ea9ce5a5655755339c49e76bfcf67b3c63eb78d84f5a9"
+    },
+    {
+      "name": "20261128120000_cashback_checkout",
+      "sha256": "651b129667bf6094cfffc0383f4995b00d4da80338e4eec1e47ed12d044267ac"
+    },
+    {
+      "name": "20261204120000_cashback_guard_alias_disambiguation",
+      "sha256": "b75c4dc4534821690630ea1001a2d2c3e6304dfcf84e3765e168545d9f2b2583"
+    },
+    {
+      "name": "20261204130000_cashback_sale_close_current_state",
+      "sha256": "bebc747184aa2e0bc1ba235a9175bce5b22c670b5fc5a51a2d941f2e54c6336a"
+    }
+  ],
+  "localMigrationsMatchArchivedActivePostgresChecksums": true,
+  "schemaPreexistingWorktreeStatus": " M",
+  "notes": [
+    "All accumulated changes are listed; they are not all attributable to cashback or this consolidation.",
+    "No git add, commit, push, reset, checkout or rollback was performed.",
+    "No database access or PostgreSQL test was performed.",
+    "The only non-documentary file operations were removal of the explicitly listed temporary validation files and regeneration of ignored Prisma/build artifacts."
+  ]
+}

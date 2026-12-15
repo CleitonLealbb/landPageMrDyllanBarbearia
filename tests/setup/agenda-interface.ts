@@ -1,0 +1,11 @@
+import type { Appointment, Bootstrap } from "@/features/agenda/types"
+export function appointment(overrides: Partial<Appointment> = {}): Appointment {
+  return { createdBy: { name: "Autor histórico", role: "BARBERSHOP_OWNER" }, updatedAt: "2026-10-31T08:00:00.000Z", id: "appointment", professionalId: "pro", professionalName: "Professional", customerId: null, customerName: "Walk-in", contact: null, notes: null, durationAdjustmentReason: null, timezone: "UTC", origin: "ADMIN", status: "SCHEDULED", version: 0, plannedDurationMinutes: 30, adjustedDurationMinutes: null, createdAt: "2026-10-31T08:00:00.000Z", startedAt: null, completedAt: null, canceledAt: null, noShowAt: null, cancellationReason: null, noShowReason: null, entries: [{ id: "entry", version: 0, startsAt: "2026-11-02T10:00:00.000Z", endsAt: "2026-11-02T10:30:00.000Z", releasedAt: null }], entriesHasMore: false,
+    items: [{ id: "item", kind: "SERVICE", serviceId: "cut", packageId: null, name: "Corte", priceCents: 4500, durationMinutes: 30, quantity: 1, ordinal: 1, components: [{ serviceId: "cut", professionalId: "pro", name: "Corte", durationMinutes: 30, ordinal: 1 }] }], sales: [], salesHasMore: false, ...overrides }
+}
+export function agendaBootstrap(scope: "TENANT" | "OWN" = "TENANT"): Bootstrap {
+  const service = { id: "cut", name: "Corte", priceCents: 4500, durationMinutes: 30, category: null, professionalIds: ["pro"] }
+  return { city: "Cuiab\u00e1", date: "2026-11-02", timezone: "UTC", ownProfessionalId: scope === "OWN" ? "pro" : null,
+    permissions: { scope, create: true, edit: scope !== "OWN", editReasonRequired: false, createCustomer: scope === "TENANT", confirm: true, start: true, cancel: scope !== "OWN", noShow: scope !== "OWN", block: true, checkout: true, adjustDuration: scope !== "OWN" },
+    professionals: [{ id: "pro", name: "Professional" }], services: [service], packages: [{ ...service, id: "combo", name: "Combo", durationMinutes: 50, priceCents: 7000, components: [{ id: "cut", name: "Corte" }, { id: "beard", name: "Barba" }] }], customers: [], availability: [{ professionalId: "pro", published: true, calendarIds: ["calendar"], segments: [], windows: [{ startMinute: 480, endMinute: 720 }, { startMinute: 780, endMinute: 1200 }], validUntil: null }], appointments: { items: [appointment()], page: 1, pageSize: 100, hasMore: false }, blocks: [] }
+}

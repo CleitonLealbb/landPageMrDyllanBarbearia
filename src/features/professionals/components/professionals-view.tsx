@@ -1,9 +1,10 @@
 "use client"
+import Image from "next/image"
 import { ProfissionaisTop } from "@/features/professionals/components/professionals-top"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { toast, Toaster } from "sonner"
+import { toast } from "sonner"
 import Cropper from "react-easy-crop"
 import { canAccess } from "@/lib/permissions"
 
@@ -14,7 +15,6 @@ import {
   Users,
   Scissors,
   Banknote,
-  Star,
   Camera,
   User,
   Power,
@@ -56,7 +56,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import { TeamController, lookupProfessionalIdentity, normalizedProfessionalEmail, professionalJsonRequest, professionalApiMessage, type IdentityMode, type Professional as Profissional } from "../team"
 
 
 const PROFESSIONAL_PERMISSION_LEVELS = [
@@ -82,97 +83,18 @@ function isProfessionalPermissionLevel(
   )
 }
 
-type TenantRole = "BARBERSHOP_OWNER" | "BARBER" | "ASSISTANT"
-
-type StoredUser = {
-  id: string
-  name: string
-  email: string
-  photoUrl: string
-} & (
-  | {
-      type: "USER"
-      globalRole: "SUPER_ADMIN"
-      tenantRole: null
-    }
-  | {
-      type: "USER"
-      globalRole: null
-      tenantRole: TenantRole
-    }
-  | {
-      type: "PROFESSIONAL"
-      globalRole: null
-      tenantRole: "BARBER" | "ASSISTANT"
-    }
-)
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value)
-}
-
-function isTenantRole(value: unknown): value is TenantRole {
-  return (
-    value === "BARBERSHOP_OWNER" ||
-    value === "BARBER" ||
-    value === "ASSISTANT"
-  )
-}
-
-function isStoredUser(value: unknown): value is StoredUser {
-  if (
-    !isRecord(value) ||
-    typeof value.id !== "string" ||
-    typeof value.name !== "string" ||
-    typeof value.email !== "string" ||
-    typeof value.photoUrl !== "string" ||
-    "role" in value ||
-    "sessionVersion" in value ||
-    "barbershopId" in value
-  ) {
-    return false
-  }
-
-  if (value.type === "USER") {
-    return (
-      (value.globalRole === "SUPER_ADMIN" &&
-        value.tenantRole === null) ||
-      (value.globalRole === null &&
-        isTenantRole(value.tenantRole))
-    )
-  }
-
-  if (value.type === "PROFESSIONAL") {
-    return (
-      value.globalRole === null &&
-      (value.tenantRole === "BARBER" ||
-        value.tenantRole === "ASSISTANT")
-    )
-  }
-
-  return false
-}
-
-type Profissional = {
-  id: string
-  name: string
-  email: string | null
-  accessEmail: string | null
-  identityType: "LINKED_USER" | "INDEPENDENT_PROFESSIONAL"
-  role: string
-  permissionLevel?: string
-  commission: number
-  specialties: string[]
-  photoUrl?: string
-  status: string
-
-}
+export function ProfissionaisView({ controller: provided }: { controller?: TeamController }) {
 
 
-export function ProfissionaisView() {
-
-
-  const [profissionais, setProfissionais] = useState<Profissional[]>([])
+  const [team] = useState(() => provided ?? new TeamController())
+  const teamState = useSyncExternalStore(team.subscribe, team.getSnapshot, team.getSnapshot)
+  const profissionais = teamState.items
+  const [search, setSearch] = useState("")
+  const [identity, setIdentity] = useState<IdentityMode | "UNKNOWN">("UNKNOWN")
+  const [identityChecking, setIdentityChecking] = useState(false)
+  const identityRevision = useRef(0)
+  const submitting = useRef(false)
+  const [saving, setSaving] = useState(false)
   const [photoUrl, setPhotoUrl] = useState("")
   const [photoFile, setPhotoFile] = useState<File | null>(null)
   const [imageSrc, setImageSrc] = useState("")
@@ -194,47 +116,23 @@ export function ProfissionaisView() {
 
   const [permissionLevel, setPermissionLevel] =
     useState<ProfessionalPermissionLevel | "">("")
-  /*{ carregar os profissionais}*/
-  const [effectiveRole, setEffectiveRole] =
-    useState<"BARBERSHOP_OWNER" | null>(null)
+  const effectiveRole = teamState.authorized ? "BARBERSHOP_OWNER" : null
 
-  useEffect(() => {
+  useEffect(() => { const timer = setTimeout(() => { void team.load(search) }, search ? 300 : 0); return () => clearTimeout(timer) }, [team, search])
+
+  async function checkIdentity() {
+    if (editingProfessional || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return
+    const revision = ++identityRevision.current
+    setIdentityChecking(true)
     try {
-      const storedUser = localStorage.getItem("user")
-
-      if (storedUser) {
-        const parsedUser: unknown = JSON.parse(storedUser)
-
-        setEffectiveRole(
-          isStoredUser(parsedUser) &&
-            parsedUser.type === "USER" &&
-            parsedUser.globalRole === null &&
-            parsedUser.tenantRole === "BARBERSHOP_OWNER"
-            ? parsedUser.tenantRole
-            : null
-        )
-      } else {
-        setEffectiveRole(null)
-      }
+      const mode = await lookupProfessionalIdentity(fetch, email)
+      if (revision === identityRevision.current) setIdentity(mode)
     } catch {
-      setEffectiveRole(null)
+      if (revision === identityRevision.current) toast.error("Não foi possível verificar o vínculo.")
+    } finally {
+      if (revision === identityRevision.current) setIdentityChecking(false)
     }
-
-    async function carregarProfissionais() {
-      const response = await fetch("/api/professionals")
-  
-      if (!response.ok) {
-        toast.error("Erro ao carregar profissionais.")
-        return
-      }
-  
-      const data = await response.json()
-  
-      setProfissionais(data)
-    }
-  
-    carregarProfissionais()
-  }, [])
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -262,7 +160,7 @@ export function ProfissionaisView() {
       toast.warning("Selecione o cargo do profissional.")
       return
     }
-    if (!linkedProfile && !isProfessionalPermissionLevel(permissionLevel)) {
+    if (!linkedProfile && role !== "Barbeiro Proprietário" && !isProfessionalPermissionLevel(permissionLevel)) {
       toast.warning("Selecione um nível de permissão válido.")
       return
     }
@@ -276,7 +174,7 @@ export function ProfissionaisView() {
       return
     }
 
-    if (Number(commission) < 0 || Number(commission) > 100) {
+    if (!Number.isInteger(Number(commission)) || Number(commission) < 0 || Number(commission) > 100) {
       toast.warning("A comissão deve estar entre 0 e 100%.")
       return
     }
@@ -287,8 +185,10 @@ export function ProfissionaisView() {
 
     const method = editingProfessional ? "PUT" : "POST"
 
-    const finalPhotoUrl = imageSrc || photoUrl
-
+    if (submitting.current) return
+    submitting.current = true
+    setSaving(true)
+    try {
     let uploadedPhotoUrl = photoUrl
 
     if (photoFile) {
@@ -309,61 +209,26 @@ export function ProfissionaisView() {
       uploadedPhotoUrl = uploadData.url
     }
 
-    const response = await fetch(url, {
-      method,
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
+    const response = await fetch(url, professionalJsonRequest(method, {
         name: professionalName.trim(),
-        ...(!linkedProfile ? { email: email.trim() } : {}),
+        ...(!linkedProfile ? { email: normalizedProfessionalEmail(email) } : {}),
         role,
         ...(!linkedProfile ? { permissionLevel } : {}),
         commission: Number(commission),
         specialties,
         photoUrl: uploadedPhotoUrl,
-      }),
-    })
+    }))
 
     if (!response.ok) {
-      const error = await response.json()
-
-      if (response.status === 409) {
-
-        toast.error(
-          "Profissional já cadastrado."
-        )
-
-      } else if (response.status === 400) {
-
-        toast.warning(
-          error.message
-        )
-
-      } else {
-
-        toast.error(
-          "Erro ao cadastrar profissional."
-        )
-      }
+      const message = professionalApiMessage(await response.json())
+      if (response.status === 400) toast.warning(message)
+      else toast.error(message)
 
       return
     }
 
-    const novoProfissional = await response.json()
-    if (editingProfessional) {
-      setProfissionais((prev) =>
-        prev.map((item) =>
-          item.id === novoProfissional.id ? novoProfissional : item
-        )
-      )
-
-      toast.success("Profissional atualizado com sucesso.")
-    } else {
-      setProfissionais((prev) => [novoProfissional, ...prev])
-
-      toast.success("Profissional cadastrado com sucesso.")
-    }
+    await team.load()
+    toast.success(editingProfessional ? "Profissional atualizado com sucesso." : identity === "LINK_EXISTING" ? "Usuário vinculado como profissional." : "Profissional cadastrado com sucesso.")
 
     setOpen(false)
     setEditingProfessional(null)
@@ -381,6 +246,12 @@ export function ProfissionaisView() {
     setPhotoUrl("")
     setImageSrc("")
     setPhotoFile(null)
+    } catch {
+      toast.error("Não foi possível conectar ao servidor.")
+    } finally {
+      submitting.current = false
+      setSaving(false)
+    }
   }
 
 
@@ -398,11 +269,7 @@ export function ProfissionaisView() {
         toast.error("Não foi possível alterar o status do profissional.")
         return
       }
-      setProfissionais((current) => current.map((professional) =>
-        professional.id === item.id
-          ? { ...professional, status: reactivating ? "ACTIVE" : "INACTIVE" }
-          : professional
-      ))
+      await team.load()
       setPendingInactivation(null)
       toast.success(reactivating ? "Profissional reativado." : "Profissional inativado.")
     } catch {
@@ -457,7 +324,7 @@ export function ProfissionaisView() {
       <div className="flex flex-1 flex-col ">
         {/* Topo fixo */}
         <div className="shrink-0 justify-center">
-          <ProfissionaisTop />
+          <ProfissionaisTop search={search} onSearch={setSearch} />
         </div>
         <Card className="flex items-center bg-[var(--bg)] justify-between rounded-none border-0 border-b border-white/10 px-6 py-6 shadow-sm mb-4">
           <div>
@@ -478,6 +345,9 @@ export function ProfissionaisView() {
                 <Button
                   onClick={() => {
                     setEditingProfessional(null)
+                    identityRevision.current++
+                    setIdentity("UNKNOWN")
+                    setIdentityChecking(false)
 
                     setProfessionalName("")
                     setEmail("")
@@ -632,8 +502,16 @@ export function ProfissionaisView() {
                             value={email}
                             readOnly={editingProfessional?.identityType === "LINKED_USER"}
                             aria-readonly={editingProfessional?.identityType === "LINKED_USER"}
-                            onChange={(e) => setEmail(e.currentTarget.value)}
+                            onChange={(e) => { setEmail(e.currentTarget.value); identityRevision.current++; setIdentity("UNKNOWN"); setIdentityChecking(false) }}
+                            onBlur={() => { void checkIdentity() }}
                           />
+                          {!editingProfessional && <div className="space-y-2" aria-live="polite">
+                            <Button type="button" variant="outline" size="sm" disabled={identityChecking || saving} onClick={() => { void checkIdentity() }}>
+                              {identityChecking ? "Verificando vínculo..." : "Verificar vínculo"}
+                            </Button>
+                            {identity === "LINK_EXISTING" && <p className="text-sm text-muted-foreground">Este usuário pertence à barbearia. Seu acesso e sua senha serão preservados; nenhum novo convite será enviado.</p>}
+                            {identity === "ALREADY_LINKED" && <p className="text-sm text-destructive">Este usuário já possui um perfil profissional.</p>}
+                          </div>}
                           {editingProfessional?.identityType === "LINKED_USER" && (
                             <div className="space-y-2">
                               <p className="text-xs text-muted-foreground">
@@ -653,7 +531,7 @@ export function ProfissionaisView() {
 
                         <div className="space-y-2">
                           <Label>Cargo / Função</Label>
-                          <Select value={role} onValueChange={setRole}>
+                          <Select value={role} onValueChange={value => { setRole(value); if (value === "Barbeiro Proprietário") setPermissionLevel("BARBER") }}>
                             <SelectTrigger>
                               <SelectValue placeholder="Selecione o cargo" />
                             </SelectTrigger>
@@ -689,6 +567,7 @@ export function ProfissionaisView() {
                               <Label>Acesso profissional</Label>
                               <Select
                                 value={permissionLevel}
+                                disabled={role === "Barbeiro Proprietário"}
                                 onValueChange={(value) => {
                                   if (isProfessionalPermissionLevel(value)) setPermissionLevel(value)
                                 }}
@@ -754,17 +633,18 @@ export function ProfissionaisView() {
                 {/* BOTÕES */}
                 <div className="border-t border-white/10 px-8 py-4">
                   <div className="flex justify-end gap-3">
-                    <Button variant="outline" onClick={() => setOpen(false)}>
+                    <Button type="button" variant="outline" disabled={saving} onClick={() => setOpen(false)}>
                       Cancelar
                     </Button>
 
                     <Button
                       type="submit"
+                      disabled={saving || identityChecking || (!editingProfessional && identity === "ALREADY_LINKED")}
                       className="bg-yellow-500 text-black hover:bg-yellow-400"
                     >
-                      {editingProfessional
+                      {saving ? "Salvando..." : editingProfessional
                         ? "Salvar Alterações"
-                        : "Cadastrar Profissional"}
+                        : identity === "LINK_EXISTING" ? "Vincular usuário existente como profissional" : "Cadastrar Profissional"}
                     </Button>
                   </div>
                 </div>
@@ -777,6 +657,9 @@ export function ProfissionaisView() {
 
 
 
+          {teamState.error && <div role="alert" className="mb-4"><p>{teamState.error}</p><Button variant="outline" onClick={() => { void team.load() }}>Tentar novamente</Button></div>}
+          {teamState.loading && <p role="status">Carregando equipe...</p>}
+          {!teamState.loading && !teamState.error && profissionais.length === 0 && <p className="mb-4 text-muted-foreground">Nenhum profissional encontrado.</p>}
           <Card className=" overflow-hidden border-white/10 bg-[#171717] text-white p-0">
             <Table >
               <TableHeader>
@@ -796,7 +679,7 @@ export function ProfissionaisView() {
                     <TableCell>
                       <div className="flex items-center gap-4 ">
                         {item.photoUrl ? (
-                          <img
+                          <Image width={64} height={64} unoptimized loading="eager"
                             src={item.photoUrl}
                             alt={item.name}
                             className="h-16 w-16 shrink-0 rounded-full border-2 object-cover object-top border-yellow-500/20 bg-zinc-900  shadow-md"
@@ -875,11 +758,10 @@ export function ProfissionaisView() {
 
           </Card>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-4 mt-4">
-            <MetricCard title="Total Equipe" value="12" icon={Users} />
-            <MetricCard title="Em Serviço" value="08" icon={Scissors} />
-            <MetricCard title="Média Comis." value="38%" icon={Banknote} />
-            <MetricCard title="NPS Equipe" value="4" icon={Star} />
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 mt-4" aria-label="Indicadores da equipe">
+            <MetricCard title="Total equipe" value={teamState.loading || teamState.error ? "—" : String(teamState.summary.total)} icon={Users} />
+            <MetricCard title="Ativos" value={teamState.loading || teamState.error ? "—" : String(teamState.summary.active)} icon={Scissors} />
+            <MetricCard title="Média de comissão" value={teamState.loading || teamState.error ? "—" : teamState.summary.averageCommission === null ? "Sem dados" : `${new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 }).format(teamState.summary.averageCommission)}%`} icon={Banknote} />
           </div>
         </div>
 

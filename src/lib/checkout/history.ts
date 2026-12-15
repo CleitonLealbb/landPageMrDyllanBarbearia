@@ -1,3 +1,4 @@
+import { customerName, customerSearch, customerNameSelect } from "@/lib/customers/profile"
 import type { Prisma, SaleStatus, CashSessionStatus } from "@prisma/client"
 import type { CheckoutClient, CheckoutDatabase } from "./client"
 import { identity, ownOperation, type Context, type Identity } from "./authorization"
@@ -40,7 +41,7 @@ function revisionSummary(metadata: unknown) {
 }
 function saleFilters(barbershopId: string, query: ReturnType<typeof historyQuery>): Prisma.SaleWhereInput {
   return { barbershopId, ...(query.customerId ? { customerId: query.customerId } : {}),
-    ...(query.customerQuery ? { customer: { barbershopId, customerAccount: { name: { contains: query.customerQuery, mode: "insensitive" } } } } : {}),
+    ...(query.customerQuery ? { customer: { barbershopId, ...customerSearch(query.customerQuery) } } : {}),
     ...(query.professionalId || query.professionalQuery ? { saleItem_sale: { some: { barbershopId, removedAt: null, saleServiceComponent_saleItem: { some: { barbershopId,
       ...(query.professionalId ? { professionalId: query.professionalId } : {}), ...(query.professionalQuery ? { professionalNameSnapshot: { contains: query.professionalQuery, mode: "insensitive" } } : {}),
     } } } } } : {}) }
@@ -63,7 +64,7 @@ function salePeriodFilter(dateField: string, range: { gte: Date; lt: Date }): Pr
 function boundary(cursor: ReturnType<typeof historyQuery>["cursor"], field: "createdAt" | "openedAt") {
   return cursor ? { OR: [{ [field]: { lt: new Date(cursor.at) } }, { [field]: new Date(cursor.at), id: { lt: cursor.id } }] } : {}
 }
-const customerSelect = { id: true, customerAccount: { select: { name: true } } } satisfies Prisma.BarbershopCustomerSelect
+const customerSelect = customerNameSelect
 const actorSelect = { nameSnapshot: true } satisfies Prisma.CheckoutActorSelect
 const sessionSelect = {
   id: true, status: true, shift: true, openedAt: true, closedAt: true, openingBalanceCents: true,
@@ -102,7 +103,7 @@ export function listSales(client: CheckoutClient, ctx: Context, params: URLSearc
     })
     const page = pageResult(rows, query.pageSize, scope, row => row.createdAt)
     const items = page.items.map(row => ({ id: row.id, status: row.status, closureKind: saleClosureKind(row), createdAt: row.createdAt, finalizedAt: row.finalizedAt, canceledAt: row.canceledAt, voidedAt: row.voidedAt, totalCents: row.totalCents,
-      customer: row.customer ? { id: row.customer.id, name: row.customer.customerAccount.name } : null,
+      customer: row.customer ? { id: row.customer.id, name: customerName(row.customer) } : null,
       paymentMethods: historyPaymentMethods.filter(method => row.payment_sale.some(payment => payment.method === method)),
       cashRegisterName: row.cashSession?.cashRegister.name ?? null, itemCount: row.saleItem_sale.reduce((sum, item) => sum + item.quantity, 0),
       professionals: [...new Map(row.saleItem_sale.flatMap(item => item.saleServiceComponent_saleItem).map(c => [c.professionalId, { id: c.professionalId, name: c.professionalNameSnapshot }])).values()] }))
@@ -133,7 +134,7 @@ export function saleHistory(client: CheckoutClient, ctx: Context, id: string) {
       professionalNameSnapshot: component.professionalNameSnapshot, durationMinutesSnapshot: component.durationMinutesSnapshot, unitOrdinal: component.unitOrdinal, componentOrdinal: component.componentOrdinal,
     }) }))
     return { status: 200, body: json({ ...sale, items, history: {
-      customerName: customer?.customerAccount.name ?? null, operatorName: operator.nameSnapshot, canceledByName: base.canceledBy?.nameSnapshot ?? null,
+      customerName: customer ? customerName(customer) : null, operatorName: operator.nameSnapshot, canceledByName: base.canceledBy?.nameSnapshot ?? null,
       cashSession: cashSession ? { id: cashSession.id, name: cashSession.cashRegister.name, status: cashSession.status } : null,
       stock: stock.map(m => ({ id: m.id, itemId: m.saleItemId, kind: m.kind, quantityDelta: m.quantityDelta, reason: m.reason, createdAt: m.createdAt, reversalOfId: m.reversalOfId, actor: m.actor.nameSnapshot })),
       cash: ctx.session.tenantRole === "BARBER" ? [] : cash.map(movementDto),

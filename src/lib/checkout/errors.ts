@@ -16,7 +16,7 @@ export function isConflict(error: unknown) {
 // Prisma 6.6 can wrap PostgreSQL constraint errors in UnknownRequestError.
 // Accept only the connector's Rust-debug envelope, never an incidental SQLSTATE
 // in a query, constraint name, JSON, application message, or arbitrary Error.
-function unknownPostgresState(error: unknown): string | undefined {
+export function unknownPostgresState(error: unknown): string | undefined {
   if (!(error instanceof Prisma.PrismaClientUnknownRequestError)) return
   const envelopes = [...error.message.matchAll(/(?:^|\n)ConnectorError\(ConnectorError \{ user_facing_error: None, kind: QueryError\(PostgresError \{ code: (?:"([0-9A-Z]{5})"|SqlState\(E([0-9A-Z]{5})\)), message: "(?:[^"\\\r\n]|\\[^\r\n])*", severity: "ERROR", [^\r\n]* \}\), transient: (?:true|false) \}\)\r?(?=\n|$)/g)]
   if (envelopes.length === 1) return envelopes[0][1] ?? envelopes[0][2]

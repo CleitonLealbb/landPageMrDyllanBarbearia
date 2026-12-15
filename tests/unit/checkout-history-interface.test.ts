@@ -14,7 +14,7 @@ import { sale } from "../setup/checkout"
 vi.mock("@/components/ui/sidebar", () => ({ SidebarTrigger: () => createElement("button", { "aria-label": "Abrir navegação" }, "Menu") }))
 
 function bootstrap(): Bootstrap {
-  return { operator: { id: "operator", name: "Operador", role: "BARBERSHOP_OWNER", professionalId: null, permissions: { sell: true, cash: true, discount: true, cancel: true } }, services: [], products: [], packages: [], professionals: [], customers: [], openSessions: [], cashRegisters: [] }
+  return { timezone: "America/Cuiaba", city: "Cuiab\u00e1", operator: { id: "operator", name: "Operador", role: "BARBERSHOP_OWNER", professionalId: null, permissions: { sell: true, cash: true, discount: true, cancel: true } }, services: [], products: [], packages: [], professionals: [], customers: [], openSessions: [], cashRegisters: [] }
 }
 const date = "2026-10-22T12:00:00.000Z"
 function salesPage(nextCursor: string | null = null): HistoryPage<SaleHistoryRow> {
