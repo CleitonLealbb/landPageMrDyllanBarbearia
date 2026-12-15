@@ -1,4 +1,5 @@
 "use client"
+import Image from "next/image"
 import { ProfissionaisTop } from "@/features/professionals/components/professionals-top"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -678,7 +679,7 @@ export function ProfissionaisView({ controller: provided }: { controller?: TeamC
                     <TableCell>
                       <div className="flex items-center gap-4 ">
                         {item.photoUrl ? (
-                          <img
+                          <Image width={64} height={64} unoptimized loading="eager"
                             src={item.photoUrl}
                             alt={item.name}
                             className="h-16 w-16 shrink-0 rounded-full border-2 object-cover object-top border-yellow-500/20 bg-zinc-900  shadow-md"

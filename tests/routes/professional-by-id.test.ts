@@ -119,7 +119,7 @@ describe("/api/professionals/[id]", () => {
 
   it("PUT rejeita tentativa de alterar permissionLevel do perfil vinculado", async () => {
     prismaMock.professional.findFirst.mockResolvedValue({ ...existing, userId: "linked-user", email: null })
-    const { email: _email, ...payload } = updateBody
+    const payload = Object.fromEntries(Object.entries(updateBody).filter(([key]) => key !== "email"))
     await expectJson(
       await PUT(jsonRequest("http://test/x", "PUT", { ...payload, permissionLevel: "ASSISTANT" }), context("professional")),
       400

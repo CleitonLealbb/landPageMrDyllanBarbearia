@@ -40,7 +40,7 @@ export function DeleteBarbershopDialog({
           </AlertDialogTitle>
 
           <AlertDialogDescription>
-            Tem certeza que deseja excluir "{barbershopName}"?
+            Tem certeza que deseja excluir &quot;{barbershopName}&quot;?
             Esta aÃ§Ã£o nÃ£o poderÃ¡ ser desfeita.
           </AlertDialogDescription>
         </AlertDialogHeader>

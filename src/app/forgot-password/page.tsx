@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -47,7 +48,7 @@ export default function ForgotPasswordPage() {
   return (
     <div className="relative flex min-h-screen items-center justify-center">
       <div className="absolute inset-0">
-        <img
+        <Image fill unoptimized loading="eager" sizes="100vw"
           src="/imagem-bg.jpg"
           alt="Background"
           className="h-full w-full object-cover"
@@ -58,7 +59,7 @@ export default function ForgotPasswordPage() {
       <div className="relative z-10 w-full max-w-md rounded-2xl bg-[#111111] p-8 shadow-2xl">
         <div className="mb-8 flex flex-col items-center">
           <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#C2A96A] text-4xl font-bold text-black">
-            <img
+            <Image width={48} height={48} unoptimized loading="eager"
               src="/logo.png"
               alt="Logo"
               className="mr-1 h-12 w-12"

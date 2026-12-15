@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useSyncExternalStore } from "react"
 import {
   BellIcon,
   CreditCardIcon,
@@ -57,6 +57,15 @@ function isStoredUserData(value: unknown): value is StoredUserData {
   )
 }
 
+function subscribeStoredUser(onChange: () => void) {
+  window.addEventListener("storage", onChange)
+  return () => window.removeEventListener("storage", onChange)
+}
+
+function readStoredUser() {
+  try { return localStorage.getItem("user") } catch { return null }
+}
+
 export function NavUser({
   user,
 }: {
@@ -64,33 +73,18 @@ export function NavUser({
 }) {
   const { isMobile } = useSidebar()
 
-  const [currentUser, setCurrentUser] = useState(user)
-
-  useEffect(() => {
+  const storedUser = useSyncExternalStore(subscribeStoredUser, readStoredUser, () => null)
+  let currentUser = user
+  if (storedUser) {
     try {
-      const storedUser = localStorage.getItem("user")
-
-      if (!storedUser) {
-        setCurrentUser(user)
-        return
-      }
-
       const parsedUser: unknown = JSON.parse(storedUser)
-
-      if (!isStoredUserData(parsedUser)) {
-        setCurrentUser(user)
-        return
+      if (isStoredUserData(parsedUser)) {
+        currentUser = { name: parsedUser.name, email: parsedUser.email, photoUrl: parsedUser.photoUrl ?? "" }
       }
-
-      setCurrentUser({
-        name: parsedUser.name,
-        email: parsedUser.email,
-        photoUrl: parsedUser.photoUrl ?? "",
-      })
     } catch {
-      setCurrentUser(user)
+      // Keep the authenticated fallback when browser storage is invalid.
     }
-  }, [user])
+  }
 
   async function handleLogout() {
     await fetch("/api/logout", {
