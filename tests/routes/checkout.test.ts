@@ -105,6 +105,17 @@ describe("Checkout: contrato HTTP e autorização", () => {
     expect((await finalize(request({ ...payment, payments: [{ method: "PIX", appliedCents: 1000, cashReceivedCents: 1100, confirmed: true }] }), params())).status).toBe(400)
     expect(db.payment.create).not.toHaveBeenCalled()
   })
+  it.each([
+    ["uso positivo sem fingerprint", { amountCents: 400 }],
+    ["fingerprint malformado com amountCents 0", { amountCents: 0, fingerprint: "xyz" }],
+    ["valor negativo", { amountCents: -1 }],
+  ])("cashback inválido (%s) é rejeitado com 400 antes da transação", async (_case, cashback) => {
+    expect((await finalize(request({ ...payment, cashback }), params())).status).toBe(400)
+    expect(db.$transaction).not.toHaveBeenCalled(); expect(db.payment.create).not.toHaveBeenCalled()
+  })
+  it("cashback com amountCents 0 sem fingerprint é aceito pelo contrato HTTP", async () => {
+    expect((await finalize(request({ ...payment, cashback: { amountCents: 0 } }), params())).status).toBe(200)
+  })
   it("expõe snapshots de duração históricos no DTO sem releitura de catálogo", async () => {
     const row = sale(); row.saleItem_sale[0].durationMinutesSnapshot = 45
     db.sale.findFirst.mockResolvedValue(row)

@@ -4,13 +4,14 @@ import type { Context } from "@/lib/checkout/authorization"
 import { identity, ownOperation } from "@/lib/checkout/authorization"
 import type { CheckoutDatabase } from "@/lib/checkout/client"
 import { sum } from "@/lib/checkout/calculations"
-import { check } from "@/lib/checkout/errors"
+import { check, CheckoutError } from "@/lib/checkout/errors"
 import { json, saleSelect, type SaleView } from "@/lib/checkout/presentation"
 import { configuration, current, ruleSnapshot } from "./services"
 import { canonical } from "./transaction"
 import { checkoutAmounts, lotRemaining, recoveryBalance } from "./checkout-calculations"
 import { canAccess } from "@/lib/permissions"
 import { MAX_CENTS } from "@/lib/checkout/validation"
+import type { CashbackSkipReason } from "./generation-contract"
 
 export async function lockBenefits(db: CheckoutDatabase, tenant: string) {
   // Same first lock as Phase 1 grants/publication/expiry; precedes cash and sale.
@@ -21,25 +22,52 @@ async function databaseTime(db: CheckoutDatabase) {
   const rows = await db.$queryRaw<{ now: Date }[]>(Prisma.sql`SELECT clock_timestamp() AS now`)
   return rows[0].now
 }
-async function quote(db: CheckoutDatabase, tenant: string, sale: SaleView, usedCents: number) {
+export type { CashbackSkipReason }
+export type CashbackSkip = { skipped: CashbackSkipReason }
+// strict=true (preview and requested usage): every check rejects exactly as before.
+// strict=false (automatic accrual only, nothing spent): the same checks yield a
+// controlled reason and zero accrual, never blocking the financial payment.
+async function evaluate(db: CheckoutDatabase, tenant: string, sale: SaleView, usedCents: number, strict: boolean) {
+  const skip = (skipped: CashbackSkipReason, status: number, message: string): CashbackSkip => {
+    if (strict) throw new CheckoutError(status, message)
+    return { skipped }
+  }
+  // Ledger arithmetic rejects impossible rows (CheckoutError). Only that domain
+  // rejection is converted; database/infrastructure errors always propagate.
+  const guard = <T,>(skipped: CashbackSkipReason, work: () => T): T | CashbackSkip => {
+    try { return work() } catch (error) {
+      if (strict || !(error instanceof CheckoutError)) throw error
+      return { skipped }
+    }
+  }
   const now = await databaseTime(db)
   check(sale.cashbackEnabled && sale.customerId, 409, "Cashback exige cliente cadastrado e comanda elegível.")
   const customer = await db.barbershopCustomer.findFirst({ where: { barbershopId: tenant, id: sale.customerId, status: "ACTIVE" }, select: { id: true } })
-  check(customer, 409, "Cliente indisponível para cashback.")
+  if (!customer) return skip("CUSTOMER_UNAVAILABLE", 409, "Cliente indisponível para cashback.")
   const policy = await current(db, tenant)
-  check(policy && policy.usageScope !== null, 409, "Publique uma política com utilização independente antes de usar cashback no Checkout.")
+  if (!policy || policy.usageScope === null) return skip("POLICY_UNAVAILABLE", 409, "Publique uma política com utilização independente antes de usar cashback no Checkout.")
   const account = await db.cashbackAccount.findUnique({ where: { barbershopId_customerId: { barbershopId: tenant, customerId: sale.customerId } } })
   const lots = account ? await db.cashbackLot.findMany({ where: { barbershopId: tenant, accountId: account.id }, include: { entries: true }, orderBy: [{ expiresAt: "asc" }, { id: "asc" }] }) : []
-  check(!account || sum(lots.map(l => lotRemaining(l.entries))) === account.postedBalanceCents, 409, "Projeção de cashback inconsistente. Solicite conferência ao proprietário.")
+  const projected = guard("PROJECTION_INCONSISTENT", () => sum(lots.map(l => lotRemaining(l.entries))))
+  if (typeof projected !== "number") return projected
+  if (account && projected !== account.postedBalanceCents) return skip("PROJECTION_INCONSISTENT", 409, "Projeção de cashback inconsistente. Solicite conferência ao proprietário.")
   const available = lots.filter(l => l.expiresAt > now).map(l => ({ ...l, remaining: lotRemaining(l.entries) })).filter(l => l.remaining > 0)
   const availableCents = sum(available.map(l => l.remaining))
   const debt = account ? await db.cashbackRecoveryEntry.findMany({ where: { barbershopId: tenant, accountId: account.id }, orderBy: [{ createdAt: "asc" }, { id: "asc" }] }) : []
-  const pendingRecoveryCents = recoveryBalance(debt)
-  const amounts = checkoutAmounts(configuration(policy), sale.saleItem_sale.map(i => ({ id: i.id, kind: i.kind, catalogId: (i.serviceId ?? i.packageId ?? i.productId)!, totalCents: i.totalCents })), availableCents, sale.totalCents, usedCents)
+  const pendingRecoveryCents = guard("PROJECTION_INCONSISTENT", () => recoveryBalance(debt))
+  if (typeof pendingRecoveryCents !== "number") return pendingRecoveryCents
+  const amounts = guard("GENERATION_UNAVAILABLE", () => checkoutAmounts(configuration(policy), sale.saleItem_sale.map(i => ({ id: i.id, kind: i.kind, catalogId: (i.serviceId ?? i.packageId ?? i.productId)!, totalCents: i.totalCents })), availableCents, sale.totalCents, usedCents))
+  if ("skipped" in amounts) return amounts
   const fingerprint = createHash("sha256").update(canonical({ saleId: sale.id, version: sale.version, policy: ruleSnapshot(policy), available: available.map(l => ({ id: l.id, remaining: l.remaining, expiresAt: l.expiresAt.toISOString() })), debt: debt.map(e => e.id), items: amounts.items.map(({ usedCents: _used, financialCents: _financial, ...item }) => { void _used; void _financial; return item }) })).digest("hex")
   const recoveredCents = Math.min(amounts.generatedCents, pendingRecoveryCents)
-  check((account?.postedBalanceCents ?? 0) - usedCents <= MAX_CENTS - (amounts.generatedCents - recoveredCents), 409, "Crédito excede o limite de saldo. Solicite conferência ao proprietário.")
+  if ((account?.postedBalanceCents ?? 0) - usedCents > MAX_CENTS - (amounts.generatedCents - recoveredCents)) return skip("BALANCE_LIMIT", 409, "Crédito excede o limite de saldo. Solicite conferência ao proprietário.")
   return { now, policy, account, available, debt, dto: { ...amounts, availableCents, pendingRecoveryCents, recoveredCents, grantedCents: amounts.generatedCents - recoveredCents, fingerprint, nextExpiry: available[0]?.expiresAt.toISOString() ?? null, estimatedExpiresAt: new Date(now.getTime() + policy.validityDays * 86400000).toISOString(), estimatedBalanceCents: availableCents - usedCents, informationalOnly: true } }
+}
+async function quote(db: CheckoutDatabase, tenant: string, sale: SaleView, usedCents: number) {
+  const result = await evaluate(db, tenant, sale, usedCents, true)
+  // Unreachable: strict evaluation throws the original CheckoutError instead.
+  if ("skipped" in result) throw new CheckoutError(409, "Cashback indisponível.")
+  return result
 }
 export async function previewCheckoutCashback(db: CheckoutDatabase, ctx: Context, id: string, usedCents: number) {
   check(ctx.barbershopId === ctx.session.barbershopId && canAccess(ctx.session.tenantRole, "checkout:sales"), 403, "Acesso negado.")
@@ -50,19 +78,38 @@ export async function previewCheckoutCashback(db: CheckoutDatabase, ctx: Context
   check(sale.status === "PENDING", 409, "Somente comanda pendente pode simular cashback.")
   return { status: 200, body: json((await quote(db, ctx.barbershopId, sale, usedCents)).dto) }
 }
-export async function prepareCashback(db: CheckoutDatabase, tenant: string, sale: SaleView, request?: { amountCents: number; fingerprint: string }) {
+export type PreparedCashback = Awaited<ReturnType<typeof quote>>
+export type CashbackSettlement = { prepared: PreparedCashback | null; skipped: CashbackSkipReason | null }
+export async function prepareCashbackSettlement(db: CheckoutDatabase, tenant: string, sale: SaleView, request?: { amountCents: number; fingerprint?: string }): Promise<CashbackSettlement> {
+  const usedCents = request?.amountCents ?? 0
   if (!sale.cashbackEnabled || !sale.customerId) {
-    check(!request?.amountCents, 409, "Cashback exige cliente cadastrado e comanda elegível.")
-    return null
+    check(!usedCents, 409, "Cashback exige cliente cadastrado e comanda elegível.")
+    return { prepared: null, skipped: null }
   }
   const policy = await current(db, tenant)
-  // Legacy shared policies remain untouched and never acquire automatic accrual.
-  if (!policy || policy.usageScope === null) { check(!request?.amountCents, 409, "Política de cashback indisponível."); return null }
-  const result = await quote(db, tenant, sale, request?.amountCents ?? 0)
-  if (request) check(request.fingerprint === result.dto.fingerprint, 409, "O saldo ou a política mudou. Confira o cashback novamente sem perder a comanda.")
-  return result
+  // Never configured (no published revision): cashback is off for this tenant.
+  // Payment is normal and silent; requested usage is impossible (409).
+  if (!policy) { check(!usedCents, 409, "Política de cashback indisponível."); return { prepared: null, skipped: null } }
+  // Configured, but the published revision cannot serve Checkout (legacy shared
+  // semantics, usageScope NULL). It still never acquires automatic accrual:
+  // usage is rejected and accrual is zero with a controlled reason.
+  if (policy.usageScope === null) { check(!usedCents, 409, "Política de cashback indisponível."); return { prepared: null, skipped: "POLICY_UNAVAILABLE" } }
+  if (usedCents > 0) {
+    // Requested usage: balance, validity, fingerprint, policy, projection and
+    // limits are all enforced exactly as before; any failure blocks finalization.
+    const prepared = await quote(db, tenant, sale, usedCents)
+    check(request?.fingerprint !== undefined && request.fingerprint === prepared.dto.fingerprint, 409, "O saldo ou a política mudou. Confira o cashback novamente sem perder a comanda.")
+    return { prepared, skipped: null }
+  }
+  // Automatic accrual only (nothing spent, no REDEMPTION): any fingerprint sent
+  // is ignored and an ineligible accrual is zero with a controlled reason.
+  const result = await evaluate(db, tenant, sale, 0, false)
+  return "skipped" in result ? { prepared: null, skipped: result.skipped } : { prepared: result, skipped: null }
 }
-export async function postCashback(db: CheckoutDatabase, tenant: string, actorId: string, saleId: string, prepared: Awaited<ReturnType<typeof prepareCashback>>) {
+export async function prepareCashback(db: CheckoutDatabase, tenant: string, sale: SaleView, request?: { amountCents: number; fingerprint?: string }) {
+  return (await prepareCashbackSettlement(db, tenant, sale, request)).prepared
+}
+export async function postCashback(db: CheckoutDatabase, tenant: string, actorId: string, saleId: string, prepared: PreparedCashback | null) {
   if (!prepared) return
   const { dto, policy, now, available, debt } = prepared
   if (!dto.usedCents && !dto.generatedCents) return

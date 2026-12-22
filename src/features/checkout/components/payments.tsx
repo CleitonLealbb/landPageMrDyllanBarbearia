@@ -63,7 +63,7 @@ export function Payments({ state, controller }: { state: CheckoutState; controll
 }
 
 export function FinalizeAction({ state, controller }: { state: CheckoutState; controller: CheckoutController }) {
-  const locked = state.busy || state.cashbackBusy || (!!state.cashbackError && !!state.cashback) || state.retry || state.editing
+  const locked = state.busy || state.cashbackBusy || (!!state.cashbackError && !!state.cashback && state.cashback.usedCents > 0) || state.retry || state.editing
   let error: string | null = null
   try { paymentInput(state.payments, financialTotal(state)) } catch (cause) { error = cause instanceof Error ? cause.message : "Confira os pagamentos." }
   return <div className="space-y-2">

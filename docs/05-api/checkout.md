@@ -39,7 +39,7 @@ Cada POST exige `Idempotency-Key` de 1–200 caracteres: letras ASCII, números,
 | POST `/api/checkout/sales` | `customerId?`, `items`, `discount?`, `tips?` | OWNER, ASSISTANT, BARBER próprio |
 | GET `/api/checkout/sales/[id]` | ID no caminho | OWNER, ASSISTANT, BARBER próprio |
 | PATCH `/api/checkout/sales/[id]` | `expectedVersion`, `customerId?`, `items`, `discount?`, `tips?` e `Idempotency-Key` | OWNER, ASSISTANT, BARBER próprio |
-| POST `/api/checkout/sales/[id]/finalize` | `cashSessionId`, `expectedVersion`, `payments` | OWNER, ASSISTANT, BARBER próprio |
+| POST `/api/checkout/sales/[id]/finalize` | `cashSessionId`, `expectedVersion`, `payments`, `cashback?` | OWNER, ASSISTANT, BARBER próprio |
 | POST `/api/checkout/sales/[id]/void` | `reason`, `expectedVersion` | OWNER, ASSISTANT, BARBER próprio |
 | POST `/api/checkout/sales/[id]/cancel` | `reason`, `cashSessionId?` | OWNER |
 
@@ -95,6 +95,25 @@ Finalização retorna 200. Exemplo de total R$ 127,00:
 Métodos: CASH, PIX, CREDIT_CARD e DEBIT_CARD. `confirmed: true` é obrigatório, representando confirmação manual; não há gateway. Valores aplicados precisam ser positivos e somar exatamente o total. CASH exige valor recebido igual ou maior ao aplicado; diferença é troco. Outros métodos não aceitam cashReceivedCents. Venda de total zero aceita payments vazio, mas exige caixa aberto. Ainda não há pagamento parcial pendente. Apenas a finalização baixa estoque e gera comissão. Mudança de catálogo depois da criação não recalcula a venda. Snapshot histórico de serviço sem duração impede finalização até resolução explícita fora desta API; não há backfill automático.
 
 Venda/consulta/finalização/cancelamento retornam DTO com totais, versão, estado, datas, `items` (incluindo `durationMinutesSnapshot` e `components`), `tips` e `payments`. Não retornam credenciais, dados de sessão ou ator interno. O replay devolve o DTO original; GET permite consultar o estado atual. Consulta de caixa retorna `{ "session": ... }` ou `{ "session": null }`. Abertura, movimento e fechamento retornam o recurso diretamente; abertura/movimento têm status 201, demais 200.
+
+### Cashback na finalização
+
+Campo opcional `cashback` no corpo de `POST /api/checkout/sales/[id]/finalize`:
+
+| Corpo | Resultado |
+| --- | --- |
+| sem `cashback` | Válido. Pagamento financeiro; geração automática avaliada pelo servidor. |
+| `{ "amountCents": 0 }` | Válido. `fingerprint` é opcional; se enviado, precisa ter 64 caracteres hexadecimais, mas o servidor não depende dele. Nenhum saldo é utilizado. |
+| `{ "amountCents": 400, "fingerprint": "<64 hex da conferência>" }` | Válido. Utilização solicitada: saldo, validade, fingerprint, política, projeção e limites são revalidados; qualquer divergência retorna 409 sem pagamento. |
+| `amountCents` positivo sem `fingerprint`, negativo ou `fingerprint` malformado | 400, antes de qualquer transação. |
+
+Sem utilização, a finalização nunca é bloqueada pela geração automática. Quando a geração não pode ser lançada, o crédito é zero e a resposta inclui `cashbackGeneration`, com conjunto fechado de códigos e sem mensagens livres:
+
+```json
+{ "cashbackGeneration": { "status": "SKIPPED", "reason": "CUSTOMER_UNAVAILABLE" } }
+```
+
+`reason`: `CUSTOMER_UNAVAILABLE`, `POLICY_UNAVAILABLE`, `PROJECTION_INCONSISTENT`, `GENERATION_UNAVAILABLE` ou `BALANCE_LIMIT`. O campo é ausente nas respostas normais (geração lançada ou cashback nunca configurado no tenant) e é preservado no replay idempotente. Tenant sem revisão publicada paga sem aviso; revisão publicada que não atende o Checkout (legado, sem escopo de utilização) gera zero com `POLICY_UNAVAILABLE`. Utilização positiva sem política utilizável retorna 409. Falhas técnicas (Prisma, SQLSTATE, conexão, deadlock/serialização, erros desconhecidos) nunca são convertidas em cashback zero.
 
 Cancelamento aceita exclusivamente PAID, exige motivo e reverte o total integral, incluindo gorjeta. Para reembolsar CASH informe sessão aberta com saldo suficiente; pode ser diferente da sessão original fechada. PIX/cartões apenas recebem registro interno de reembolso manual; o sistema não chama adquirente nem devolve PIX automaticamente. O operador precisa realizar a devolução externa correspondente. Não há edição/exclusão de itens, estorno parcial ou reabertura de caixa nesta API.
 

@@ -483,7 +483,9 @@ export class CheckoutController {
       session = s.data?.openSessions.find(
         (c) => c.cashRegisterId === s.registerId,
       );
-    if (s.busy || s.cashbackBusy || (s.cashbackError && s.cashback) || s.retry || s.editing || s.sale?.status !== "PENDING") return;
+    // A stale quote blocks only requested usage; a purely financial payment
+    // (usedCents 0) is revalidated by the server without a fingerprint.
+    if (s.busy || s.cashbackBusy || (s.cashbackError && s.cashback && s.cashback.usedCents > 0) || s.retry || s.editing || s.sale?.status !== "PENDING") return;
     try {
       if (!session)
         throw new CheckoutInputError(

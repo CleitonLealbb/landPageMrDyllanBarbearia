@@ -1,3 +1,5 @@
+import type { CashbackGeneration } from "@/lib/benefits/generation-contract";
+
 export type Role = "BARBERSHOP_OWNER" | "ASSISTANT" | "BARBER";
 export type Kind = "SERVICE" | "PACKAGE" | "PRODUCT";
 export type Method = "CASH" | "PIX" | "DEBIT_CARD" | "CREDIT_CARD";
@@ -78,6 +80,8 @@ export type PaymentDraft = {
 export type Sale = {
   cashbackEnabled?: boolean;
   cashbackSettlement?: { usedCents: number; generatedCents: number; grantedCents: number; recoveredCents: number; snapshot: { expiresAt?: string } } | null;
+  // Finalization only, when an automatic accrual was not posted. Absent otherwise.
+  cashbackGeneration?: CashbackGeneration;
   discountKind?: "NONE" | "MANUAL_FIXED" | "MANUAL_PERCENT" | "COUPON";
   discountBasisPoints?: number | null;
   id: string;
