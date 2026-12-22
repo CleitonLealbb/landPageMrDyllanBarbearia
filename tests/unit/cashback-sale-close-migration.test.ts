@@ -1,7 +1,7 @@
-import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { expect, it } from "vitest"
 import previous from "../fixtures/cashback-checkout-migrations-before.json"
+import { matchesPrismaChecksum, readMigration } from "../helpers/migration-checksums"
 
 const sql = readFileSync("prisma/migrations/20261204130000_cashback_sale_close_current_state/migration.sql", "utf8")
 const original = readFileSync("prisma/migrations/20261128120000_cashback_checkout/migration.sql", "utf8")
@@ -38,7 +38,7 @@ it("preserves all 26 previous migration hashes and the payment MVCC update", () 
     "20261204120000_cashback_guard_alias_disambiguation": "b75c4dc4534821690630ea1001a2d2c3e6304dfcf84e3765e168545d9f2b2583",
   }
   expect(Object.keys(hashes)).toHaveLength(26)
-  for (const [name, hash] of Object.entries(hashes)) expect(createHash("sha256").update(readFileSync(`prisma/migrations/${name}/migration.sql`)).digest("hex"), name).toBe(hash)
+  for (const [name, hash] of Object.entries(hashes)) expect(matchesPrismaChecksum(readMigration(name), hash), name).toBe(true)
   const guards = readFileSync("prisma/migrations/20261024160100_checkout_sale_voided_guards/migration.sql", "utf8")
   expect(guards).toContain('UPDATE "Sale" SET "version" = "version"')
 })

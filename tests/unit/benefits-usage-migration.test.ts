@@ -1,11 +1,12 @@
-import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { expect, it } from "vitest"
 import previous from "../fixtures/cashback-usage-migrations-before.json"
+import { matchesPrismaChecksum, readMigration } from "../helpers/migration-checksums"
 const sql = readFileSync("prisma/migrations/20261127120000_cashback_usage_scope/migration.sql", "utf8")
-it("preserves all 23 previous SQL files byte for byte", () => {
+// Windows-separated fixture paths, compared with Prisma 6.6 checksum rules.
+it("preserves all 23 previous SQL files under Prisma checksum rules", () => {
   expect(Object.keys(previous)).toHaveLength(23)
-  for (const [file, hash] of Object.entries(previous)) expect(createHash("sha256").update(readFileSync(file)).digest("hex"), file).toBe(hash)
+  for (const [file, hash] of Object.entries(previous)) expect(matchesPrismaChecksum(readMigration(file), hash), file).toBe(true)
 })
 it("adds one nullable scope, one enum and one normalized table without historical writes", () => {
   expect(sql.match(/CREATE TABLE /g)).toHaveLength(1); expect(sql.match(/CREATE TYPE /g)).toHaveLength(1)

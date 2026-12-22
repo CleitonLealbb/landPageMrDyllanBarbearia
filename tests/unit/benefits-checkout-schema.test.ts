@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs"
 import { Prisma } from "@prisma/client"
 import { expect, it } from "vitest"
 import previous from "../fixtures/cashback-checkout-migrations-before.json"
+import { matchesPrismaChecksum, readMigration } from "../helpers/migration-checksums"
 const sql = readFileSync("prisma/migrations/20261128120000_cashback_checkout/migration.sql", "utf8")
 it("parenthesizes the restoration CASE in IF and preserves every other migration byte", () => {
   // PostgreSQL compilation returned 42601 without these two parentheses;
@@ -16,9 +17,11 @@ it("parenthesizes the restoration CASE in IF and preserves every other migration
   expect(bytes.length - restored.length).toBe(2)
   expect(createHash("sha256").update(restored).digest("hex")).toBe("d4328d772b0ea91e50bf54d8906eb6ae2fcf140aef9f66d14384967b8a8c416c")
 })
-it("all 24 previous migrations retain their byte hashes", () => {
+// Recorded hashes come from a Windows autocrlf checkout; Prisma 6.6 accepts
+// the same script with CRLF or LF, so the check is portable across checkouts.
+it("all 24 previous migrations retain their Prisma checksums", () => {
   expect(Object.keys(previous)).toHaveLength(24)
-  for (const [name, hash] of Object.entries(previous)) expect(createHash("sha256").update(readFileSync(`prisma/migrations/${name}/migration.sql`)).digest("hex"), name).toBe(hash)
+  for (const [name, hash] of Object.entries(previous)) expect(matchesPrismaChecksum(readMigration(name), hash), name).toBe(true)
 })
 it("single incremental transaction, no historical updates, two new ledger models", () => {
   expect(sql.trim().startsWith("BEGIN;")).toBe(true); expect(sql.trim().endsWith("COMMIT;")).toBe(true)
@@ -101,7 +104,7 @@ function variableAliasCollisions(body: string) {
 it("all 25 applied migrations retain their hashes before the incremental alias repair", () => {
   const baseline = { ...previous, "20261128120000_cashback_checkout": "651b129667bf6094cfffc0383f4995b00d4da80338e4eec1e47ed12d044267ac" }
   expect(Object.keys(baseline)).toHaveLength(25)
-  for (const [name, checksum] of Object.entries(baseline)) expect(createHash("sha256").update(readFileSync(`prisma/migrations/${name}/migration.sql`)).digest("hex"), name).toBe(checksum)
+  for (const [name, checksum] of Object.entries(baseline)) expect(matchesPrismaChecksum(readMigration(name), checksum), name).toBe(true)
 })
 it("incremental repair replaces only the full cashback_guard without other DDL or data writes", () => {
   expect(aliasRepair.trim().startsWith("BEGIN;")).toBe(true)

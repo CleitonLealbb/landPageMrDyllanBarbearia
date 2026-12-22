@@ -1,11 +1,13 @@
-import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { expect, it } from "vitest"
 import previous from "../fixtures/benefits-migrations-before.json"
+import { matchesPrismaChecksum, readMigration } from "../helpers/migration-checksums"
 const sql = readFileSync("prisma/migrations/20261126120000_customer_cashback_foundation/migration.sql", "utf8")
+// Fixture keys were recorded with Windows separators; resolve them portably and
+// compare with Prisma 6.6 checksum rules instead of checkout-specific bytes.
 it("all 22 preexisting migration hashes are preserved", () => {
   expect(Object.keys(previous)).toHaveLength(22)
-  for (const [path, hash] of Object.entries(previous)) expect(createHash("sha256").update(readFileSync(path)).digest("hex"), path).toBe(hash)
+  for (const [path, hash] of Object.entries(previous)) expect(matchesPrismaChecksum(readMigration(path), hash), path).toBe(true)
 })
 it("one additive migration creates five models and three enums, with no financial backfill", () => {
   expect(sql.match(/CREATE TABLE /g)).toHaveLength(5); expect(sql.match(/CREATE TYPE /g)).toHaveLength(3)
